@@ -108,9 +108,9 @@ jobs:
           # which makes Discord resolve the asset. Runs AFTER the posting
           # loop, so posting speed is unchanged. Optional Variables:
           #   MEDIA_HEAL=off              disable it
-          #   MEDIA_HEAL_DELAY_SECONDS=15 wait before revalidation/repair (default 15)
-          #   MEDIA_HEAL_ATTEMPTS=4       max re-edits per message (default 4,
-          #                               hard-capped at 4)
+          #   MEDIA_HEAL_DELAY_SECONDS=10 wait before revalidation/repair (default 10)
+          #   MEDIA_HEAL_ATTEMPTS=10      max re-edits per message (default 10,
+          #                               hard-capped at 10)
           #   MEDIA_HEAL_SCOPE=video      round 56 default: only video
           #                               renditions are re-edited — the one
           #                               media type whose tile actually

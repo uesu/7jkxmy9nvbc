@@ -3687,21 +3687,25 @@ check("r47: the webhook POST asks for the created message (wait=true) so media c
 check("r47: healing runs AFTER the posting loop, so it never delays a post",
       _r47_src.index("await heal_unresolved_media(session, heal_queue)")
       > _r47_src.index("heal_queue.append("))
-check("r47: the heal pass is opt-outable and defaults ON with a 15-second revalidation wait",
+check("r47: the heal pass is opt-outable and defaults ON with a 10-second revalidation wait",
       _r47_x.MEDIA_HEAL is True and _r47_x.MEDIA_HEAL_ATTEMPTS >= 1
-      and _r47_x.MEDIA_HEAL_DELAY_SECONDS == 15)
+      and _r47_x.MEDIA_HEAL_DELAY_SECONDS == 10)
 check("r119: the fixed external-video gallery cap is 400 MiB",
       _r47_x.VIDEO_SIZE_LIMIT == 400 * 1024 * 1024,
       f"limit={_r47_x.VIDEO_SIZE_LIMIT / (1024 * 1024):.0f} MiB")
 
-# ---- bounded Twitter video heal (default 4, hard cap 4) -------------------
-check("r119: twitter media-heal default is four bounded attempts at 15s",
-      (_r47_x.MEDIA_HEAL_DELAY_SECONDS, _r47_x.MEDIA_HEAL_ATTEMPTS) == (15, 4))
-check("r63: media-heal attempts are hard-capped at four in source",
-      "MEDIA_HEAL_ATTEMPTS = min(4, max(1, _env_int(\"MEDIA_HEAL_ATTEMPTS\", 4)))"
+# ---- bounded Twitter video heal (default 10, hard cap 10) -----------------
+check("media-heal defaults to ten bounded attempts at 10s",
+      (_r47_x.MEDIA_HEAL_DELAY_SECONDS, _r47_x.MEDIA_HEAL_ATTEMPTS) == (10, 10))
+with patch.dict(os.environ, {"MEDIA_HEAL_ATTEMPTS": "99"}):
+    _r47_overridden_x = load_module("smoke_x_v3_attempt_cap", "testing area/twitter_v3.py")
+check("media-heal attempt Variable cannot exceed the hard cap of 10",
+      _r47_overridden_x.MEDIA_HEAL_ATTEMPTS == 10)
+check("media-heal attempts are hard-capped at ten in source",
+      "MEDIA_HEAL_ATTEMPTS = min(10, max(1, _env_int(\"MEDIA_HEAL_ATTEMPTS\", 10)))"
       in open(os.path.join(ROOT, "testing area", "twitter_v3.py"), encoding="utf-8").read())
-check("r63: live media-heal attempt count sits inside the 1..4 bound",
-      1 <= _r47_x.MEDIA_HEAL_ATTEMPTS <= 4)
+check("live media-heal attempt count sits inside the 1..10 bound",
+      1 <= _r47_x.MEDIA_HEAL_ATTEMPTS <= 10)
 
 # ---- ROUND 47: Reddit profile posts + crossposts of them ------------------
 # LIVE INCIDENT: r/AnantaLeaks 1wuv547 is a crosspost of the PROFILE post
@@ -4432,9 +4436,9 @@ try:
     check("r49b: twitter_v3 empty cache Variables use defaults",
           (_r49b_twitter.MAX_CACHE_SIZE_PER_ACCOUNT,
            _r49b_twitter.MAX_CACHE_SIZE_TOTAL) == (250, 10000))
-    check("r49b: twitter_v3 empty media-heal Variables use the 15-second/four-attempt defaults",
+    check("r49b: twitter_v3 empty media-heal Variables use the 10-second/ten-attempt defaults",
           (_r49b_twitter.MEDIA_HEAL_DELAY_SECONDS,
-           _r49b_twitter.MEDIA_HEAL_ATTEMPTS) == (15, 4))
+           _r49b_twitter.MEDIA_HEAL_ATTEMPTS) == (10, 10))
     check("r100: twitter_v3 empty MEDIA_HEAL_CARRY_HOURS keeps the 6 h default",
           _r49b_twitter.MEDIA_HEAL_CARRY_HOURS == 6)
     _r49b_reddit = load_module("smoke_reddit_v3_empty_env", _r49b_files[2])
@@ -7859,7 +7863,7 @@ check("missing Twitter output is unavailable, not a healthy no-op or fabricated 
 _diag_log = ("[ERROR] Discord error 429 for account: secret-token-123456\n"
              "[ERROR] Error fetching FxTwitter data (original) for 123: secret-token-123456\n"
              "[ERROR] MEDIA-HEAL 123: edit HTTP 429 secret-token-123456\n"
-             "[WARNING] MEDIA-HEAL 123: media still unresolved after 4 edits\n"
+             "[WARNING] MEDIA-HEAL 123: media still unresolved after 10 edits\n"
              "[ERROR] DEDUP GUARD: 1 key(s) missing\n")
 _diag_summary = _app_summary_shell("twitter", _diag_log)
 check("Twitter diagnostic summary is bounded and does not echo log contents",
@@ -11021,7 +11025,7 @@ if os.path.isfile(_r95c_readme_path):
           _x95c_documented and not _x95c_unwired, _x95c_unwired)
 else:
     check("r119: production checkout confirms the media-heal default in source",
-          'MEDIA_HEAL_DELAY_SECONDS = _env_int("MEDIA_HEAL_DELAY_SECONDS", 15)' in _x95c_src)
+          'MEDIA_HEAL_DELAY_SECONDS = _env_int("MEDIA_HEAL_DELAY_SECONDS", 10)' in _x95c_src)
 check("r119: V3 summary reports cache/delivery counters without age-floor fields",
       'logging.info(f"V3 SUMMARY: posted=' in _x95c_src
       and "dedup_skipped=" in _x95c_src and "cache_missing=" in _x95c_src
@@ -11919,11 +11923,11 @@ _r100_src = open(os.path.join(ROOT, "testing area", "twitter_v3.py"), encoding="
 _r100_wf = open(os.path.join(ROOT, ".github", "workflows", "twitter_monitor.yml"),
                 encoding="utf-8").read()
 check("r100: carry-over is on by default (6 h), capped at 20 messages/run, state in "
-      "media_heal_carry.json; in-run heal (15 s x 4, video scope) and fixed 400 MiB cap",
+      "media_heal_carry.json; in-run heal (10 s x 10, video scope) and fixed 400 MiB cap",
       (_r100_x.MEDIA_HEAL_CARRY_HOURS, _r100_x.MEDIA_HEAL_CARRY_MAX_PER_RUN,
        _r100_x.MEDIA_HEAL_PENDING_FILE) == (6, 20, "media_heal_carry.json")
       and (_r100_x.MEDIA_HEAL_DELAY_SECONDS, _r100_x.MEDIA_HEAL_ATTEMPTS,
-           _r100_x.MEDIA_HEAL_SCOPE) == (15, 4, "video")
+           _r100_x.MEDIA_HEAL_SCOPE) == (10, 10, "video")
       and _r100_x.VIDEO_SIZE_LIMIT == 400 * 1024 * 1024)
 check("r100: the Variable is wired in twitter_monitor.yml (round-42 pattern) and the engine "
       "reads it through _env_int (empty-string safe)",

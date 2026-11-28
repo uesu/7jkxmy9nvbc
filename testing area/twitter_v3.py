@@ -416,13 +416,12 @@ GALLERY_VIDEO_LIMIT = 0
 # back unresolved (normally none).
 # ---------------------------------------------------------------------------
 MEDIA_HEAL = os.getenv("MEDIA_HEAL", "on").strip().lower() not in ("0", "off", "no", "false")
-MEDIA_HEAL_DELAY_SECONDS = _env_int("MEDIA_HEAL_DELAY_SECONDS", 15)
-# Bounded retry policy (2026-10-11): up to four same-payload re-edits at the
-# 45-second delay, so an unresolved video gets up to ~180 s for Discord's
-# external-media proxy to resolve. A successful edit exits immediately, so
-# this is a maximum, not a fixed wait. The hard cap keeps a mis-set Variable
-# from creating an unbounded workflow run.
-MEDIA_HEAL_ATTEMPTS = min(4, max(1, _env_int("MEDIA_HEAL_ATTEMPTS", 4)))
+MEDIA_HEAL_DELAY_SECONDS = _env_int("MEDIA_HEAL_DELAY_SECONDS", 10)
+# Bounded retry policy: up to ten same-payload re-edits at the 10-second
+# delay, giving Discord's external-media proxy up to ~100 seconds to resolve.
+# A successful edit exits immediately, so this is a maximum, not a fixed wait.
+# The hard cap keeps a mis-set Variable from creating an unbounded workflow run.
+MEDIA_HEAL_ATTEMPTS = min(10, max(1, _env_int("MEDIA_HEAL_ATTEMPTS", 10)))
 # ---------------------------------------------------------------------------
 # ■ ROUND 100 (2026-11-01): MEDIA-HEAL CARRY-OVER — THE HEAL OUTLIVES THE RUN
 # Live #12739 (Wuthering_Waves/2116847734669873623, 813 MB 4K clip correctly

@@ -629,7 +629,7 @@ try:
     asyncio.run(x3.heal_unresolved_media(
         _s, [("https://discord.com/api/webhooks/1/abc", "999", _payload, "WW/2105")]))
     check("r73 heal: a permanently unresolved asset is still bounded (attempts cap)",
-          len(_s.patches) == x3.MEDIA_HEAL_ATTEMPTS <= 4, str(len(_s.patches)))
+          len(_s.patches) == x3.MEDIA_HEAL_ATTEMPTS == 10, str(len(_s.patches)))
 finally:
     x3.MEDIA_HEAL_DELAY_SECONDS = _real_delay
 
@@ -681,8 +681,8 @@ check("r100 config: carry-over defaults to 6 h, the state file is media_heal_car
 check("r100 config: the state file name avoids 'pending' — merge_monitor_caches.py drops "
       "pending-dict keys that the posted list covers, and these keys ARE dedup keys",
       "pending" not in x3.MEDIA_HEAL_PENDING_FILE)
-check("r119 config: in-run heal uses a 15-second default, four bounded attempts, video scope",
-      (x3.MEDIA_HEAL_DELAY_SECONDS, x3.MEDIA_HEAL_ATTEMPTS, x3.MEDIA_HEAL_SCOPE) == (15, 4, "video"))
+check("media-heal config: 10-second default, ten bounded attempts, video scope",
+      (x3.MEDIA_HEAL_DELAY_SECONDS, x3.MEDIA_HEAL_ATTEMPTS, x3.MEDIA_HEAL_SCOPE) == (10, 10, "video"))
 
 _real_delay, _real_hook = x3.MEDIA_HEAL_DELAY_SECONDS, x3.DEFAULT_WEBHOOK_URL
 try:
@@ -692,9 +692,9 @@ try:
     # --- heal_unresolved_media now reports what it could not heal ---
     _s = _Session(patch_replies=[_COLD_1080] * 10)
     _left = asyncio.run(x3.heal_unresolved_media(_s, [(_WEBHOOK, "999", _CARD, _KEY)]))
-    check("r100 heal: the bounded in-run edits are unchanged (4 identical PATCHes) and the "
-          "still-unresolved message is RETURNED instead of forgotten",
-          len(_s.patches) == 4 and _left == [(_WEBHOOK, "999", _CARD, _KEY)], str(_left))
+    check("r100 heal: ten bounded in-run edits are made and the still-unresolved message is "
+          "RETURNED instead of forgotten",
+          len(_s.patches) == 10 and _left == [(_WEBHOOK, "999", _CARD, _KEY)], str(_left))
     _s = _Session(patch_replies=[_COLD_1080, _WARM_1080])
     check("r100 heal: a message that resolves on an identical edit is not returned",
           asyncio.run(x3.heal_unresolved_media(_s, [(_WEBHOOK, "999", _CARD, _KEY)])) == []
@@ -858,9 +858,13 @@ check("r100 workflow: the carry file is git-ignored like the other caches (force
 # ROUND 119 — fixed 400 MiB cap, complete variant fallback and faster heal
 # ===========================================================================
 print("\n--- round 119: video cap, resolution fallback and cold-media timing ---")
-check("r119: media-heal defaults to 15 seconds without changing bounded attempts/scope",
+check("media-heal defaults to 10 seconds and ten attempts, retaining video scope",
       (x3.MEDIA_HEAL_DELAY_SECONDS, x3.MEDIA_HEAL_ATTEMPTS,
-       x3.MEDIA_HEAL, x3.MEDIA_HEAL_SCOPE) == (15, 4, True, "video"))
+       x3.MEDIA_HEAL, x3.MEDIA_HEAL_SCOPE) == (10, 10, True, "video"))
+with patch.dict(os.environ, {"MEDIA_HEAL_ATTEMPTS": "99"}):
+    _x3_attempt_cap = load_module("twitter_media_attempt_cap", "testing area/twitter_v3.py")
+check("media-heal attempt override remains hard-capped at 10",
+      _x3_attempt_cap.MEDIA_HEAL_ATTEMPTS == 10)
 for _module in (x3,):
     check(f"r119: {_module.__name__} has the fixed 400 MiB cap",
           _module.VIDEO_SIZE_LIMIT == 400 * _MB)
@@ -923,8 +927,8 @@ for _module in (x3,):
 _wf = open(os.path.join(ROOT, ".github", "workflows", "twitter_monitor.yml"), encoding="utf-8").read()
 check("r119: active workflow has no high-video opt-in or age-floor variable",
       "TWITTER_HIGH_VIDEO_LIMIT" not in _wf and "TWITTER_MAX_AGE_HOURS" not in _wf)
-check("r119: workflow and docs state the 15-second default and age-independent feed behavior",
-      "MEDIA_HEAL_DELAY_SECONDS=15" in _wf
+check("r119: workflow and docs state the 10-second default and age-independent feed behavior",
+      "MEDIA_HEAL_DELAY_SECONDS=10" in _wf
       and "uncached entries are eligible regardless of tweet age" in _wf)
 
 # ===========================================================================
