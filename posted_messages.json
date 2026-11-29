@@ -876,7 +876,7 @@
             },
             {
               "type": 10,
-              "content": "\u203c\ufe0fIMPORTANT UPDATE\u203c\ufe0f\nThe bug i mentioned below isnt actually a thing. M6 pyrois makes the left ult extend stun duration by 3s if the enemy is stunned and has wind anomaly applied and IT DOESNT STACK WITH OTHER EFFECTS, therefore the right ult doesnt extend the stun. (I said that for some reason sometimes pyrois left ult extended stun while right didnt, and now it makes sense)\n\nThis is the first deadly assault of the 3.5 Beta with this buff:\nTBD \u00b7 When there is an [Assist] specialty Agent in the squad, the whole squad's CRIT DMG is increased by 40%. \u00b7 When an Agent's attack hits an enemy, it ignores 25% of the enemy's Wind DMG RES, and DMG dealt by [Basic Attack] is increased by 40%."
+              "content": "\u203c\ufe0fIMPORTANT UPDATE\u203c\ufe0f\nThe bug i mentioned earlier isnt actually a thing. M6 pyrois makes the left ult extend stun duration by 3s if the enemy is stunned and has wind anomaly applied and IT DOESNT STACK WITH OTHER EFFECTS, therefore the right ult doesnt extend the stun. (I said that for some reason sometimes pyrois left ult extended stun while right didnt, and now it makes sense)\n\nThis is the first deadly assault of the 3.5 Beta with this buff:\nTBD \u00b7 When there is an [Assist] specialty Agent in the squad, the whole squad's CRIT DMG is increased by 40%. \u00b7 When an Agent's attack hits an enemy, it ignores 25% of the enemy's Wind DMG RES, and DMG dealt by [Basic Attack] is increased by 40%."
             },
             {
               "type": 14,
@@ -895,7 +895,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 18 \ud83d\udc4d 47   \u2022   \ud83d\udd50 <t:1795924894:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 24   \u2022   \ud83d\udd50 <t:1795924894:f>"
             },
             {
               "type": 14,
@@ -949,13 +949,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 2,
+    "relay_revision": 3,
     "message_ids": [
       "1576450296157306971"
     ],
     "continuations": [],
-    "last_checked": 1795927231.2759671,
-    "edited_at": 1795927231.2783422
+    "last_checked": 1795932634.0654984,
+    "edited_at": 1795932634.0695887
   },
   "Zenlesszonezeroleaks__1y854e0": {
     "subreddit": "Zenlesszonezeroleaks_",
