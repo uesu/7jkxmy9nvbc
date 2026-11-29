@@ -1,188 +1,4 @@
 {
-  "AnantaLeaks_1y7sy1m": {
-    "subreddit": "AnantaLeaks",
-    "path": "/r/AnantaLeaks/comments/1y7sy1m/rumor_anantas_season_1_battle_pass_skin_could_be/",
-    "message_id": "1576352124546318457",
-    "delivered_at": 1795902030,
-    "published_ts": 1795890621,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Rumor: ANANTA's Season 1 Battle Pass skin could be a Japanese school uniform.](https://www.reddit.com/r/AnantaLeaks/comments/1y7sy1m/rumor_anantas_season_1_battle_pass_skin_could_be/)\n*by Current_Acadia7583 in r/AnantaLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Source \u2013 Bilibili user UID: 3494361258002558"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/j13mcvouce4i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1795890621:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1y7sy1m/rumor_anantas_season_1_battle_pass_skin_could_be/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "WutheringWavesLeaks_1y7xifn": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1y7xifn/40_lucielle_menu_animations_via_fs/",
-    "message_id": "1576354699358109900",
-    "delivered_at": 1795902629,
-    "published_ts": 1795902493,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [4.0 | Lucielle menu animations via FS](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y7xifn/40_lucielle_menu_animations_via_fs/)\n*by Cute_River_3852 in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fqlfkhvr0cf4i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fqlfkhvr0cf4i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1795902493:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y7xifn/40_lucielle_menu_animations_via_fs/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "WutheringWavesLeaks_1y7zmbc": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1y7zmbc/40_anna_menu_animations_via_fs/",
@@ -383,12 +199,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Zenlesszonezeroleaks__1y7xga2": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1y7xga2/35_more_cecilia_animation_showcase_via_proxyindex/",
-    "message_id": "1576354650620301455",
-    "delivered_at": 1795902629,
-    "published_ts": 1795902329,
+  "WutheringWavesLeaks_1y846fg": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1y846fg/40_annas_secondform_attacks_vary_by_timing_via/",
+    "message_id": "1576440206255591547",
+    "delivered_at": 1795923031,
+    "published_ts": 1795922055,
     "payload": {
       "flags": 32768,
       "components": [
@@ -398,7 +214,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [3.5 More Cecilia animation showcase via Proxyindex](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y7xga2/35_more_cecilia_animation_showcase_via_proxyindex/)\n*by Fell-V in r/Zenlesszonezeroleaks_*"
+              "content": "### [4.0 | Anna\u2019s second-form attacks vary by timing via Sleepy](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y846fg/40_annas_secondform_attacks_vary_by_timing_via/)\n*by xKlarity in r/WutheringWavesLeaks*"
             },
             {
               "type": 14,
@@ -410,14 +226,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fvt193kkhaf4i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fvt193kkhaf4i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2F4vx62he8yg4i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2F4vx62he8yg4i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 15 \ud83d\udc4d 35   \u2022   \ud83d\udd50 <t:1795902329:f>"
+              "content": "-# \ud83d\udcac 16 \ud83d\udc4d 50   \u2022   \ud83d\udd50 <t:1795922055:f>"
             },
             {
               "type": 14,
@@ -431,7 +247,102 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y7xga2/35_more_cecilia_animation_showcase_via_proxyindex/",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y846fg/40_annas_secondform_attacks_vary_by_timing_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "WutheringWavesLeaks_1y84a6g": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1y84a6g/40_preview_of_annas_accessory_via_solon_leaks/",
+    "message_id": "1576440231467688119",
+    "delivered_at": 1795923031,
+    "published_ts": 1795922379,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [4.0 - Preview of Anna's accessory via Solon Leaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y84a6g/40_preview_of_annas_accessory_via_solon_leaks/)\n*by PriscentSnow in r/WutheringWavesLeaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/hmtmudgzyg4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/grqde650zg4i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 10 \ud83d\udc4d 55   \u2022   \ud83d\udd50 <t:1795922379:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y84a6g/40_preview_of_annas_accessory_via_solon_leaks/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
