@@ -986,7 +986,7 @@
             },
             {
               "type": 10,
-              "content": "Pyrois is bugged and for some reason, sometimes his left ult freezes the stun while the right one doesn't. Didn't stop me from getting a kill tho.\n\nBoss: Notorious - Dead End Butcher (Deadly assault ver3.5 first rotation)\nBuff:\n\nTBD\n\n\u00b7 When **\\[Support\\]** Agents hit an enemy with an attack, the target's DEF is **reduced by 20%** for 20s. Repeated triggers reset the duration.\n\u00b7 When **\\[Attack\\]** Agents use an **\\[EX Special Attack\\]** or **\\[Ultimate\\]**, their CRIT DMG **increases by 40%** for 15s. Repeated triggers reset the duration."
+              "content": "\u203c\ufe0fIMPORTANT UPDATE\u203c\ufe0f\nThe bug i mentioned below isnt actually a thing. M6 pyrois makes the left ult extend stun duration by 3s if the enemy is stunned and has wind anomaly applied and IT DOESNT STACK WITH OTHER EFFECTS, therefore the right ult doesnt extend the stun. (I said that for some reason sometimes pyrois left ult extended stun while right didnt, and now it makes sense)\n\nThis is the first deadly assault of the 3.5 Beta with this buff:\nTBD \u00b7 When there is an [Assist] specialty Agent in the squad, the whole squad's CRIT DMG is increased by 40%. \u00b7 When an Agent's attack hits an enemy, it ignores 25% of the enemy's Wind DMG RES, and DMG dealt by [Basic Attack] is increased by 40%."
             },
             {
               "type": 14,
@@ -1005,7 +1005,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 24   \u2022   \ud83d\udd50 <t:1795924894:f>"
+              "content": "-# \ud83d\udcac 18 \ud83d\udc4d 47   \u2022   \ud83d\udd50 <t:1795924894:f>"
             },
             {
               "type": 14,
@@ -1059,7 +1059,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1576450296157306971"
+    ],
+    "continuations": [],
+    "last_checked": 1795927231.2759671,
+    "edited_at": 1795927231.2783422
   },
   "Zenlesszonezeroleaks__1y854e0": {
     "subreddit": "Zenlesszonezeroleaks_",
@@ -1110,6 +1116,96 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y854e0/band_practice_is_in_full_swing_proxies_what_role/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y85lzb": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y85lzb/the_final_battle_before_dawn_resources_sharing/",
+    "message_id": "1576457813956235417",
+    "delivered_at": 1795927228,
+    "published_ts": 1795926616,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [The Final Battle Before Dawn | Resources Sharing](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y85lzb/the_final_battle_before_dawn_resources_sharing/)\n*by cakeel- in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/zpyjrhhvbh4i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 40   \u2022   \ud83d\udd50 <t:1795926616:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y85lzb/the_final_battle_before_dawn_resources_sharing/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
