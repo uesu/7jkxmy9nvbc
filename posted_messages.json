@@ -39,52 +39,62 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/0jtg4op42j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/qhc016u42j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/7rz4p6y42j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/b6kom0252j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/hih3qj452j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/iattmm652j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/hs7v0m852j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/9rd55la52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/0x9f1tc52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/o0gudse52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             }
@@ -105,38 +115,44 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/d13hlxh52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/ucie98k52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/y18nh9m52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/2in6d6o52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/4ax8glq52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/6yvz3et52j4i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1795947560:f>"
+              "content": "-# \ud83d\udcac 69 \ud83d\udc4d 291   \u2022   \ud83d\udd50 <t:1795947560:f>"
             },
             {
               "type": 14,
@@ -190,7 +206,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1576545917413363824"
+    ],
+    "continuations": [],
+    "last_checked": 1795966243.119453,
+    "edited_at": 1795966243.123574
   },
   "WutheringWavesLeaks_1y8c6ci": {
     "subreddit": "WutheringWavesLeaks",
@@ -1365,5 +1387,99 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y8h3l9": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y8h3l9/zzzfes_astra_yao_new_song/",
+    "message_id": "1576621457612742757",
+    "delivered_at": 1795966238,
+    "published_ts": 1795965560,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [ZZZFES Astra Yao new song](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8h3l9/zzzfes_astra_yao_new_song/)\n*by PriscentSnow in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "(my own translation at the start:)\n\nToday is FES's third day and we've prepared a surprise for all of you\n\nCan you all guess what it is?\n\nThat's right, because there are always people asking when is Astra Yao (\u5609\u97f3, Jia Yin in Chinese) releasing a new song?\n\nSo today, we have prepared Astra Yao's new song for everyone\n\nWhat this song is portraying, is a mother, with her tender love, rescues her child from the hollows (Its referencing 'The Heartbeat' movie in ZZZ)\n\nThis song is a gift for everyone here tonight. May you all be protected by love and I hope you all would be calm and quietly join in me finishing this song, can you all do that?\n\n100,000 Heartbeats (the song's name and also the 'The Heartbeat' movie name in Chinese), a gift to you all"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Famjgypvihk4i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Famjgypvihk4i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 10 \ud83d\udc4d 74   \u2022   \ud83d\udd50 <t:1795965560:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8h3l9/zzzfes_astra_yao_new_song/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 2
   }
 }
