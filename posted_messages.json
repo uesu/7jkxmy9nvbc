@@ -11,209 +11,6 @@
     "retracted_at": 1795954230,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "WutheringWavesLeaks_1y8bgqx": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1y8bgqx/40_new_enemies_via_seele/",
-    "message_id": "1576545917413363824",
-    "delivered_at": 1795948235,
-    "published_ts": 1795947560,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [4.0 | New Enemies via Seele](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y8bgqx/40_new_enemies_via_seele/)\n*by Delumenum in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/0jtg4op42j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/qhc016u42j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/7rz4p6y42j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/b6kom0252j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/hih3qj452j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/iattmm652j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/hs7v0m852j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/9rd55la52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/0x9f1tc52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/o0gudse52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/d13hlxh52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ucie98k52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/y18nh9m52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/2in6d6o52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/4ax8glq52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/6yvz3et52j4i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 69 \ud83d\udc4d 291   \u2022   \ud83d\udd50 <t:1795947560:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y8bgqx/40_new_enemies_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 2,
-    "message_ids": [
-      "1576545917413363824"
-    ],
-    "continuations": [],
-    "last_checked": 1795966243.119453,
-    "edited_at": 1795966243.123574
-  },
   "WutheringWavesLeaks_1y8c6ci": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1y8c6ci/40_anna_environmental_effect_via_fs/",
@@ -1354,6 +1151,123 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
+  "WutheringWavesLeaks_1y8hxga": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1y8hxga/echo_crossing_new_horizons_weekly_questions/",
+    "delivered_at": 1795968042,
+    "published_ts": 1795967738,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Echo Crossing: New Horizons - Weekly Questions & Discussions Megathread](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y8hxga/echo_crossing_new_horizons_weekly_questions/)\n*by BriefVisit729 in r/WutheringWavesLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "Please use this thread for discussion, questions, or other topics related to the game. Off-topic discussions are welcome. **STORY LEAKS MUST BE PROPERLY SPOILER TAGGED**\n\nThank you to u/GlitteringEliakim for the megathread title. Remember to be respectful to others and follow the rules.\n\n---\n\n**Guides & Wikis:**\n\n* http://encore.moe (Character wiki + Voicelines in all languages + Leaked OSTs)\n* [Interactive Map 1](https://wuthering.gg/map)\n* [Interactive Map 2](https://www.ghzs666.com/wutheringwaves-map#/?map=default)\n* http://ww.nanoka.cc (Hakush-adjacent site)\n* [Prydwen](https://www.prydwen.gg/wuthering-waves/) (Guides and Builds)\n* https://tethys.gg/ (Community-run guide by theorycrafters and speedrunners)\n* [Wuwa Wiki](https://wuwa.wiki/en)\n\nRIP Hakush\n\n---\n\n**Resources:**\n\n* [Banner Countdown](https://wuthering-countdown.gengamer.in/)\n* [BlackClears' 3.x Wuwa Calcs](https://docs.google.com/spreadsheets/d/1VGNYxq9nmxxRcA719RzfhXFHg8dtCWJmZ9WP-iq5AcQ/edit?gid=262258431#gid=262258431) (Calcs and more calcs)\n* [DPR Calc Results](https://docs.google.com/spreadsheets/d/1eoCTrwYIsRpacvL3KrcQpR5rwY3pbJ6gEljZdBj_DHs/edit?gid=1550476759#gid=1550476759) (Pre-Release/Beta Calc, **reminder that everything is stc and NOT indicative of a character's actual performance in game**)\n* [Maygi's Wuwa DPS Calculator spreadsheet](https://docs.google.com/spreadsheets/d/1vTbG2HfkVxyqvNXF2taikStK-vJJf40QrWa06Fgj17c/edit?usp=sharing) (Can be modified to work with leaked character info, note that **leak info are stc**)\n* [Riley's Calcs](https://riley31415.github.io/wuwa_calc/) (Another damage calculator)\n* [Wudamage](https://wudamage.com/) (Damage Simulator)\n* https://www.wutheringtools.com/ (Build optimizer)\n* [Wuwa Bookkeeping](https://docs.google.com/spreadsheets/d/1msSsnWBcXKniykf4rWQCEdk2IQuB9JHy/edit?gid=792709623#gid=792709623)\n* [Wuwalab](https://wuwalab.com/) (Another Damage Simulator)\n* [Wuwa Tracker](https://wuwatracker.com) (Achievement Tracker, Pull Tracker, Event Timeline, Ascension Planner)\n\n*If you're the owner of any of these resources and would like them to be removed from this list, please inform me via Chat*\n\n---\n\n**Frequently Asked Questions (FAQ):**\n\n**Q1: Banners?**\n\n3.8 2nd Phase: Yangyang: Xuanling, Suisui, Hiyuki with Danjin, Baizhi, Yuanwu\n\n4.0 1st Phase: Anna, Mornye, Aemeath with Chixia, Mortefi, Lumi\n\n4.0 2nd Phase: Lucielle, Qingxiao, Denia, with Aalto, Yangyang, Buling\n\n4.1 Amethyst, Cairn\n\n4.2 I.YA, Gordia\n\n4.3 Simulsys, April\n\n---\n\n**Q2: Future characters? (STC)**\n\nAnna | 5\\* Fusion Rectifier\n\n[Preview](https://www.youtube.com/shorts/ajNz2sMG5z0) | [Drip](https://www.youtube.com/shorts/9H7MSbUuLPI) | [Nanoka](https://ww.nanoka.cc/character/1213) | [Sig](https://ww.nanoka.cc/weapon/21010114) | [Set](https://ww.nanoka.cc/echo/6000242) **Major Spoilers for 4C**\n\nCombat Roles: Fast Concerto, Basic Attack DMG, DMG Amplification, Basic Attack DMG Amplification, Tune Break Boost, Tune Stability Response & Rupture Response.\n\n---\n\nLucielle | 5\\* Spectro Pistol\n\n[Preview](https://www.youtube.com/shorts/n0ueQ8jAwQc) | [Drip](https://www.youtube.com/shorts/9aS5yX_1xuk) | [Nanoka](https://ww.nanoka.cc/character/1513) | [Sig](https://ww.nanoka.cc/weapon/21030086) | [Set](https://ww.nanoka.cc/echo/6000252) **Major Spoilers for 4C**\n\nCombat Roles: Healing/Sustain, DMG Amplification, Off-Tune Buildup Efficiency, Tune Stability Response & Rupture Response.\n\n---"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.ytimg.com/vi/ajNz2sMG5z0/maxresdefault.jpg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 5   \u2022   \ud83d\udd50 <t:1795967738:f> \u2022 \ud83d\udcdc Page 1/2"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y8hxga/echo_crossing_new_horizons_weekly_questions/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://www.youtube.com/shorts/ajNz2sMG5z0",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "continuations": [],
+    "continuation_next": 1,
+    "message_ids": [
+      "1576629012107755648",
+      "1576629016352522241"
+    ],
+    "last_checked": 1795968050.2129066,
+    "message_id": "1576629012107755648",
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "continuation_completed_at": 1795968050.2130105,
+    "extra_message_ids": [
+      "1576629031065886921"
+    ],
+    "youtube_message_id": "1576629031065886921"
+  },
   "Zenlesszonezeroleaks__1y8h3l9": {
     "subreddit": "Zenlesszonezeroleaks_",
     "path": "/r/Zenlesszonezeroleaks_/comments/1y8h3l9/zzzfes_astra_yao_new_song/",
@@ -1373,7 +1287,7 @@
             },
             {
               "type": 10,
-              "content": "(my own translation at the start:)\n\nToday is FES's third day and we've prepared a surprise for all of you\n\nCan you all guess what it is?\n\nThat's right, because there are always people asking when is Astra Yao (\u5609\u97f3, Jia Yin in Chinese) releasing a new song?\n\nSo today, we have prepared Astra Yao's new song for everyone\n\nWhat this song is portraying, is a mother, with her tender love, rescues her child from the hollows (Its referencing 'The Heartbeat' movie in ZZZ)\n\nThis song is a gift for everyone here tonight. May you all be protected by love and I hope you all would be calm and quietly join in me finishing this song, can you all do that?\n\n100,000 Heartbeats (the song's name and also the 'The Heartbeat' movie name in Chinese), a gift to you all"
+              "content": "(translation by me for the start:)\n\nToday is FES's third day and we've prepared a surprise for all of you\n\nCan you all guess what it is?\n\nThat's right, because there are always people asking when is Astra Yao (\u5609\u97f3, Jia Yin in Chinese) releasing a new song?\n\nSo today, we have prepared Astra Yao's new song for everyone\n\nWhat this song is portraying, is a mother, with her tender love, rescues her child from the hollows (Its referencing 'The Heartbeat' movie in ZZZ)\n\nThis song is a gift for everyone here tonight. May you all be protected by love and I hope you all would be calm and quietly join in me finishing this song, can you all do that?\n\n100,000 Heartbeats (the song's name and also the 'The Heartbeat' movie name in Chinese), a gift to you all"
             },
             {
               "type": 14,
@@ -1392,7 +1306,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 10 \ud83d\udc4d 74   \u2022   \ud83d\udd50 <t:1795965560:f>"
+              "content": "-# \ud83d\udcac 17 \ud83d\udc4d 152   \u2022   \ud83d\udd50 <t:1795965560:f>"
             },
             {
               "type": 14,
@@ -1446,7 +1360,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 2
+    "relay_revision": 3,
+    "message_ids": [
+      "1576621457612742757"
+    ],
+    "continuations": [],
+    "last_checked": 1795968047.4480464,
+    "edited_at": 1795968047.4513881
   },
   "Zenlesszonezeroleaks__1y8hfrm": {
     "subreddit": "Zenlesszonezeroleaks_",
