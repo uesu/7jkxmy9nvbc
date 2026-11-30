@@ -116,6 +116,18 @@
     "message_id": "1576918392139419689",
     "delivered_at": 1796037031,
     "published_ts": 1796036963,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796055030,
+    "retracted_reason": "removed by Reddit (moderator)"
+  },
+  "NTELeaks_1y9bulm": {
+    "subreddit": "NTELeaks",
+    "path": "/r/NTELeaks/comments/1y9bulm/cruise_ship_leak/",
+    "message_id": "1576993860092166337",
+    "delivered_at": 1796055030,
+    "published_ts": 1796054648,
     "payload": {
       "flags": 32768,
       "components": [
@@ -125,15 +137,35 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Any new info about 1.6 characters??](https://www.reddit.com/r/NTELeaks/comments/1y95jdv/any_new_info_about_16_characters/)\n*by sl_cyber in r/NTELeaks*"
+              "content": "### [Cruise Ship Leak](https://www.reddit.com/r/NTELeaks/comments/1y9bulm/cruise_ship_leak/)\n*by Wandering_Panda28 in r/NTELeaks*"
             },
             {
               "type": 10,
-              "content": "Have enough pulling mats for a A2 character with Bis arc. Will there be good dps in 1.6 to go alongside with my zankou team?"
+              "content": "\u201cLeak: Your Own Cruise Ship\n\nAn unreleased system has been discovered in the game client: a personal cruise ship owned by the player. It is part of the Housing System.\n\nWhat the Game Files Reveal\n\n* The cruise ship must be purchased, and each ship has its own unique ID.\n* Each ship has multiple decks, numbered by floor. Each deck contains its own cabins.\n* Each cabin can be assigned a specific purpose:\n* Guest Room\n* Gym\n* Mahjong Room\n* Alternatively, a cabin can remain unassigned. Based on the UI key ui_cruise_room_undecorated, this appears to mean Undecorated.\n* Cabins can be upgraded through multiple levels. Each level has its own interior, icon, description, and apparently a bonus.\n* The cruise ship can be docked at a pier, moved, or removed. The pier maintains a list of owned ships.\n* When logging into the game, the server sends account data containing two tables related to the cruise ship:\n* CruiseShipDataRec\n* CruiseShipRoomDataRec\nHowever, both tables are currently empty.\n* The Housing Settings already contain fields for ship and cabin tables, but they are not populated. There are currently no models, interiors, icons, or text descriptions in the files for any language.\n* Purchasing a ship and upgrading its cabins are currently only possible through developer debugging commands:\n* PurchaseCruiseShip\n* UpgradeCruiseRoom\n\nAdditional Speculation\n\nConsidering the previous yacht leak, where the acquisition source in the game files was Mystery Boxes, the cruise ship will most likely become the first piece of real estate obtainable through Mystery Boxes.\n\nDisclaimer\n\nThis is an analysis of game files and terminology. Everything described here is subject to change before release.\u201d\n\nTranslated with Ai.\nSource: nte_tamato_news"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2hzqze7lwr4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/mv2dbf7lwr4i1.jpeg"
+                  }
+                }
+              ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1796036963:f>"
+              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1796054648:f>"
             },
             {
               "type": 14,
@@ -147,7 +179,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1y95jdv/any_new_info_about_16_characters/",
+                  "url": "https://www.reddit.com/r/NTELeaks/comments/1y9bulm/cruise_ship_leak/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
