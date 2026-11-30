@@ -1,4 +1,103 @@
 {
+  "AnantaLeaks_1y93u0q": {
+    "subreddit": "AnantaLeaks",
+    "path": "/r/AnantaLeaks/comments/1y93u0q/rumored_list_of_anantas_game_modes_and_how_many/",
+    "message_id": "1576981267881140266",
+    "delivered_at": 1796052029,
+    "published_ts": 1796030646,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Rumored list of Ananta's game modes and how many players each supports](https://www.reddit.com/r/AnantaLeaks/comments/1y93u0q/rumored_list_of_anantas_game_modes_and_how_many/)\n*by Current_Acadia7583 in r/AnantaLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "Source - Bilibili user UID: 3494361258002558"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2nyjx4u7xp4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ffhpgjx7xp4i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796030646:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1y93u0q/rumored_list_of_anantas_game_modes_and_how_many/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "Genshin_Impact_Leaks_1y98gcf": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1y98gcf/about_yelan_liyue_buffs_via_mona/",
