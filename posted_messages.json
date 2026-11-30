@@ -90,191 +90,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "WutheringWavesLeaks_1y93imq": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1y93imq/40_special_circuit_ui_on_matrix_via_seele/",
-    "message_id": "1576888173051777095",
-    "delivered_at": 1796029831,
-    "published_ts": 1796029442,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [4.0 | Special Circuit UI on Matrix via seele](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93imq/40_special_circuit_ui_on_matrix_via_seele/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/tfcvr0eetp4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/31r7u5ugtp4i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 6 \ud83d\udc4d 11   \u2022   \ud83d\udd50 <t:1796029442:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93imq/40_special_circuit_ui_on_matrix_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "WutheringWavesLeaks_1y93l99": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1y93l99/40_more_mech_stuffs_via_seele/",
-    "message_id": "1576888191829672010",
-    "delivered_at": 1796029831,
-    "published_ts": 1796029725,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [4.0 | More Mech Stuffs via seele](https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93l99/40_more_mech_stuffs_via_seele/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/3cbfyfcgup4i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 11   \u2022   \ud83d\udd50 <t:1796029725:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1y93l99/40_more_mech_stuffs_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "WutheringWavesLeaks_1y95e18": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1y95e18/december_calendar_next_stop_new_adventure/",
@@ -918,6 +733,176 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y97b8d/cecilia_npc_vs_playable_model_comparison_by/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y99n5h": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y99n5h/new_eridan_vol_08_moonlit_promenade_translated/",
+    "message_id": "1576971237379276955",
+    "delivered_at": 1796049639,
+    "published_ts": 1796049329,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [New Eridan Vol. 08 | Moonlit Promenade (translated)](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y99n5h/new_eridan_vol_08_moonlit_promenade_translated/)\n*by PriscentSnow in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "translation by me\n\nalso more on the title \"Ennada\" bangboo pun:\n\nEnnada (\u6069\u5a1c\u59b2) is the a chinese nickname for the trio. It combines the last names of each Sunbringer in chinese to form it Lindverne (\u6797\u5fb7\u8587**\u6069**), Dracaene(\u5fb7\u857e\u742a**\u5a1c**), and Eldreda (\u827e\u723e**\u59b2**)\n\nessentially its a bangboo pun, \"because they're just so adorable\""
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2gtaywyyfr4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/mls3dwyyfr4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/4l2ijcyzfr4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ps35mvyyfr4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ai9b7cyzfr4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/kxv67wyyfr4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ay9x1gyzfr4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/cq1cmvyyfr4i1.gif"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/s7itncyzfr4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/m0c18xyyfr4i1.gif"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/h2yyhkzzfr4i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/9ft4vyyyfr4i1.gif"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/b3dj6cyzfr4i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 42   \u2022   \ud83d\udd50 <t:1796049329:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y99n5h/new_eridan_vol_08_moonlit_promenade_translated/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
