@@ -103,9 +103,11 @@ class _Session:
     a test can prove exactly how many round-trips a path costs.
     """
 
-    def __init__(self, patch_replies=None, patch_default=None, patch_status=200, message_reply=None, message_status=503):
+    def __init__(self, patch_replies=None, patch_default=None, patch_status=200, message_reply=None,
+                 message_status=503, patch_headers=None):
         self.message_reply = message_reply
         self.message_status = message_status
+        self.patch_headers = dict(patch_headers or {})
         self.routes = {}
         self.patch_replies = list(patch_replies or [])
         self.patch_default = patch_default if patch_default is not None else {"components": []}
@@ -151,7 +153,7 @@ class _Session:
     def patch(self, url, json=None, **kw):
         self.patches.append((url, json))
         payload = self.patch_replies.pop(0) if self.patch_replies else self.patch_default
-        return _Resp(self.patch_status, {}, payload)
+        return _Resp(self.patch_status, self.patch_headers, payload)
 
     def urls(self, method=None):
         return [u for m, u, _ in self.requests if method is None or m == method]
@@ -625,6 +627,17 @@ try:
             _s, [("https://discord.com/api/webhooks/1/abc", "999", _payload, "WW/2105")]))
         check(f"media revalidation: terminal GET {status} prevents pointless edit", _s.patches == [])
 
+    x3.reset_media_heal_run_stats()
+    x3.reset_media_heal_run_stats()
+    with patch.object(x3.time, "time", return_value=1_800_000_000):
+        _s = _Session(patch_replies=[_COLD], patch_status=500)
+        _left = asyncio.run(x3.heal_unresolved_media(
+            _s, [("https://discord.com/api/webhooks/1/abc", "999", _payload, "WW/2105")]))
+    check("media-heal transient in-run PATCH 500 is carried with a 20-minute cooldown",
+          len(_s.patches) == 1 and len(_left) == 1 and len(_left[0]) == 5
+          and _left[0][4] == 1_800_000_000 + 20 * 60
+          and x3.MEDIA_HEAL_RUN_STATS["retryable_edit_errors"] == 1)
+
     _s = _Session(patch_replies=[_COLD] * 10)
     asyncio.run(x3.heal_unresolved_media(
         _s, [("https://discord.com/api/webhooks/1/abc", "999", _payload, "WW/2105")]))
@@ -690,11 +703,16 @@ try:
     x3.DEFAULT_WEBHOOK_URL = _WEBHOOK
 
     # --- heal_unresolved_media now reports what it could not heal ---
+    x3.reset_media_heal_run_stats()
     _s = _Session(patch_replies=[_COLD_1080] * 10)
     _left = asyncio.run(x3.heal_unresolved_media(_s, [(_WEBHOOK, "999", _CARD, _KEY)]))
     check("r100 heal: ten bounded in-run edits are made and the still-unresolved message is "
           "RETURNED instead of forgotten",
           len(_s.patches) == 10 and _left == [(_WEBHOOK, "999", _CARD, _KEY)], str(_left))
+    check("media-heal metrics count queued message, patches, and exhausted result",
+          x3.MEDIA_HEAL_RUN_STATS["queued"] == 1
+          and x3.MEDIA_HEAL_RUN_STATS["in_run_patches"] == 10
+          and x3.MEDIA_HEAL_RUN_STATS["exhausted"] == 1)
     _s = _Session(patch_replies=[_COLD_1080, _WARM_1080])
     check("r100 heal: a message that resolves on an identical edit is not returned",
           asyncio.run(x3.heal_unresolved_media(_s, [(_WEBHOOK, "999", _CARD, _KEY)])) == []
@@ -724,6 +742,16 @@ try:
           == "Wuthering_Waves"
           and x3.media_heal_record("1", {}, "Ananta_EN_1", _NOW)["account"] == "Ananta_EN")
 
+    # A transient in-run 429 is carried with the server-provided cooldown.
+    with patch.object(x3.time, "time", return_value=_NOW):
+        _s = _Session(message_reply=_COLD_1080, message_status=200, patch_status=429,
+                      patch_headers={"Retry-After": "1800"})
+        _left = asyncio.run(x3.heal_unresolved_media(_s, [(_WEBHOOK, "999", _CARD, _KEY)]))
+    _out = _carry(_Session(), {}, _left, now=_NOW)
+    check("media-heal 429 Retry-After is persisted before the next edit is allowed",
+          len(_left) == 1 and len(_left[0]) == 5
+          and _out[_KEY]["next_edit_at"] == _NOW + 1800)
+
     # --- the next run: the carried message gets ONE identical edit ---
     _later = _NOW + 10 * 60
     _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_WARM_1080])
@@ -735,9 +763,30 @@ try:
     _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_COLD_1080])
     _out = _carry(_s, _recs, [], now=_later)
     check("r100 carry: still cold after the carried edit -> kept with runs=1 and a fresh last_checked "
-          "(first_seen untouched) — exactly one edit this run",
-          _out == {_KEY: dict(_recs[_KEY], runs=1, last_checked=_later)} and len(_s.patches) == 1,
+          "(first_seen untouched) — next edit due in 20 minutes",
+          _out == {_KEY: dict(_recs[_KEY], runs=1, last_checked=_later,
+                               next_edit_at=_later + 20 * 60)} and len(_s.patches) == 1,
           str(_out))
+    _backoff_record = _out
+    x3.reset_media_heal_run_stats()
+    _s = _Session(message_reply=_COLD_1080, message_status=200)
+    _out = _carry(_s, _backoff_record, [], now=_later + 10 * 60)
+    check("r100 carry: during backoff, still GET-checks but skips PATCH and avoids cache churn",
+          _out == _backoff_record and len(_s.urls("GET")) == 1 and _s.patches == []
+          and x3.MEDIA_HEAL_RUN_STATS["carry_deferred"] == 1)
+    _s = _Session(message_reply=_WARM_1080, message_status=200)
+    check("r100 carry: GET detects self-resolution during backoff without an edit",
+          _carry(_s, _backoff_record, [], now=_later + 10 * 60) == {}
+          and len(_s.urls("GET")) == 1 and _s.patches == [])
+    _due = _later + 20 * 60
+    _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_COLD_1080])
+    _out = _carry(_s, _backoff_record, [], now=_due)
+    check("r100 carry: next edit runs at its due time and backs off to 40 minutes",
+          len(_s.patches) == 1 and _out[_KEY]["runs"] == 2
+          and _out[_KEY]["next_edit_at"] == _due + 40 * 60)
+    check("media-heal carry backoff grows 20, 40, then caps at 60 minutes",
+          [x3.media_heal_carry_backoff_seconds(n) // 60 for n in (1, 2, 3, 10)]
+          == [20, 40, 60, 60])
     _s = _Session(message_reply=_WARM_1080, message_status=200)
     _out = _carry(_s, _recs, [], now=_later)
     check("r100 carry: resolved on its own by the next run -> dropped after the GET, no edit",
@@ -746,11 +795,24 @@ try:
         _s = _Session(message_status=_status)
         check(f"r100 carry: GET {_status} (deleted message / changed webhook) -> dropped, no edit",
               _carry(_s, _recs, [], now=_later) == {} and _s.patches == [])
+    x3.reset_media_heal_run_stats()
     _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_COLD_1080],
                   patch_status=500)
     _out = _carry(_s, _recs, [], now=_later)
-    check("r100 carry: a failed edit (HTTP 500) keeps the record for the next run",
-          _out == {_KEY: dict(_recs[_KEY], runs=1, last_checked=_later)}, str(_out))
+    check("r100 carry: a failed edit (HTTP 500) stays pending with the 20-minute backoff",
+          _out == {_KEY: dict(_recs[_KEY], runs=1, last_checked=_later,
+                               next_edit_at=_later + 20 * 60)}, str(_out))
+    check("carry edit failure increments the retryable-error metric",
+          x3.MEDIA_HEAL_RUN_STATS["retryable_edit_errors"] == 1)
+    _s = _Session(message_reply=_COLD_1080, message_status=200, patch_status=400)
+    check("r100 carry: non-retryable client edit errors are terminal and not retried",
+          _carry(_s, _recs, [], now=_later) == {} and len(_s.patches) == 1
+          and x3.MEDIA_HEAL_RUN_STATS["terminal_stops"] == 1)
+    _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_COLD_1080],
+                  patch_status=429, patch_headers={"Retry-After": "1800"})
+    _out = _carry(_s, _recs, [], now=_later)
+    check("r100 carry: HTTP 429 honors Retry-After when it exceeds the normal cooldown",
+          _out[_KEY]["next_edit_at"] == _later + 1800)
     _s = _Session(message_reply=_COLD_1080, message_status=200, patch_replies=[_COLD_1080])
     _expired = _NOW + x3.MEDIA_HEAL_CARRY_HOURS * 3600 + 1
     check("r100 carry: past MEDIA_HEAL_CARRY_HOURS the record is dropped without any request",

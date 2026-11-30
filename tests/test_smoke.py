@@ -7841,7 +7841,11 @@ def _app_summary_shell(kind, log_text, status="success", epochs=True, twitter_ca
 _app_tw_log = "\n".join(
     f"2026-10-17 04:00:42,885 [INFO] [{account}] feed OK via https://nitter.test — {count} entries."
     for account, count in [("Ananta_EN",17),("HonkaiNA",20),("Wuthering_Waves",21),("PomPom_HonkaiSR",20),("TYPEII_EN",20)]
-) + "\n2026-10-17 04:00:45,346 [INFO] V3 Posted: TYPEII_EN_fixture (lang=en | source=fxtwitter)\n"
+) + "\n2026-10-17 04:00:45,346 [INFO] V3 Posted: TYPEII_EN_fixture (lang=en | source=fxtwitter)\n" \
+    + "2026-10-17 04:00:45,347 [INFO] MEDIA-HEAL SUMMARY: enabled=1 scope=video delay_s=10 attempts=10 " \
+      "carry_hours=6 queued=1 in_run_patches=3 resolved_get=0 resolved_patch=1 exhausted=0 " \
+      "terminal_stops=0 retryable_edit_errors=0 revalidation_errors=0 carry_checked=1 carry_patches=1 " \
+      "carry_resolved_get=1 carry_resolved_patch=0 carry_deferred=0 carry_pending=0 carry_dropped=0 carry_expired=0\n"
 _app_tw_summary = _app_summary_shell("twitter", _app_tw_log)
 check("existing Twitter summary handles timestamp-prefixed five-account production format",
       "accounts observed in feed logs: 5" in _app_tw_summary
@@ -7849,6 +7853,10 @@ check("existing Twitter summary handles timestamp-prefixed five-account producti
       and "successful feeds: 5" in _app_tw_summary
       and "new candidates: not separately measured by this log format" in _app_tw_summary
       and "posts delivered: 1" in _app_tw_summary and "cache: success" in _app_tw_summary)
+check("Twitter step summary surfaces bounded engine healing counters and playback caveat",
+      "### Media healing (engine counters)" in _app_tw_summary
+      and "queued=1 in_run_patches=3" in _app_tw_summary
+      and "not client playback confirmation" in _app_tw_summary)
 _app_fail_log = (_app_tw_log + "2026-10-17 04:00:46,000 [WARNING] [Offline] NO working nitter instance this run\n"
                  "2026-10-17 04:00:46,001 [INFO] [Offline] skipping — no feed / 0 entries.\n")
 _app_fail_summary = _app_summary_shell("twitter", _app_fail_log, status="failure")
@@ -7858,7 +7866,8 @@ check("failed-feed and account observations handle logger prefixes without doubl
 _app_empty_summary = _app_summary_shell("twitter", None, epochs=False)
 check("missing Twitter output is unavailable, not a healthy no-op or fabricated runtime",
       "**Runtime:** unavailable" in _app_empty_summary and "observation coverage: unavailable" in _app_empty_summary
-      and "new candidates: not separately measured" in _app_empty_summary)
+      and "new candidates: not separately measured" in _app_empty_summary
+      and "MEDIA-HEAL SUMMARY line" in _app_empty_summary)
 # Summary diagnostics use fixed categories and never echo the source log (which may contain secrets).
 _diag_log = ("[ERROR] Discord error 429 for account: secret-token-123456\n"
              "[ERROR] Error fetching FxTwitter data (original) for 123: secret-token-123456\n"

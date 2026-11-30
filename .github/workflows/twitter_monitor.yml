@@ -259,6 +259,7 @@ jobs:
             echo "- failed feeds: ${feeds_failed}"
             echo "- empty feeds: ${feeds_empty}"
             v3_summary=$(grep -o 'V3 SUMMARY:.*' twitter_monitor.log 2>/dev/null | tail -n 1 || true)
+            media_heal_summary=$(grep -o 'MEDIA-HEAL SUMMARY:.*' twitter_monitor.log 2>/dev/null | tail -n 1 || true)
             engine_new_candidates=""
             if [ -n "$v3_summary" ]; then
               engine_new_candidates=$(printf '%s' "$v3_summary" | sed -nE 's/.*new_candidates=([0-9]+).*/\1/p')
@@ -312,6 +313,14 @@ jobs:
               echo "- dedup guard errors: $(count_matches 'DEDUP GUARD:')"
             else
               echo "- diagnostic coverage: unavailable (empty or missing log)"
+            fi
+            echo
+            echo "### Media healing (engine counters)"
+            if [ -n "$media_heal_summary" ]; then
+              echo "- ${media_heal_summary#MEDIA-HEAL SUMMARY: }"
+              echo "- counters describe Discord message metadata and API outcomes, not client playback confirmation"
+            else
+              echo "- unavailable (no MEDIA-HEAL SUMMARY line; the engine may not have reached its final summary)"
             fi
             echo
             echo "### Deduplication state (round 119)"

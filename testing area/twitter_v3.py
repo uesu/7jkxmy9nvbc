@@ -435,12 +435,64 @@ MEDIA_HEAL_ATTEMPTS = min(10, max(1, _env_int("MEDIA_HEAL_ATTEMPTS", 10)))
 # hygiene rule never drops its keys, which ARE dedup keys) and every later
 # run re-checks it: one GET (resolved on its own? dropped), else ONE
 # identical edit, until it resolves or MEDIA_HEAL_CARRY_HOURS have passed.
+# Later edits now back off 20 -> 40 -> 60 min while each run keeps a cheap
+# GET-only check, so long cold periods do not trigger a PATCH every run.
 # Only the ACCOUNT is stored (the webhook is re-read from the environment on
 # the next run), the message id and the identical payload — never a webhook
 # URL. 0 = off (pre-round-100 behaviour: warn and forget).
 MEDIA_HEAL_CARRY_HOURS = max(0, _env_int("MEDIA_HEAL_CARRY_HOURS", 6))
 MEDIA_HEAL_PENDING_FILE = "media_heal_carry.json"
 MEDIA_HEAL_CARRY_MAX_PER_RUN = 20   # sanity bound on carried messages per run
+# Once a carried edit still returns unresolved media, keep checking by GET on
+# later runs but space subsequent PATCHes at 20, 40, then 60 minutes (capped).
+# The GET can observe Discord's proxy resolving the asset without another edit.
+MEDIA_HEAL_CARRY_BACKOFF_BASE_MINUTES = 20
+MEDIA_HEAL_CARRY_BACKOFF_MAX_MINUTES = 60
+
+_MEDIA_HEAL_STAT_KEYS = (
+    "queued", "in_run_patches", "resolved_get", "resolved_patch", "exhausted",
+    "terminal_stops", "retryable_edit_errors", "revalidation_errors", "carry_checked", "carry_patches",
+    "carry_resolved_get", "carry_resolved_patch", "carry_deferred", "carry_pending",
+    "carry_dropped", "carry_expired",
+)
+MEDIA_HEAL_RUN_STATS: dict[str, int] = {}
+
+
+def reset_media_heal_run_stats() -> None:
+    """Reset the bounded per-run counters used by the Actions summary."""
+    MEDIA_HEAL_RUN_STATS.clear()
+    MEDIA_HEAL_RUN_STATS.update({key: 0 for key in _MEDIA_HEAL_STAT_KEYS})
+
+
+def _media_heal_stat(name: str, amount: int = 1) -> None:
+    if name in MEDIA_HEAL_RUN_STATS:
+        MEDIA_HEAL_RUN_STATS[name] += amount
+
+
+def media_heal_carry_backoff_seconds(edit_runs: int) -> int:
+    """Cooldown after a carried PATCH still fails to resolve media."""
+    runs = max(1, int(edit_runs))
+    base = max(1, int(MEDIA_HEAL_CARRY_BACKOFF_BASE_MINUTES))
+    maximum = max(base, int(MEDIA_HEAL_CARRY_BACKOFF_MAX_MINUTES))
+    if base >= maximum:
+        return maximum * 60
+    max_exponent = 0
+    while base * (2 ** max_exponent) < maximum:
+        max_exponent += 1
+    exponent = min(runs - 1, max_exponent)
+    return min(base * (2 ** exponent), maximum) * 60
+
+
+def _media_heal_retry_after_epoch(headers, now=None) -> int:
+    """Translate a numeric Retry-After header to epoch seconds, or return 0."""
+    try:
+        retry_after = max(0.0, float((headers or {}).get("Retry-After")))
+    except (TypeError, ValueError):
+        return 0
+    return int((time.time() if now is None else now) + retry_after)
+
+
+reset_media_heal_run_stats()
 # ---------------------------------------------------------------------------
 # ■ ROUND 56 (2026-10-02): MEDIA-HEAL SCOPE — VIDEOS ONLY BY DEFAULT
 # The only confirmed broken tile in production was a VIDEO (round 47,
@@ -1124,6 +1176,7 @@ async def heal_unresolved_media(session: aiohttp.ClientSession, pending: list) -
     """
     if not (MEDIA_HEAL and MEDIA_HEAL_SCOPE != "off" and pending):
         return []
+    _media_heal_stat("queued", len(pending))
 
     async def heal_one(webhook_url, message_id, payload, key):
         url = f"{webhook_url}/messages/{message_id}?with_components=true"
@@ -1139,31 +1192,51 @@ async def heal_unresolved_media(session: aiohttp.ClientSession, pending: list) -
                                 and not heal_eligible_items(message)):
                             logging.info(f"MEDIA-HEAL {key}: skipped after revalidation — "
                                          "no unresolved eligible media remains.")
+                            _media_heal_stat("resolved_get")
                             return
                     elif current.status in (401, 403, 404):
                         logging.info(f"MEDIA-HEAL {key}: revalidation HTTP {current.status}; stopped.")
+                        _media_heal_stat("terminal_stops")
                         return
+                    else:
+                        _media_heal_stat("revalidation_errors")
+                        logging.info(f"MEDIA-HEAL {key}: revalidation HTTP {current.status}; "
+                                     "retaining bounded edit policy.")
             except Exception:
                 # A transient GET failure does not disable the existing bounded heal.
+                _media_heal_stat("revalidation_errors")
                 logging.info(f"MEDIA-HEAL {key}: revalidation unavailable; retaining bounded edit.")
             try:
+                _media_heal_stat("in_run_patches")
                 async with session.patch(url, json=payload) as resp:
                     if resp.status != 200:
-                        body = await resp.text()
-                        logging.error(f"MEDIA-HEAL {key}: edit HTTP {resp.status} "
-                                      f"({body[:200]})")
+                        logging.error(f"MEDIA-HEAL {key}: edit HTTP {resp.status}.")
+                        if resp.status == 429 or 500 <= resp.status <= 599:
+                            _media_heal_stat("retryable_edit_errors")
+                            retry_at = int(time.time()) + media_heal_carry_backoff_seconds(1)
+                            retry_after_epoch = _media_heal_retry_after_epoch(resp.headers)
+                            if retry_after_epoch:
+                                retry_at = max(retry_at, retry_after_epoch)
+                            # Defer transient failures to carry-over; honor
+                            # Discord's Retry-After when it exceeds the baseline.
+                            return (webhook_url, message_id, payload, key, retry_at)
+                        _media_heal_stat("terminal_stops")
                         return
                     edited = await resp.json()
             except Exception as e:
-                logging.error(f"MEDIA-HEAL {key}: edit error {e}")
-                return
+                _media_heal_stat("retryable_edit_errors")
+                logging.error(f"MEDIA-HEAL {key}: edit error ({type(e).__name__}); carrying to a later run.")
+                retry_at = int(time.time()) + media_heal_carry_backoff_seconds(1)
+                return (webhook_url, message_id, payload, key, retry_at)
             still_bad = heal_eligible_items(edited)
             if not still_bad:
+                _media_heal_stat("resolved_patch")
                 logging.info(f"MEDIA-HEAL {key}: media resolved after edit "
                              f"#{attempt} — the media now renders.")
                 return
             logging.info(f"MEDIA-HEAL {key}: still unresolved after edit "
                          f"#{attempt} ({len(still_bad)} item(s)).")
+        _media_heal_stat("exhausted")
         logging.warning(f"MEDIA-HEAL {key}: media still unresolved after "
                         f"{MEDIA_HEAL_ATTEMPTS} edit(s); playback remains unverified"
                         + (" — carried over to the next runs." if MEDIA_HEAL_CARRY_HOURS
@@ -1174,7 +1247,16 @@ async def heal_unresolved_media(session: aiohttp.ClientSession, pending: list) -
                  f"media — re-editing each in {MEDIA_HEAL_DELAY_SECONDS}s.")
     results = await asyncio.gather(*[heal_one(*item) for item in pending],
                                    return_exceptions=True)
-    return [r for r in results if isinstance(r, tuple)]
+    leftovers = []
+    for item, result in zip(pending, results):
+        if isinstance(result, tuple):
+            leftovers.append(result)
+        elif isinstance(result, BaseException):
+            _media_heal_stat("retryable_edit_errors")
+            logging.error(f"MEDIA-HEAL {item[3]}: unexpected heal error "
+                          f"({type(result).__name__}); carrying to a later run.")
+            leftovers.append(item)
+    return leftovers
 
 
 # ---------------------------------------------------------------------------
@@ -1209,13 +1291,19 @@ def save_media_heal_pending(records: dict, path: str | None = None) -> bool:
         return False
 
 
-def media_heal_record(message_id, payload, key: str, now: int) -> dict:
-    """A carry-over record. Holds the ACCOUNT (the webhook is re-read from the
-    environment next run via get_webhook_for_account), never a webhook URL.
-    `first_seen`/`last_checked` are what merge_monitor_caches.py keys on."""
+def media_heal_record(message_id, payload, key: str, now: int,
+                      next_edit_at: int | None = None) -> dict:
+    """A carry-over record; stores an account, never its webhook URL.
+
+    `first_seen`/`last_checked` are merge keys. `next_edit_at` is optional so
+    older records remain immediately eligible for their next carried edit.
+    """
     account = key.rsplit("_", 1)[0] if "_" in key else key
-    return {"account": account, "message_id": str(message_id), "payload": payload,
-            "first_seen": int(now), "last_checked": int(now), "runs": 0}
+    record = {"account": account, "message_id": str(message_id), "payload": payload,
+              "first_seen": int(now), "last_checked": int(now), "runs": 0}
+    if next_edit_at and int(next_edit_at) > int(now):
+        record["next_edit_at"] = int(next_edit_at)
+    return record
 
 
 def _record_is_sane(record) -> bool:
@@ -1233,8 +1321,9 @@ async def carry_over_media_heal(session: aiohttp.ClientSession, records: dict,
       • no webhook for its account any more        -> dropped
       • GET 200 and no unresolved eligible media   -> resolved on its own, dropped
       • GET 401/403/404 (deleted, token changed)   -> dropped
-      • otherwise ONE identical edit; resolved?    -> dropped (logged with the age)
-        still unresolved / transient error         -> kept for the next run
+      • otherwise ONE identical edit when its persisted backoff is due
+      • unresolved/transient edit error              -> kept with 20/40/60 min backoff
+      • before the next edit is due                  -> GET-only check; no cache churn
     Then this run's `leftovers` (from heal_unresolved_media) are added as new
     records. With MEDIA_HEAL_CARRY_HOURS=0 nothing is added or processed and
     the existing records are returned untouched. `records` is not mutated.
@@ -1245,7 +1334,8 @@ async def carry_over_media_heal(session: aiohttp.ClientSession, records: dict,
         return kept
     window = MEDIA_HEAL_CARRY_HOURS * 3600
     queue = sorted(kept.items(), key=lambda kv: kv[1].get("first_seen", 0))
-    outcome: dict = {"resolved": 0, "healed": 0, "gave_up": 0, "dropped": 0, "kept": 0}
+    outcome: dict = {"resolved": 0, "healed": 0, "gave_up": 0, "dropped": 0,
+                     "kept": 0, "deferred": 0}
 
     async def carry_one(key, record):
         age_min = (now - int(record.get("first_seen") or now)) / 60
@@ -1254,12 +1344,15 @@ async def carry_over_media_heal(session: aiohttp.ClientSession, records: dict,
                             f"{record.get('runs', 0)} carried run(s) / {age_min:.0f} min — "
                             f"giving up (MEDIA_HEAL_CARRY_HOURS={MEDIA_HEAL_CARRY_HOURS}).")
             outcome["gave_up"] += 1
+            _media_heal_stat("carry_expired")
             return None
         webhook_url = get_webhook_for_account(record["account"])
         if not webhook_url:
             logging.warning(f"MEDIA-HEAL CARRY {key}: no webhook for {record['account']} — dropped.")
             outcome["dropped"] += 1
+            _media_heal_stat("carry_dropped")
             return None
+        _media_heal_stat("carry_checked")
         url = f"{webhook_url}/messages/{record['message_id']}?with_components=true"
         try:
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as current:
@@ -1270,40 +1363,81 @@ async def carry_over_media_heal(session: aiohttp.ClientSession, records: dict,
                         logging.info(f"MEDIA-HEAL CARRY {key}: resolved on its own "
                                      f"({age_min:.0f} min after posting) — done.")
                         outcome["resolved"] += 1
+                        _media_heal_stat("carry_resolved_get")
                         return None
                 elif current.status in (401, 403, 404):
                     logging.info(f"MEDIA-HEAL CARRY {key}: message GET HTTP {current.status} "
                                  f"(deleted or webhook changed) — dropped.")
                     outcome["dropped"] += 1
+                    _media_heal_stat("carry_dropped")
                     return None
+                else:
+                    _media_heal_stat("revalidation_errors")
+                    logging.info(f"MEDIA-HEAL CARRY {key}: message GET HTTP {current.status}; "
+                                 "continuing with its scheduled recovery.")
         except Exception as e:
-            logging.info(f"MEDIA-HEAL CARRY {key}: revalidation unavailable ({e}); editing anyway.")
+            _media_heal_stat("revalidation_errors")
+            logging.info(f"MEDIA-HEAL CARRY {key}: revalidation unavailable ({type(e).__name__}).")
+
+        try:
+            next_edit_at = int(record.get("next_edit_at") or 0)
+        except (TypeError, ValueError):
+            next_edit_at = 0
+        if next_edit_at > now:
+            minutes = max(1, round((next_edit_at - now) / 60))
+            logging.info(f"MEDIA-HEAL CARRY {key}: still unresolved ({age_min:.0f} min); "
+                         f"GET checked, identical edit deferred for {minutes} min.")
+            outcome["kept"] += 1
+            outcome["deferred"] += 1
+            _media_heal_stat("carry_deferred")
+            _media_heal_stat("carry_pending")
+            return record  # no cache churn on a GET-only backoff run
+
         updated = dict(record, last_checked=now, runs=int(record.get("runs") or 0) + 1)
+        _media_heal_stat("carry_patches")
         try:
             async with session.patch(url, json=record["payload"]) as resp:
-                if resp.status in (401, 403, 404):
-                    logging.info(f"MEDIA-HEAL CARRY {key}: edit HTTP {resp.status} — dropped.")
+                if resp.status in (401, 403, 404) or (400 <= resp.status < 500 and resp.status != 429):
+                    logging.info(f"MEDIA-HEAL CARRY {key}: edit HTTP {resp.status}; terminal — dropped.")
                     outcome["dropped"] += 1
+                    _media_heal_stat("terminal_stops")
+                    _media_heal_stat("carry_dropped")
                     return None
                 if resp.status != 200:
-                    body = await resp.text()
-                    logging.error(f"MEDIA-HEAL CARRY {key}: edit HTTP {resp.status} "
-                                  f"({body[:200]}); will retry next run.")
+                    _media_heal_stat("retryable_edit_errors")
+                    delay = media_heal_carry_backoff_seconds(updated["runs"])
+                    if resp.status == 429:
+                        retry_after_epoch = _media_heal_retry_after_epoch(resp.headers, now=now)
+                        if retry_after_epoch:
+                            delay = max(delay, retry_after_epoch - now)
+                    updated["next_edit_at"] = now + delay
+                    logging.error(f"MEDIA-HEAL CARRY {key}: edit HTTP {resp.status}; "
+                                  f"next edit after {delay // 60} min.")
                     outcome["kept"] += 1
+                    _media_heal_stat("carry_pending")
                     return updated
                 edited = await resp.json()
         except Exception as e:
-            logging.error(f"MEDIA-HEAL CARRY {key}: edit error {e}; will retry next run.")
+            _media_heal_stat("retryable_edit_errors")
+            delay = media_heal_carry_backoff_seconds(updated["runs"])
+            updated["next_edit_at"] = now + delay
+            logging.error(f"MEDIA-HEAL CARRY {key}: edit error ({type(e).__name__}); "
+                          f"next edit after {delay // 60} min.")
             outcome["kept"] += 1
+            _media_heal_stat("carry_pending")
             return updated
         if not heal_eligible_items(edited):
             logging.info(f"MEDIA-HEAL CARRY {key}: media resolved after carried edit "
                          f"#{updated['runs']} ({age_min:.0f} min after posting) — the media now renders.")
             outcome["healed"] += 1
+            _media_heal_stat("carry_resolved_patch")
             return None
+        delay = media_heal_carry_backoff_seconds(updated["runs"])
+        updated["next_edit_at"] = now + delay
         logging.info(f"MEDIA-HEAL CARRY {key}: still unresolved after carried edit "
-                     f"#{updated['runs']} ({age_min:.0f} min); next run tries again.")
+                     f"#{updated['runs']} ({age_min:.0f} min); next edit after {delay // 60} min.")
         outcome["kept"] += 1
+        _media_heal_stat("carry_pending")
         return updated
 
     result: dict = {}
@@ -1311,22 +1445,34 @@ async def carry_over_media_heal(session: aiohttp.ClientSession, records: dict,
         active = queue[:MEDIA_HEAL_CARRY_MAX_PER_RUN]
         for key, record in queue[MEDIA_HEAL_CARRY_MAX_PER_RUN:]:
             result[key] = record  # beyond this run's bound: untouched, next run
+            _media_heal_stat("carry_pending")
         answers = await asyncio.gather(*[carry_one(k, r) for k, r in active],
                                        return_exceptions=True)
         for (key, record), answer in zip(active, answers):
             if isinstance(answer, dict):
                 result[key] = answer
             elif isinstance(answer, BaseException):
-                logging.error(f"MEDIA-HEAL CARRY {key}: {answer!r}; kept for the next run.")
+                _media_heal_stat("revalidation_errors")
+                _media_heal_stat("carry_pending")
+                logging.error(f"MEDIA-HEAL CARRY {key}: unexpected error "
+                              f"({type(answer).__name__}); kept for the next run.")
                 result[key] = record
         logging.info(f"MEDIA-HEAL CARRY: {len(active)} carried message(s) checked — "
                      f"{outcome['resolved']} resolved on their own, {outcome['healed']} healed "
-                     f"by this run's edit, {outcome['kept']} still pending, "
+                     f"by this run's edit, {outcome['kept']} still pending "
+                     f"({outcome['deferred']} edit(s) deferred by backoff), "
                      f"{outcome['gave_up']} given up, {outcome['dropped']} dropped.")
-    for webhook_url, message_id, payload, key in leftovers or []:
+    for leftover in leftovers or []:
+        if not isinstance(leftover, tuple) or len(leftover) < 4:
+            logging.error("MEDIA-HEAL CARRY: malformed in-run leftover; skipped.")
+            continue
+        webhook_url, message_id, payload, key = leftover[:4]
         if key in result:
             continue
-        result[key] = media_heal_record(message_id, payload, key, now)
+        retry_after_epoch = leftover[4] if len(leftover) > 4 else None
+        result[key] = media_heal_record(message_id, payload, key, now,
+                                        next_edit_at=retry_after_epoch)
+        _media_heal_stat("carry_pending")
         logging.info(f"MEDIA-HEAL CARRY {key}: recorded for the next runs "
                      f"(up to {MEDIA_HEAL_CARRY_HOURS} h).")
     return result
@@ -2261,6 +2407,7 @@ def build_v3_payload(account: str, tweet: dict, read_post_url: str,
 async def main():
     if not ACCOUNTS:
         return
+    reset_media_heal_run_stats()
     posted_urls = load_posted_urls()
     is_first_run = len(posted_urls) == 0
     now = time.time()
@@ -2580,6 +2727,14 @@ async def main():
         logging.error(f"DEDUP GUARD: {len(missing)} key(s) posted this run are "
                       f"MISSING from the saved dedup cache — they WILL be "
                       f"re-posted next run: {sorted(missing)[:10]}")
+    # Machine-readable healing outcome counters for the workflow summary.
+    # Counts describe API metadata observations/requests, not actual playback.
+    _heal_stats = " ".join(f"{key}={MEDIA_HEAL_RUN_STATS[key]}"
+                            for key in _MEDIA_HEAL_STAT_KEYS)
+    logging.info("MEDIA-HEAL SUMMARY: "
+                 f"enabled={int(MEDIA_HEAL)} scope={MEDIA_HEAL_SCOPE} "
+                 f"delay_s={MEDIA_HEAL_DELAY_SECONDS} attempts={MEDIA_HEAL_ATTEMPTS} "
+                 f"carry_hours={MEDIA_HEAL_CARRY_HOURS} {_heal_stats}")
     # Round 119: ONE machine-readable cache/delivery state line. Workflow logs
     # are not readable by later agents; the step summary greps this line, so
     # dedup state survives without the raw log (there is no age-based skip).
