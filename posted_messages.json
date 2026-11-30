@@ -952,96 +952,11 @@
     "message_id": "1576815253138841622",
     "delivered_at": 1796012431,
     "published_ts": 1796012314,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Storyteller in comic via Hiragara](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8ymhd/storyteller_in_comic_via_hiragara/)\n*by Fell-V in r/Zenlesszonezeroleaks_*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/0ydoi0gpeo4i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/naet8zfpeo4i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 7 \ud83d\udc4d 12   \u2022   \ud83d\udd50 <t:1796012314:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8ymhd/storyteller_in_comic_via_hiragara/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796014226,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "Zenlesszonezeroleaks__1y8yre1": {
     "subreddit": "Zenlesszonezeroleaks_",
@@ -1896,119 +1811,11 @@
     "message_id": "1576820268624642081",
     "delivered_at": 1796013627,
     "published_ts": 1796013359,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [[3.4] Emotes via Seele](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8yykb/34_emotes_via_seele/)\n*by BraydenTheNoob in r/Zenlesszonezeroleaks_*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/u5sj3e7tho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/jqrrdw9tho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/7pd3suatho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/jxtxlvbtho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/sqokdoctho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/xt1phmdtho4i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/2qtdneetho4i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 6 \ud83d\udc4d 29   \u2022   \ud83d\udd50 <t:1796013359:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8yykb/34_emotes_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796014226,
+    "retracted_reason": "deleted by author or Reddit"
   },
   "Zenlesszonezeroleaks__1y8yzzo": {
     "subreddit": "Zenlesszonezeroleaks_",
@@ -2256,6 +2063,547 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z0o3/34_comic_cutscene_part_3_via_maha/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y8z30u": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y8z30u/34_emotes_fixed_via_seele/",
+    "message_id": "1576822712440061993",
+    "delivered_at": 1796014226,
+    "published_ts": 1796013758,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[3.4] Emotes *fixed* via Seele](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z30u/34_emotes_fixed_via_seele/)\n*by BraydenTheNoob in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/yfnas7yzio4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/hrss6kzzio4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/od9ujg00jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/um1n9l10jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/u4mujf20jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/6pr2x630jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/up0adz30jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/0p2b0r40jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/7oix9p50jo4i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/hnygyk60jo4i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 10 \ud83d\udc4d 38   \u2022   \ud83d\udd50 <t:1796013758:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z30u/34_emotes_fixed_via_seele/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y8z3jw": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y8z3jw/34_comic_still_images_via_maha/",
+    "message_id": "1576822746565058672",
+    "delivered_at": 1796014226,
+    "published_ts": 1796013802,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [3.4 comic still images via Maha](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z3jw/34_comic_still_images_via_maha/)\n*by Fell-V in r/Zenlesszonezeroleaks_*\n*\ud83d\udd01 Crosspost of [r/Zenlesszonezeroleaks_](https://www.reddit.com/r/Zenlesszonezeroleaks_/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "||by u/Fell-V \u00b7 3.4 comic still images via Maha||"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.0.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.1.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.2.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.3.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.4.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.5.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.6.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.7.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.8.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.9.source"
+                  },
+                  "spoiler": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.10.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.11.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.12.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.13.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.14.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.15.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.16.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.17.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.18.source"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b0d009b7b99e8219948f2fe?path=content.media.19.source"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 35   \u2022   \ud83d\udd50 <t:1796013802:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z3jw/34_comic_still_images_via_maha/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y8z4ww": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y8z4ww/34_a_certain_characters_face_render_big_spoilers/",
+    "message_id": "1576822762985496788",
+    "delivered_at": 1796014226,
+    "published_ts": 1796013920,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [3.4 - A certain character's face render (big spoilers) via hiragara](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z4ww/34_a_certain_characters_face_render_big_spoilers/)\n*by PriscentSnow in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/54rvldp7jo4i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 33 \ud83d\udc4d 64   \u2022   \ud83d\udd50 <t:1796013920:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z4ww/34_a_certain_characters_face_render_big_spoilers/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1y8z6nr": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1y8z6nr/storyteller_3d_model_render_via_hiragara/",
+    "message_id": "1576822776092827681",
+    "delivered_at": 1796014226,
+    "published_ts": 1796014081,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Storyteller 3d model render via Hiragara](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z6nr/storyteller_3d_model_render_via_hiragara/)\n*by Fell-V in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/fczyv3kyjo4i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 21 \ud83d\udc4d 54   \u2022   \ud83d\udd50 <t:1796014081:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1y8z6nr/storyteller_3d_model_render_via_hiragara/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
