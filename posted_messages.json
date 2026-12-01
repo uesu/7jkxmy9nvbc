@@ -565,11 +565,11 @@
             },
             {
               "type": 10,
-              "content": "LEVELUP34 https://zenless.hoyoverse.com/redemption?code=LEVELUP34"
+              "content": "LEVELUP34 https://zenless.hoyoverse.com/redemption?code=LEVELUP34\n\nEDIT: 2 more codes (same amt of polys and dennies)\n\nINKSHIFT34 https://zenless.hoyoverse.com/redemption?code=INKSHIFT34\n\nHOLLOWRUN34 https://zenless.hoyoverse.com/redemption?code=HOLLOWRUN34"
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 9 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1796150901:f>"
+              "content": "-# \ud83d\udcac 15 \ud83d\udc4d 79   \u2022   \ud83d\udd50 <t:1796150901:f>"
             },
             {
               "type": 14,
@@ -623,6 +623,12 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1577396500219039856"
+    ],
+    "continuations": [],
+    "last_checked": 1796151647.4923975,
+    "edited_at": 1796151647.4952867
   }
 }
