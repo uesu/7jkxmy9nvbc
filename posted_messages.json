@@ -460,5 +460,100 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1yakmcr": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/",
+    "message_id": "1577489689336614985",
+    "delivered_at": 1796173246,
+    "published_ts": 1796172861,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [3.4 story spoiler: About a certain character via seele](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/)\n*by Fell-V in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "||Fairy\u2026 I\u2019d love to catch up with her\u2014after all, she\u2019s quite \"old\" herself. But now isn\u2019t the right time; like you, she has forgotten far too much.\n\nAs for my appearance\u2026 the form you see before you is merely a \"vessel\" I\u2019ve fashioned out of Radiant Gold. I rarely adopt such a \"conventional\" human shape\u2014it may be more polite, but it\u2019s also the least convenient.\n\nOh! So back then\u2026 when you mentioned adjusting the firmness of your body, you weren\u2019t joking?\n\nSo back then\u2026 when you mentioned adjusting the firmness of your body, you weren\u2019t joking?\n\nThat\u2019s just one of many parameters\u2014shape, temperature, density\u2026 Thanks to the unique properties of Radiant Gold, such adjustments are quite straightforward to make.||"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/57t1vi42o15i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 20   \u2022   \ud83d\udd50 <t:1796172861:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
   }
 }
