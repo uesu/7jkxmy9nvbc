@@ -359,12 +359,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Zenlesszonezeroleaks__1yakmcr": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/",
-    "message_id": "1577489689336614985",
-    "delivered_at": 1796173246,
-    "published_ts": 1796172861,
+  "Genshin_Impact_Leaks_1yar9t1": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yar9t1/74_liyue_buffs_via_pighater_wwwhatever_ovo/",
+    "message_id": "1577572711230611578",
+    "delivered_at": 1796193040,
+    "published_ts": 1796192662,
     "payload": {
       "flags": 32768,
       "components": [
@@ -374,11 +374,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [3.4 story spoiler: About a certain character via seele](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/)\n*by Fell-V in r/Zenlesszonezeroleaks_*"
-            },
-            {
-              "type": 10,
-              "content": "||Fairy\u2026 I\u2019d love to catch up with her\u2014after all, she\u2019s quite \"old\" herself. But now isn\u2019t the right time; like you, she has forgotten far too much.\n\nAs for my appearance\u2026 the form you see before you is merely a \"vessel\" I\u2019ve fashioned out of Radiant Gold. I rarely adopt such a \"conventional\" human shape\u2014it may be more polite, but it\u2019s also the least convenient.\n\nOh! So back then\u2026 when you mentioned adjusting the firmness of your body, you weren\u2019t joking?\n\nSo back then\u2026 when you mentioned adjusting the firmness of your body, you weren\u2019t joking?\n\nThat\u2019s just one of many parameters\u2014shape, temperature, density\u2026 Thanks to the unique properties of Radiant Gold, such adjustments are quite straightforward to make.||"
+              "content": "### [7.4 Liyue Buffs via PigHater, WWWhatever, Ovo](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yar9t1/74_liyue_buffs_via_pighater_wwwhatever_ovo/)\n*by 707-exe in r/Genshin_Impact_Leaks*"
             },
             {
               "type": 14,
@@ -390,15 +386,19 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/57t1vi42o15i1.png"
-                  },
-                  "spoiler": true
+                    "url": "https://i.redd.it/kesl9jtya35i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ymgxiitya35i1.jpeg"
+                  }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 20   \u2022   \ud83d\udd50 <t:1796172861:f>"
+              "content": "-# \ud83d\udcac 21 \ud83d\udc4d 11   \u2022   \ud83d\udd50 <t:1796192662:f>"
             },
             {
               "type": 14,
@@ -412,7 +412,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yakmcr/34_story_spoiler_about_a_certain_character_via/",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yar9t1/74_liyue_buffs_via_pighater_wwwhatever_ovo/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
