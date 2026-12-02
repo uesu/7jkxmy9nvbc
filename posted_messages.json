@@ -77,21 +77,5 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
-  },
-  "Zenlesszonezeroleaks__1yarixy": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1yarixy/v0_cecilia_01_zhao_61_nangong_01_vs_butcher_134m/",
-    "message_id": "1577575169558454296",
-    "delivered_at": 1796193628,
-    "published_ts": 1796193553,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "extra_message_ids": [
-      "1577575189162627162"
-    ],
-    "youtube_message_id": "1577575189162627162",
-    "retracted": true,
-    "retracted_at": 1796194228,
-    "retracted_reason": "removed by Reddit (moderator)"
   }
 }
