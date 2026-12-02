@@ -390,17 +390,5 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
-  },
-  "Zenlesszonezeroleaks__1yaz7dg": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1yaz7dg/350_cecilias_still_broken_gacha_animation_via/",
-    "message_id": "1577686006759686187",
-    "delivered_at": 1796220051,
-    "published_ts": 1796219798,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796220631,
-    "retracted_reason": "removed by Reddit (moderator)"
   }
 }
