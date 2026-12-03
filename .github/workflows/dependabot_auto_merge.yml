@@ -5,12 +5,13 @@
 #   AUTO_MERGE_DEPENDABOT = yes
 #
 # Security model:
-#   * pull_request_target always reads this workflow from the trusted base
-#     branch. This job never checks out or runs PR-supplied code.
-#   * The GitHub API is the sole source of truth for the PR and its exact head.
+#   * workflow_run executes this trusted default-branch workflow only after CI
+#     completes. It never checks out artifacts or runs PR-supplied code.
+#   * The GitHub API resolves the PR from the completed run's head branch, and
+#     the PR head SHA must exactly match the successful CI run SHA.
 #   * Only open, non-draft PRs authored by dependabot[bot] can be considered.
-#   * A bounded poll waits for completed checks on the event's exact head SHA;
-#     unknown state, API errors, conflicts, or a timeout all fail closed.
+#   * A bounded poll waits for all checks on that exact head SHA; unknown state,
+#     API errors, conflicts, or a timeout all fail closed.
 #
 # Nothing here touches the default branch unless every gate passes. See
 # docs/DEPENDABOT.md for the trigger and race-handling details.
@@ -18,8 +19,9 @@
 name: Dependabot auto-merge (opt-in)
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: ["CI — syntax + offline smoke test"]
+    types: [completed]
 
 # Do not broaden these permissions. The workflow needs only to inspect checks
 # and to squash-merge an already-validated pull request.
@@ -30,13 +32,16 @@ permissions:
 
 jobs:
   auto-merge:
+    # workflow_run runs from the trusted default branch. Skip non-PR runs,
+    # failed CI, and the opt-in-off case without creating an error check.
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && vars.AUTO_MERGE_DEPENDABOT == 'yes'
     runs-on: ubuntu-latest
     # The bounded poll below lasts at most eight minutes; leave room for API
     # latency and the final merge request.
     timeout-minutes: 10
     steps:
-      # Deliberately no checkout: pull_request_target runs this trusted file
-      # from the default branch, and no PR code is ever executed.
+      # Deliberately no checkout: workflow_run executes this trusted file
+      # from the default branch, and no PR code or artifact is ever executed.
       - name: Evaluate + squash-merge eligible Dependabot PR
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         env:
@@ -48,8 +53,9 @@ jobs:
             const pollIntervalMs = 15_000;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const eventPr = context.payload.pull_request;
-            const defaultBranch = context.payload.repository?.default_branch;
+            const run = context.payload.workflow_run;
+            const currentRunId = process.env.GITHUB_RUN_ID;
+            let defaultBranch;
 
             const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
@@ -94,7 +100,10 @@ jobs:
                 }
                 allChecks.push(...data.check_runs);
                 if (allChecks.length >= data.total_count || data.check_runs.length < 100) {
-                  return allChecks;
+                  // Ignore this evaluator's own pending check; all other current
+                  // checks on the validated commit must complete successfully.
+                  return allChecks.filter(check =>
+                    !String(check.details_url ?? '').includes(`/actions/runs/${currentRunId}`));
                 }
               }
             };
@@ -134,14 +143,48 @@ jobs:
                 console.log('Variable disabled: AUTO_MERGE_DEPENDABOT must equal "yes"; skipping.');
                 return;
               }
+              if (!run || run.event !== 'pull_request' || run.conclusion !== 'success' ||
+                  run.repository?.full_name !== `${owner}/${repo}` ||
+                  typeof run.head_branch !== 'string' || typeof run.head_sha !== 'string' ||
+                  !run.head_branch || !run.head_sha) {
+                console.log('Not a successful same-repository pull_request CI run; skipping safely.');
+                return;
+              }
 
-              if (!eventPr || !Number.isInteger(eventPr.number) || typeof eventPr.head?.sha !== 'string' ||
-                  !defaultBranch) {
-                console.log('Unexpected PR association in the event payload; skipping safely.');
+              const {data: repository} = await github.rest.repos.get({owner, repo});
+              defaultBranch = repository.default_branch;
+              if (!defaultBranch || run.head_branch === defaultBranch) {
+                console.log('The CI run is not associated with a PR head branch; skipping safely.');
+                return;
+              }
+
+              // workflow_run payloads may have an empty pull_requests array.
+              // Resolve by the completed CI run's branch, then require an exact
+              // SHA match below rather than guessing from a mutable branch tip.
+              const associatedPrs = await github.paginate(github.rest.pulls.list, {
+                owner,
+                repo,
+                state: 'open',
+                head: `${owner}:${run.head_branch}`,
+                base: defaultBranch,
+                per_page: 100,
+              });
+              if (associatedPrs.length !== 1) {
+                console.log(`Expected one open PR for CI head branch; found ${associatedPrs.length}. Skipping safely.`);
+                return;
+              }
+              const eventPr = associatedPrs[0];
+              if (eventPr.head?.sha !== run.head_sha || eventPr.head?.ref !== run.head_branch) {
+                console.log('The open PR head no longer matches the completed CI run SHA; skipping safely.');
+                return;
+              }
+              if (eventPr.head.repo?.full_name !== `${owner}/${repo}`) {
+                console.log('Fork PR head; skipping safely.');
                 return;
               }
 
               const number = eventPr.number;
+              const expectedHeadSha = run.head_sha;
               const requiresWorkflowReview = files => files.some(file =>
                 [file.filename, file.previous_filename].some(path =>
                   typeof path === 'string' && path.startsWith('.github/workflows/')));
@@ -153,7 +196,6 @@ jobs:
                 return;
               }
 
-              const expectedHeadSha = eventPr.head.sha;
               let waitingFor = 'checks';
 
               for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
