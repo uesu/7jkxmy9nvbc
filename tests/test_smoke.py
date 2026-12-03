@@ -212,7 +212,7 @@ if v3 is None:
 try:
     from unittest.mock import patch as _patch_new_targets
     _reddit_extra = {"SilverPalaceLeak", "NTELeaks", "ArknightsEndfieldLeak"}
-    _twitter_extra = {"NTE_GL", "AKEndfield", "SilverPalace_EN"}
+    _twitter_extra = {"NTE_GL", "AKEndfield", "SilverPalace_EN", "BurnNorBlaze_EN"}
     _old_reddit_config = "Zenlesszonezeroleaks_,Genshin_Impact_Leaks,HonkaiStarRail_leaks,WutheringWavesLeaks,HonkaiNexusAnimaLeaks,AnantaLeaks"
     _old_twitter_config = "TYPEII_EN,PomPom_HonkaiSR,Wuthering_Waves,HonkaiNA,Ananta_EN"
     _target_failures = []
@@ -235,7 +235,8 @@ try:
     _manifest_path = os.path.join(ROOT, "devvit/gaming-express/devvit.json")
     _reddit_secret_names = ["WEBHOOK_REDDIT_SILVERPALACELEAK", "WEBHOOK_REDDIT_NTELEAKS",
                             "WEBHOOK_REDDIT_ARKNIGHTSENDFIELDLEAK"]
-    _twitter_secret_names = ["WEBHOOK_NTE_GL", "WEBHOOK_AKENDFIELD", "WEBHOOK_SILVERPALACE_EN"]
+    _twitter_secret_names = ["WEBHOOK_NTE_GL", "WEBHOOK_AKENDFIELD", "WEBHOOK_SILVERPALACE_EN",
+                             "WEBHOOK_BURNNORBLAZE_EN"]
     _manifest_targets_ok = True
     if os.path.isfile(_manifest_path):
         with open(_manifest_path, encoding="utf-8") as _manifest_file:
@@ -4499,8 +4500,8 @@ try:
     check("r53: empty SUBREDDITS keeps the 9 default subreddits",
           len(_r53_v3.SUBREDDITS) == 9, repr(_r53_v3.SUBREDDITS))
     _r53_tw = load_module("smoke_twitter_v3_r53", "testing area/twitter_v3.py")
-    check("r53: empty ACCOUNTS keeps the 8 default accounts",
-          len(_r53_tw.ACCOUNTS) == 8, repr(_r53_tw.ACCOUNTS))
+    check("r53: empty ACCOUNTS keeps the 9 default accounts",
+          len(_r53_tw.ACCOUNTS) == 9, repr(_r53_tw.ACCOUNTS))
 
     # Instance normalization: a bare configurable instance host gains https://,
     # trailing slash is dropped, and
