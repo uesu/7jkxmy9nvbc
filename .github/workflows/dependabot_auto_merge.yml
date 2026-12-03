@@ -5,13 +5,13 @@
 #   AUTO_MERGE_DEPENDABOT = yes
 #
 # Security model:
-#   * workflow_run executes this trusted default-branch workflow only after CI
-#     completes. It never checks out artifacts or runs PR-supplied code.
-#   * The GitHub API resolves the PR from the completed run's head branch, and
-#     the PR head SHA must exactly match the successful CI run SHA.
+#   * A scheduled/manual run executes this trusted default-branch workflow.
+#   * It never checks out PR code, executes PR-supplied code, or downloads artifacts.
+#   * The GitHub API resolves open same-repository PRs and their exact current
+#     head SHAs; all checks and the merge request are pinned to that SHA.
 #   * Only open, non-draft PRs authored by dependabot[bot] can be considered.
-#   * A bounded poll waits for all checks on that exact head SHA; unknown state,
-#     API errors, conflicts, or a timeout all fail closed.
+#   * Missing/pending/failed checks, API errors, conflicts, or unknown state all
+#     fail closed. A later schedule can retry after checks settle.
 #
 # Nothing here touches the default branch unless every gate passes. See
 # docs/DEPENDABOT.md for the trigger and race-handling details.
@@ -19,45 +19,40 @@
 name: Dependabot auto-merge (opt-in)
 
 on:
-  workflow_run:
-    workflows: ["CI — syntax + offline smoke test"]
-    types: [completed]
+  # Avoid pull_request_target policy failures and workflow_run delivery gaps.
+  # The five-minute cadence is a deliberate small delay in exchange for a
+  # reliable trusted trigger that is independent of PR event payloads.
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
-# Do not broaden these permissions. The workflow needs only to inspect checks
-# and to squash-merge an already-validated pull request.
+# Do not broaden these permissions. No checkout or PR-supplied code is used.
 permissions:
   checks: read
   contents: write
   pull-requests: write
 
+# Prevent two scans from trying to merge the same PR concurrently.
+concurrency:
+  group: dependabot-auto-merge-${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   auto-merge:
-    # workflow_run runs from the trusted default branch. Skip non-PR runs,
-    # failed CI, and the opt-in-off case without creating an error check.
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' && vars.AUTO_MERGE_DEPENDABOT == 'yes'
+    # A manual dispatch must still run the trusted default-branch definition.
+    if: vars.AUTO_MERGE_DEPENDABOT == 'yes' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    # The bounded poll below lasts at most eight minutes; leave room for API
-    # latency and the final merge request.
     timeout-minutes: 10
     steps:
-      # Deliberately no checkout: workflow_run executes this trusted file
-      # from the default branch, and no PR code or artifact is ever executed.
-      - name: Evaluate + squash-merge eligible Dependabot PR
+      # Deliberately no checkout: this job runs trusted default-branch code.
+      - name: Evaluate + squash-merge eligible Dependabot PRs
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
-        env:
-          AUTO_MERGE_DEPENDABOT: ${{ vars.AUTO_MERGE_DEPENDABOT }}
         with:
           script: |
             const allowedConclusions = new Set(['success', 'skipped', 'neutral']);
-            const maxAttempts = 32;
-            const pollIntervalMs = 15_000;
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            const run = context.payload.workflow_run;
-            const currentRunId = process.env.GITHUB_RUN_ID;
             let defaultBranch;
-
-            const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
             const stopForPrState = (pr, expectedHeadSha, number) => {
               if (pr.number !== number || pr.base.repo?.full_name !== `${owner}/${repo}` ||
@@ -69,6 +64,10 @@ jobs:
                 console.log(`Non-Dependabot author (${pr.user?.login ?? 'unknown'}); skipping.`);
                 return true;
               }
+              if (pr.head.repo?.full_name !== `${owner}/${repo}`) {
+                console.log('Fork PR head; skipping safely.');
+                return true;
+              }
               if (pr.draft) {
                 console.log('Draft PR; skipping.');
                 return true;
@@ -78,7 +77,7 @@ jobs:
                 return true;
               }
               if (pr.head.sha !== expectedHeadSha) {
-                console.log('Unexpected PR head SHA; skipping safely rather than using a newer head.');
+                console.log('PR head changed during evaluation; skipping safely.');
                 return true;
               }
               return false;
@@ -100,25 +99,17 @@ jobs:
                 }
                 allChecks.push(...data.check_runs);
                 if (allChecks.length >= data.total_count || data.check_runs.length < 100) {
-                  // Ignore this evaluator's own pending check; all other current
-                  // checks on the validated commit must complete successfully.
-                  return allChecks.filter(check =>
-                    !String(check.details_url ?? '').includes(`/actions/runs/${currentRunId}`));
+                  return allChecks;
                 }
               }
             };
 
             const classifyChecks = checks => {
               if (checks.length === 0) return { state: 'none' };
-
               const pending = checks.filter(check => check.status !== 'completed');
               if (pending.length > 0) {
-                return {
-                  state: 'pending',
-                  names: pending.map(check => check.name).join(', '),
-                };
+                return { state: 'pending', names: pending.map(check => check.name).join(', ') };
               }
-
               const failed = checks.filter(check => !allowedConclusions.has(check.conclusion));
               if (failed.length > 0) {
                 return {
@@ -126,160 +117,102 @@ jobs:
                   names: failed.map(check => `${check.name} (${check.conclusion ?? 'no conclusion'})`).join(', '),
                 };
               }
-
               return { state: 'ready' };
             };
 
-            const logWaitingForChecks = result => {
-              if (result.state === 'none') {
-                console.log('No checks on the exact head SHA yet; waiting without merging.');
-              } else {
-                console.log(`Checks still pending (${result.names}); waiting without merging.`);
-              }
-            };
+            const requiresWorkflowReview = files => files.some(file =>
+              [file.filename, file.previous_filename].some(path =>
+                typeof path === 'string' && path.startsWith('.github/workflows/')));
 
-            async function main() {
-              if (process.env.AUTO_MERGE_DEPENDABOT !== 'yes') {
-                console.log('Variable disabled: AUTO_MERGE_DEPENDABOT must equal "yes"; skipping.');
-                return;
-              }
-              if (!run || run.event !== 'pull_request' || run.conclusion !== 'success' ||
-                  run.repository?.full_name !== `${owner}/${repo}` ||
-                  typeof run.head_branch !== 'string' || typeof run.head_sha !== 'string' ||
-                  !run.head_branch || !run.head_sha) {
-                console.log('Not a successful same-repository pull_request CI run; skipping safely.');
+            async function evaluatePullRequest(candidate) {
+              const number = candidate.number;
+              if (candidate.user?.login !== 'dependabot[bot]' ||
+                  candidate.head.repo?.full_name !== `${owner}/${repo}` ||
+                  candidate.draft || candidate.base.ref !== defaultBranch) {
+                console.log(`PR #${number} is not an eligible same-repository Dependabot PR; skipping.`);
                 return;
               }
 
-              const {data: repository} = await github.rest.repos.get({owner, repo});
-              defaultBranch = repository.default_branch;
-              if (!defaultBranch || run.head_branch === defaultBranch) {
-                console.log('The CI run is not associated with a PR head branch; skipping safely.');
+              const expectedHeadSha = candidate.head.sha;
+              if (typeof expectedHeadSha !== 'string' || !expectedHeadSha) {
+                console.log(`PR #${number} has no head SHA; skipping safely.`);
                 return;
               }
 
-              // workflow_run payloads may have an empty pull_requests array.
-              // Resolve by the completed CI run's branch, then require an exact
-              // SHA match below rather than guessing from a mutable branch tip.
-              const associatedPrs = await github.paginate(github.rest.pulls.list, {
-                owner,
-                repo,
-                state: 'open',
-                head: `${owner}:${run.head_branch}`,
-                base: defaultBranch,
-                per_page: 100,
-              });
-              if (associatedPrs.length !== 1) {
-                console.log(`Expected one open PR for CI head branch; found ${associatedPrs.length}. Skipping safely.`);
-                return;
-              }
-              const eventPr = associatedPrs[0];
-              if (eventPr.head?.sha !== run.head_sha || eventPr.head?.ref !== run.head_branch) {
-                console.log('The open PR head no longer matches the completed CI run SHA; skipping safely.');
-                return;
-              }
-              if (eventPr.head.repo?.full_name !== `${owner}/${repo}`) {
-                console.log('Fork PR head; skipping safely.');
-                return;
-              }
-
-              const number = eventPr.number;
-              const expectedHeadSha = run.head_sha;
-              const requiresWorkflowReview = files => files.some(file =>
-                [file.filename, file.previous_filename].some(path =>
-                  typeof path === 'string' && path.startsWith('.github/workflows/')));
               const files = await github.paginate(github.rest.pulls.listFiles, {
                 owner, repo, pull_number: number, per_page: 100,
               });
               if (requiresWorkflowReview(files)) {
-                core.info('Workflow files changed: review and merge this update while available, then check the next live run.');
+                console.log(`PR #${number} changes workflow files; manual review required.`);
                 return;
               }
 
-              let waitingFor = 'checks';
-
-              for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-                const { data: pr } = await github.rest.pulls.get({
-                  owner,
-                  repo,
-                  pull_number: number,
-                });
-                if (stopForPrState(pr, expectedHeadSha, number)) return;
-
-                // Query only the event's SHA, never a mutable branch reference.
-                const firstCheckResult = classifyChecks(await listChecks(expectedHeadSha));
-                if (firstCheckResult.state === 'failed') {
-                  console.log(`Failed check: ${firstCheckResult.names}; not merging.`);
-                  return;
-                }
-                if (firstCheckResult.state !== 'ready') {
-                  waitingFor = firstCheckResult.state;
-                  logWaitingForChecks(firstCheckResult);
-                  if (attempt < maxAttempts) await sleep(pollIntervalMs);
-                  continue;
-                }
-
-                // Refresh immediately before merging: GitHub computes mergeability
-                // asynchronously and the PR can change while its checks finish.
-                const { data: finalPr } = await github.rest.pulls.get({
-                  owner,
-                  repo,
-                  pull_number: number,
-                });
-                if (stopForPrState(finalPr, expectedHeadSha, number)) return;
-
-                if (finalPr.mergeable === null || finalPr.mergeable_state === 'unknown') {
-                  waitingFor = 'mergeability';
-                  console.log('Mergeability is still unknown; waiting without merging.');
-                  if (attempt < maxAttempts) await sleep(pollIntervalMs);
-                  continue;
-                }
-                if (finalPr.mergeable === false || finalPr.mergeable_state === 'dirty') {
-                  console.log(`Merge conflict (mergeable_state=${finalPr.mergeable_state}); not merging.`);
-                  return;
-                }
-                if (finalPr.mergeable !== true || finalPr.mergeable_state !== 'clean') {
-                  console.log(`PR is not cleanly mergeable (mergeable_state=${finalPr.mergeable_state}); not merging.`);
-                  return;
-                }
-
-                // Re-read checks after the mergeability refresh. This catches a
-                // check that appeared or became pending during the first read.
-                const finalCheckResult = classifyChecks(await listChecks(expectedHeadSha));
-                if (finalCheckResult.state === 'failed') {
-                  console.log(`Failed check: ${finalCheckResult.names}; not merging.`);
-                  return;
-                }
-                if (finalCheckResult.state !== 'ready') {
-                  waitingFor = finalCheckResult.state;
-                  logWaitingForChecks(finalCheckResult);
-                  if (attempt < maxAttempts) await sleep(pollIntervalMs);
-                  continue;
-                }
-
-                // sha makes the merge API reject a head change after validation.
-                const { data: merge } = await github.rest.pulls.merge({
-                  owner,
-                  repo,
-                  pull_number: number,
-                  sha: expectedHeadSha,
-                  merge_method: 'squash',
-                });
-                if (!merge.merged) {
-                  core.setFailed(`Merge API declined the validated PR; failing closed: ${merge.message}`);
-                  return;
-                }
-
-                console.log(`Successful merge: squash-merged Dependabot PR #${number} at ${expectedHeadSha}.`);
+              let checkResult = classifyChecks(await listChecks(expectedHeadSha));
+              if (checkResult.state !== 'ready') {
+                console.log(`PR #${number}: checks ${checkResult.state}${checkResult.names ? ` (${checkResult.names})` : ''}; not merging.`);
                 return;
               }
 
-              if (waitingFor === 'none') {
-                console.log('Timeout: no checks appeared on the exact head SHA; not merging.');
-              } else if (waitingFor === 'pending') {
-                console.log('Timeout: checks still pending on the exact head SHA; not merging.');
-              } else {
-                console.log('Timeout: mergeability remained unknown; not merging.');
+              const { data: pr } = await github.rest.pulls.get({
+                owner, repo, pull_number: number,
+              });
+              if (stopForPrState(pr, expectedHeadSha, number)) return;
+              if (pr.mergeable !== true || pr.mergeable_state !== 'clean') {
+                console.log(`PR #${number} is not cleanly mergeable (state=${pr.mergeable_state}); not merging.`);
+                return;
+              }
+
+              // Re-read both PR and checks immediately before the merge. The
+              // SHA parameter is a final guard against a concurrent head change.
+              const { data: finalPr } = await github.rest.pulls.get({
+                owner, repo, pull_number: number,
+              });
+              if (stopForPrState(finalPr, expectedHeadSha, number)) return;
+              if (finalPr.mergeable !== true || finalPr.mergeable_state !== 'clean') {
+                console.log(`PR #${number} stopped being cleanly mergeable; not merging.`);
+                return;
+              }
+              checkResult = classifyChecks(await listChecks(expectedHeadSha));
+              if (checkResult.state !== 'ready') {
+                console.log(`PR #${number}: final check state is ${checkResult.state}; not merging.`);
+                return;
+              }
+
+              const { data: merge } = await github.rest.pulls.merge({
+                owner,
+                repo,
+                pull_number: number,
+                sha: expectedHeadSha,
+                merge_method: 'squash',
+              });
+              if (!merge.merged) {
+                throw new Error(`Merge API declined PR #${number}: ${merge.message}`);
+              }
+              console.log(`Successful merge: squash-merged Dependabot PR #${number} at ${expectedHeadSha}.`);
+            }
+
+            async function main() {
+              const { data: repository } = await github.rest.repos.get({ owner, repo });
+              defaultBranch = repository.default_branch;
+              if (!defaultBranch) throw new Error('Repository has no default branch.');
+
+              const candidates = await github.paginate(github.rest.pulls.list, {
+                owner,
+                repo,
+                state: 'open',
+                base: defaultBranch,
+                per_page: 100,
+              });
+              console.log(`Scanning ${candidates.length} open PR(s) targeting ${defaultBranch}.`);
+
+              for (const candidate of candidates) {
+                try {
+                  await evaluatePullRequest(candidate);
+                } catch (error) {
+                  // A failure for one candidate must not authorize a merge; log
+                  // it and continue to evaluate other PRs independently.
+                  core.warning(`PR #${candidate.number} evaluation failed closed: ${error.message}`);
+                }
               }
             }
 

@@ -2920,31 +2920,29 @@ for _r39_wf in (".github/workflows/reddit_monitor.yml", ".github/workflows/twitt
 
 with open(os.path.join(ROOT, ".github/workflows/dependabot_auto_merge.yml"), encoding="utf-8") as _fh:
     _r39_merge = _fh.read()
-# The evaluator uses completed CI workflow_run events: GitHub blocks
-# pull_request_target on public repositories unless owners change an Actions
-# policy. It never checks out PR code or downloads artifacts; empty PR
-# associations are resolved by branch and then pinned to the exact run SHA.
-check("Dependabot auto-merge uses trusted workflow_run events, skips non-PR/failing CI, and never checks out PR code",
-      "workflow_run:" in _r39_merge
-      and 'workflows: ["CI — syntax + offline smoke test"]' in _r39_merge
-      and "types: [completed]" in _r39_merge
+# Scheduled/manual runs avoid public-repository pull_request_target policy
+# failures and workflow_run delivery gaps. They run trusted default-branch code
+# only, query the GitHub API, and never check out PR code or download artifacts.
+check("Dependabot auto-merge uses a reliable opt-in schedule/manual trigger without privileged PR triggers",
+      "schedule:" in _r39_merge
+      and "cron: '*/5 * * * *'" in _r39_merge
+      and "workflow_dispatch:" in _r39_merge
       and "pull_request_target:" not in _r39_merge
-      and "workflow_run.event == 'pull_request'" in _r39_merge
-      and "workflow_run.conclusion == 'success'" in _r39_merge
+      and "workflow_run:" not in _r39_merge
+      and "if: vars.AUTO_MERGE_DEPENDABOT == 'yes' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)" in _r39_merge
       and "actions/checkout" not in _r39_merge
-      and "workflow_run executes this trusted file" in _r39_merge)
-check("Dependabot auto-merge resolves the open PR by CI branch and rejects a changed head SHA",
-      "head: `${owner}:${run.head_branch}`" in _r39_merge
-      and "eventPr.head?.sha !== run.head_sha" in _r39_merge
-      and "expectedHeadSha = run.head_sha" in _r39_merge
-      and "Fork PR head; skipping safely." in _r39_merge)
+      and "download-artifact" not in _r39_merge)
+check("Dependabot auto-merge scans only open same-repository Dependabot PRs and skips workflow edits",
+      "state: 'open'" in _r39_merge
+      and "base: defaultBranch" in _r39_merge
+      and "dependabot[bot]" in _r39_merge
+      and "pr.head.repo?.full_name !== `${owner}/${repo}`" in _r39_merge
+      and "startsWith('.github/workflows/')" in _r39_merge
+      and "cancel-in-progress: false" in _r39_merge)
 check("Dependabot auto-merge fails closed on checks and mergeability before exact-SHA squash merge",
-      "AUTO_MERGE_DEPENDABOT" in _r39_merge
-      and "pr.user?.login !== 'dependabot[bot]'" in _r39_merge
-      and "data.check_runs" in _r39_merge
+      "data.check_runs" in _r39_merge
       and "filter: 'latest'" in _r39_merge
-      and "maxAttempts = 32" in _r39_merge
-      and "actions/runs/${currentRunId}`" in _r39_merge
+      and "state: 'pending'" in _r39_merge
       and "sha: expectedHeadSha" in _r39_merge
       and "merge_method: 'squash'" in _r39_merge
       and "GitHub API error; failing closed" in _r39_merge)
