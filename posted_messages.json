@@ -2210,18 +2210,6 @@
     "retracted_at": 1796386834,
     "retracted_reason": "deleted by author or Reddit"
   },
-  "Genshin_Impact_Leaks_1ycimyp": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1ycimyp/73_archon_quest_cutscene_story_via_mainleakflows/",
-    "message_id": "1578322605889429665",
-    "delivered_at": 1796371830,
-    "published_ts": 1796371177,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796379028,
-    "retracted_reason": "removed by Reddit (moderator)"
-  },
   "Genshin_Impact_Leaks_1ycktt9": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1ycktt9/73_archon_quest_cutscene_story_via_mainleakflows/",
@@ -4390,90 +4378,11 @@
     "message_id": "1578428316988219424",
     "delivered_at": 1796397033,
     "published_ts": 1796396632,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Metatron JP VA announcement (potential spoilers)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycqdg4/metatron_jp_va_announcement_potential_spoilers/)\n*by PriscentSnow in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/6npmvqm95k5i1.png"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 6 \ud83d\udc4d 17   \u2022   \ud83d\udd50 <t:1796396632:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycqdg4/metatron_jp_va_announcement_potential_spoilers/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796398830,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "NTELeaks_1xy85p7": {
     "subreddit": "NTELeaks",
@@ -8637,101 +8546,6 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y6pzg2/new_silver_palace_promotional_art_from_automaton/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Zenlesszonezeroleaks__1ycki2e": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/",
-    "message_id": "1578352799765499958",
-    "delivered_at": 1796379028,
-    "published_ts": 1796378431,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [New AOD Posts](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/)\n*by cakeel- in r/Zenlesszonezeroleaks_*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ftmx3ehcni5i1.png"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/j4s1ue1bni5i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 56   \u2022   \ud83d\udd50 <t:1796378431:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
