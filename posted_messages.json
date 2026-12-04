@@ -4005,6 +4005,18 @@
     "message_id": "1578400639439077409",
     "delivered_at": 1796390433,
     "published_ts": 1796390327,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796391037,
+    "retracted_reason": "deleted by author or Reddit"
+  },
+  "Genshin_Impact_Leaks_1ycnzp3": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1ycnzp3/teyvat_in_a_nutshell_travelers_paimon/",
+    "message_id": "1578403180574802042",
+    "delivered_at": 1796391037,
+    "published_ts": 1796390483,
     "payload": {
       "flags": 32768,
       "components": [
@@ -4014,7 +4026,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Teyvat in a Nutshell](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycnxnt/teyvat_in_a_nutshell/)\n*by 707-exe in r/Genshin_Impact_Leaks*"
+              "content": "### [Teyvat in a Nutshell - Travelers & Paimon](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycnzp3/teyvat_in_a_nutshell_travelers_paimon/)\n*by 707-exe in r/Genshin_Impact_Leaks*\n*\ud83d\udd01 Crosspost of [r/Genshin_Impact_Leaks](https://www.reddit.com/r/Genshin_Impact_Leaks/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "by u/707-exe \u00b7 Teyvat in a Nutshell - Travelers & Paimon"
             },
             {
               "type": 14,
@@ -4026,52 +4042,52 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/nxjdm65qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.0.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/wy0gc95qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.1.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/96o3n55qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.2.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/4f9m685qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.3.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/utrv265qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.4.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/yc71s65qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.5.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/rfe08a5qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.6.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/skot8a5qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.7.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/mn7bm95qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.8.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/pmblt95qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.9.source"
                   }
                 }
               ]
@@ -4092,24 +4108,59 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/w6upj95qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.10.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/2912xa5qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.11.source"
                   }
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/qucsa95qmj5i1.jpeg"
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.12.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.13.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.14.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.15.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.16.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.17.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.18.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b12c081321d6953a5ac9257?path=content.media.19.source"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 29   \u2022   \ud83d\udd50 <t:1796390327:f>"
+              "content": "-# \ud83d\udcac 27 \ud83d\udc4d 111   \u2022   \ud83d\udd50 <t:1796390483:f>"
             },
             {
               "type": 14,
@@ -4123,7 +4174,102 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycnxnt/teyvat_in_a_nutshell/",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycnzp3/teyvat_in_a_nutshell_travelers_paimon/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yco1hu": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yco1hu/5_star_artifacts_for_prayers_for/",
+    "message_id": "1578403202833981451",
+    "delivered_at": 1796391037,
+    "published_ts": 1796390625,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [5 Star Artifacts For Prayers For Springtime/Illumination/Destiny/Wisdom](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yco1hu/5_star_artifacts_for_prayers_for/)\n*by Reggie_HG in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/90tqlwaknj5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/z61esbcknj5i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 12 \ud83d\udc4d 50   \u2022   \ud83d\udd50 <t:1796390625:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yco1hu/5_star_artifacts_for_prayers_for/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -8327,100 +8473,6 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y6pzg2/new_silver_palace_promotional_art_from_automaton/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "WutheringWavesLeaks_1ycij7w": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1ycij7w/amethysts_character_model_will_be_included_in/",
-    "message_id": "1578320141765312613",
-    "delivered_at": 1796371241,
-    "published_ts": 1796370762,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Amethyst's character model will be included in Version 4.0 via Solon Leaks](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ycij7w/amethysts_character_model_will_be_included_in/)\n*by xKlarity in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Translation:\n\nVersion 4.0 will contain Amethyst's model. Please look forward to the preload files or the day the update goes live. \ud83d\ude0b"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/bw89y25k0i5i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 14 \ud83d\udc4d 54   \u2022   \ud83d\udd50 <t:1796370762:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ycij7w/amethysts_character_model_will_be_included_in/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
