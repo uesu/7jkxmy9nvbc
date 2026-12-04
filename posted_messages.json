@@ -1,108 +1,4 @@
 {
-  "AnantaLeaks_1ycflx2": {
-    "subreddit": "AnantaLeaks",
-    "path": "/r/AnantaLeaks/comments/1ycflx2/some_info_on_our_captain/",
-    "message_id": "1578277340092436491",
-    "delivered_at": 1796361038,
-    "published_ts": 1796360437,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Some info on our captain](https://www.reddit.com/r/AnantaLeaks/comments/1ycflx2/some_info_on_our_captain/)\n*by Tipp_0 in r/AnantaLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Source: hagie512"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/phh8kufp5h5i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/673jmufp5h5i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ao2dpufp5h5i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 3   \u2022   \ud83d\udd50 <t:1796360437:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1ycflx2/some_info_on_our_captain/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "AnantaLeaks_1ycizny": {
     "subreddit": "AnantaLeaks",
     "path": "/r/AnantaLeaks/comments/1ycizny/you_can_get_different_occupations_in_ananta/",
@@ -166,6 +62,465 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/AnantaLeaks/comments/1ycizny/you_can_get_different_occupations_in_ananta/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "ArknightsEndfieldLeak_1x28eee": {
+    "subreddit": "ArknightsEndfieldLeak",
+    "path": "/r/ArknightsEndfieldLeak/comments/1x28eee/another_leaks_today/",
+    "message_id": "1578360346228293705",
+    "delivered_at": 1796380828,
+    "published_ts": 1791614840,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Another leaks today](https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1x28eee/another_leaks_today/)\n*by Kafefufu in r/ArknightsEndfieldLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/rlujvehl6luh1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 62 \ud83d\udc4d 233   \u2022   \ud83d\udd50 <t:1791614840:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1x28eee/another_leaks_today/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "ArknightsEndfieldLeak_1xa8cr0": {
+    "subreddit": "ArknightsEndfieldLeak",
+    "path": "/r/ArknightsEndfieldLeak/comments/1xa8cr0/what_was_this_scene_about/",
+    "message_id": "1578360365870354554",
+    "delivered_at": 1796380828,
+    "published_ts": 1792442288,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [What was this scene about ??](https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xa8cr0/what_was_this_scene_about/)\n*by Past-Law-2595 in r/ArknightsEndfieldLeak*\n*\ud83d\udd01 Crosspost of [Endfield](https://www.reddit.com/r/Endfield/comments/1xa8ce6/what_was_this_scene_about/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "||after the Oldmin and endmin's meeting was coming to an end, these 2 frames popped up , i havent read arknights , so i have basically no clue what was this about , need an explanation||"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/xxmeszklihwh1.png?width=1606&format=png&auto=webp&s=d7f82460f40fa5e3b6fb70fdbac7a55ab48ac75d"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/x77m44amihwh1.png?width=1916&format=png&auto=webp&s=91235dc3dc61b5567aed9a1027cc85faf45038e7"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 23 \ud83d\udc4d 95   \u2022   \ud83d\udd50 <t:1792442288:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xa8cr0/what_was_this_scene_about/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "ArknightsEndfieldLeak_1xcbosj": {
+    "subreddit": "ArknightsEndfieldLeak",
+    "path": "/r/ArknightsEndfieldLeak/comments/1xcbosj/question/",
+    "message_id": "1578360383058485249",
+    "delivered_at": 1796380828,
+    "published_ts": 1792652851,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Question](https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xcbosj/question/)\n*by YT_Logistic_Wuwa in r/ArknightsEndfieldLeak*"
+            },
+            {
+              "type": 10,
+              "content": "Um guys I am new player and idk who to pull i might skip 1.6 so any suggestions like should I save till 2.0 or pull for 1.7 character as per leaks"
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 18 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1792652851:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xcbosj/question/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "ArknightsEndfieldLeak_1xensch": {
+    "subreddit": "ArknightsEndfieldLeak",
+    "path": "/r/ArknightsEndfieldLeak/comments/1xensch/problema_com_os_olhos_da_personagem_em_arknights/",
+    "message_id": "1578360397856120925",
+    "delivered_at": 1796380828,
+    "published_ts": 1792886726,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Problema com os olhos da personagem em arknights endfield](https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xensch/problema_com_os_olhos_da_personagem_em_arknights/)\n*by Impossible-Cap-57 in r/ArknightsEndfieldLeak*"
+            },
+            {
+              "type": 10,
+              "content": "||J\u00e1 tentei v\u00e1rias coisas e n\u00e3o consigo resolver esse problema, coloquei v\u00e1rios tipos de mod de tirar a m\u00e1scara e todos tem esse mesmo efeito do olho ficar desse jeito algu\u00e9m sabe como resolver isso.||"
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/imc9mvvn4xwh1.jpeg?width=3000&format=pjpg&auto=webp&s=db3b1928be0492b2a16aeac6c669bf07cde2d2db"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1792886726:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1xensch/problema_com_os_olhos_da_personagem_em_arknights/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "ArknightsEndfieldLeak_1ximhud": {
+    "subreddit": "ArknightsEndfieldLeak",
+    "path": "/r/ArknightsEndfieldLeak/comments/1ximhud/the_potential_arcaea_collab/",
+    "message_id": "1578360413073047645",
+    "delivered_at": 1796380828,
+    "published_ts": 1793286338,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [the potential Arcaea collab](https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1ximhud/the_potential_arcaea_collab/)\n*by badbitchforlife in r/ArknightsEndfieldLeak*"
+            },
+            {
+              "type": 10,
+              "content": "fyi, arcaea is a rhythm game that's extremely popular in china, and earlier they posted this on twitter\nand there's a lot of speculation going around that this is either an arknight collab, or an endfield collab. no one knows which one for sure yet, but it's most likely one of the two\nif it's endfield, i'll be really confused because i can't see how a rhythm game collab would fit into endfield's schedule."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/dg1dbzoj8fyh1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/yjskjzoj8fyh1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 15 \ud83d\udc4d 130   \u2022   \ud83d\udd50 <t:1793286338:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/ArknightsEndfieldLeak/comments/1ximhud/the_potential_arcaea_collab/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -3390,6 +3745,216 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
+  "NTELeaks_1y3cqob": {
+    "subreddit": "NTELeaks",
+    "path": "/r/NTELeaks/comments/1y3cqob/exe_official_skins_showcase/",
+    "message_id": "1578360479083003986",
+    "delivered_at": 1796380828,
+    "published_ts": 1795421214,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [EXE official skins showcase](https://www.reddit.com/r/NTELeaks/comments/1y3cqob/exe_official_skins_showcase/)\n*by Downtown_Leopard_420 in r/NTELeaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/zhca17cqkb3i1.jpeg?width=750&format=pjpg&auto=webp&s=304b00845feeec6823f65ab575db5eb417baf106"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/kb1u27cqkb3i1.jpeg?width=750&format=pjpg&auto=webp&s=336c18eca125eb7acc36886e05276034f8062dd1"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/02elf8cqkb3i1.jpeg?width=750&format=pjpg&auto=webp&s=f3159008c6fa0c712606dc74ed98a244517f6822"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://preview.redd.it/yzmmm4cqkb3i1.jpeg?width=1920&format=pjpg&auto=webp&s=27633ab4eed2a4639458e95e44719557ce8e5934"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/h29dy7cqkb3i1.gif"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/4zdny7cqkb3i1.gif"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/o6llv7cqkb3i1.gif"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 62 \ud83d\udc4d 118   \u2022   \ud83d\udd50 <t:1795421214:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/NTELeaks/comments/1y3cqob/exe_official_skins_showcase/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "NTELeaks_1y42bcm": {
+    "subreddit": "NTELeaks",
+    "path": "/r/NTELeaks/comments/1y42bcm/exe_interactions_skins_gameplay_proper_showcase/",
+    "message_id": "1578360815499616338",
+    "delivered_at": 1796380828,
+    "published_ts": 1795489627,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [EXE interactions, skins, gameplay proper showcase](https://www.reddit.com/r/NTELeaks/comments/1y42bcm/exe_interactions_skins_gameplay_proper_showcase/)\n*by Downtown_Leopard_420 in r/NTELeaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2F53mhbaob8h3i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2F53mhbaob8h3i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 47 \ud83d\udc4d 199   \u2022   \ud83d\udd50 <t:1795489627:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/NTELeaks/comments/1y42bcm/exe_interactions_skins_gameplay_proper_showcase/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "NTELeaks_1y4wy24": {
     "subreddit": "NTELeaks",
     "path": "/r/NTELeaks/comments/1y4wy24/exe_character_pv_kill_count_en_voice/",
@@ -4838,6 +5403,853 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y2poj4/silver_palace_will_have_a_housing_system_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y2pxhi": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y2pxhi/10_shop_price_character_dupe_can_be_purchased_for/",
+    "message_id": "1578360426054549555",
+    "delivered_at": 1796380828,
+    "published_ts": 1795355870,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [1.0 Shop Price + Character Dupe can be purchased for the equivalent of 45 pulls via Sleepy](https://www.reddit.com/r/SilverPalaceLeak/comments/1y2pxhi/10_shop_price_character_dupe_can_be_purchased_for/)\n*by Previous_Blue2532 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/b949xjer663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/dc2lapfr663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/x1w1t7hr663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/s0buc4ir663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/0vl095jr663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/l2lknvjr663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ookvnokr663i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/gy8kdnlr663i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 62 \ud83d\udc4d 200   \u2022   \ud83d\udd50 <t:1795355870:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y2pxhi/10_shop_price_character_dupe_can_be_purchased_for/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y2re61": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y2re61/changes_to_stats_kits_and_equipment_for_sp_10_via/",
+    "message_id": "1578360441585803369",
+    "delivered_at": 1796380828,
+    "published_ts": 1795359893,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Changes to stats, kits and equipment for SP 1.0. , via Sleepy Leaks](https://www.reddit.com/r/SilverPalaceLeak/comments/1y2re61/changes_to_stats_kits_and_equipment_for_sp_10_via/)\n*by MKlby1998 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ztrvs4ipi63i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/b0mm75npi63i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/trlmypppi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/5rzn68rpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/4woaovtpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/mgxxi5vpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/t7ip7cwpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/w4348zxpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/upglavzpi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/hbkys91qi63i1.jpeg"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/502ces2qi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/92lyr24qi63i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/v3txa95qi63i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 31 \ud83d\udc4d 92   \u2022   \ud83d\udd50 <t:1795359893:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y2re61/changes_to_stats_kits_and_equipment_for_sp_10_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y2ujed": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y2ujed/damn_this_games_looks_wow/",
+    "message_id": "1578360458250027091",
+    "delivered_at": 1796380828,
+    "published_ts": 1795367933,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Damn this games looks WOW](https://www.reddit.com/r/SilverPalaceLeak/comments/1y2ujed/damn_this_games_looks_wow/)\n*by ManWithBallsOfIron in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 10,
+              "content": "Bentham tho \ud83d\ude0b"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.ytimg.com/vi/pJfOKE3QfOQ/hqdefault.jpg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 24 \ud83d\udc4d 81   \u2022   \ud83d\udd50 <t:1795367933:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y2ujed/damn_this_games_looks_wow/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/pJfOKE3QfOQ?si=dJVm6mSSuWLXM6DP",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1578360463434059847"
+    ],
+    "youtube_message_id": "1578360463434059847"
+  },
+  "SilverPalaceLeak_1y3igo4": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y3igo4/8_minutes_of_1080p_gameplay_no_frame_gen_via/",
+    "message_id": "1578360572548878451",
+    "delivered_at": 1796380828,
+    "published_ts": 1795441125,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [8 minutes of 1080p gameplay (No Frame Gen) via Sleepy](https://www.reddit.com/r/SilverPalaceLeak/comments/1y3igo4/8_minutes_of_1080p_gameplay_no_frame_gen_via/)\n*by Previous_Blue2532 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2F3hvxywku7d3i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2F3hvxywku7d3i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 50 \ud83d\udc4d 302   \u2022   \ud83d\udd50 <t:1795441125:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y3igo4/8_minutes_of_1080p_gameplay_no_frame_gen_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y3j5df": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y3j5df/new_hilberts_hotel_gameplay_via_sleepy_roguelike/",
+    "message_id": "1578360660289527859",
+    "delivered_at": 1796380828,
+    "published_ts": 1795442865,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [New Hilbert's Hotel Gameplay via Sleepy (Roguelike Mode)](https://www.reddit.com/r/SilverPalaceLeak/comments/1y3j5df/new_hilberts_hotel_gameplay_via_sleepy_roguelike/)\n*by Previous_Blue2532 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fvcqsr0k9dd3i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fvcqsr0k9dd3i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 26 \ud83d\udc4d 126   \u2022   \ud83d\udd50 <t:1795442865:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y3j5df/new_hilberts_hotel_gameplay_via_sleepy_roguelike/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y3japp": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y3japp/theres_an_npc_riding_a_high_wheel/",
+    "message_id": "1578360699279904860",
+    "delivered_at": 1796380828,
+    "published_ts": 1795443234,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [There's an NPC riding a high wheel](https://www.reddit.com/r/SilverPalaceLeak/comments/1y3japp/theres_an_npc_riding_a_high_wheel/)\n*by Previous_Blue2532 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 10,
+              "content": "This is from the footage of the camera mode via [Sleepy](https://x.com/silverpalaceEN/status/2124817550928392314), clip by [@Annlianns](https://x.com/Annlianns/status/2124830602574922001)"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2F5u89p6ijed3i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2F5u89p6ijed3i1%2FCMAF_AUDIO_128.m3u8"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 148   \u2022   \ud83d\udd50 <t:1795443234:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y3japp/theres_an_npc_riding_a_high_wheel/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y3mvd5": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y3mvd5/silver_palace_tminus_21_days_megathread/",
+    "message_id": "1578360716472221707",
+    "delivered_at": 1796380828,
+    "published_ts": 1795451617,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [SILVER PALACE \u2014 T-Minus 21 Days MEGATHREAD](https://www.reddit.com/r/SilverPalaceLeak/comments/1y3mvd5/silver_palace_tminus_21_days_megathread/)\n*by Pheonixinfinty in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 10,
+              "content": "**What's going on?**\n\n23 November marks 21 days left, or three weeks, until the Silver Palace release.\n\nAt the time of writing, Silver Palace has begun revealing the bios of the newly announced characters.\n\n**Megathread**\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014-\n\nThis is the r/SilverPalaceLeak (Randomly updated) Megathread\n\nThe Megathread is meant to facilitate both discussions and questions relating to Silver Palace content, leaks, and officially revealed information.\n\nRules\n\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\\*\n\n1. Be respectful & Civil\n2. Questions and Discussions Go Here\n3. Mark Spoilers for everything relating to the story or other information that reveals key plot points in the Story. Mark Spoilers with \\[Spoilers\\] at the top of the comment\n4. Mark off-topic content with \\[OT\\]\n\n**Important dates**\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014-\n\nOngoing - **CBT3 Private Investigator Test** (Patches ongoing)\n\n14 December - **Silver Palace Releases**"
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 28 \ud83d\udc4d 41   \u2022   \ud83d\udd50 <t:1795451617:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y3mvd5/silver_palace_tminus_21_days_megathread/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1y3nqwd": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y3nqwd/characters_will_now_wave_at_the_player_when/",
+    "message_id": "1578360759484940350",
+    "delivered_at": 1796380828,
+    "published_ts": 1795453541,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Characters will now wave at the player when opening Camera Mode via Sleepy](https://www.reddit.com/r/SilverPalaceLeak/comments/1y3nqwd/characters_will_now_wave_at_the_player_when/)\n*by Pheonixinfinty in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 10,
+              "content": "**Currently available only for newly added characters. Unknown for Morgane and Skink, they aren't shown for some reason**\n\nAlso, take note of the man in the high wheel. (Probably the most important piece of info here)"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2F1l0sme9w8e3i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2F1l0sme9w8e3i1%2FCMAF_AUDIO_128.m3u8"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 207   \u2022   \ud83d\udd50 <t:1795453541:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y3nqwd/characters_will_now_wave_at_the_player_when/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
