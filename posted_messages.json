@@ -1,98 +1,4 @@
 {
-  "AnantaLeaks_1ycdyh7": {
-    "subreddit": "AnantaLeaks",
-    "path": "/r/AnantaLeaks/comments/1ycdyh7/pull_captain_skin/",
-    "message_id": "1578269806359220327",
-    "delivered_at": 1796359235,
-    "published_ts": 1796355281,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Pull Captain Skin](https://www.reddit.com/r/AnantaLeaks/comments/1ycdyh7/pull_captain_skin/)\n*by Particular-Toe-1952 in r/AnantaLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "We're getting a skin for the captain! You can also check out what else is available in this banner .\n\nSource: taffy"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fl7da3cf5qg5i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fl7da3cf5qg5i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796355281:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1ycdyh7/pull_captain_skin/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "AnantaLeaks_1ycflx2": {
     "subreddit": "AnantaLeaks",
     "path": "/r/AnantaLeaks/comments/1ycflx2/some_info_on_our_captain/",
@@ -301,186 +207,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Genshin_Impact_Leaks_1ycf206": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1ycf206/frostcrown_revival_anastasya_dawn_breaks_the_long/",
-    "message_id": "1578269855294165113",
-    "delivered_at": 1796359235,
-    "published_ts": 1796358664,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [\u201cFrostcrown Revival\u201d Anastasya | Dawn Breaks the Long Winter](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycf206/frostcrown_revival_anastasya_dawn_breaks_the_long/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2Fv2bjpgrk0h5i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2Fv2bjpgrk0h5i1%2FCMAF_AUDIO_128.m3u8"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 15 \ud83d\udc4d 64   \u2022   \ud83d\udd50 <t:1796358664:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycf206/frostcrown_revival_anastasya_dawn_breaks_the_long/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1ycf3l9": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1ycf3l9/winter_palaces_attendant_shadow_danica_steel/",
-    "message_id": "1578269887711678478",
-    "delivered_at": 1796359235,
-    "published_ts": 1796358805,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [\u201cWinter Palace\u2019s Attendant Shadow\u201d Danica | Steel Sheathed in Courtly Poise](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycf3l9/winter_palaces_attendant_shadow_danica_steel/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2F8d2ye0vz0h5i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2F8d2ye0vz0h5i1%2FCMAF_AUDIO_128.m3u8"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 38   \u2022   \ud83d\udd50 <t:1796358805:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycf3l9/winter_palaces_attendant_shadow_danica_steel/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "Genshin_Impact_Leaks_1ychwgj": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1ychwgj/last_objects_summoned_by_the_boss_before_being/",
@@ -584,166 +310,11 @@
     "message_id": "1578322605889429665",
     "delivered_at": 1796371830,
     "published_ts": 1796371177,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [7.3 Archon Quest Cutscene Story via mainleakflows / keitaro_gg & @rainydasha](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycimyp/73_archon_quest_cutscene_story_via_mainleakflows/)\n*by fur1na1013 in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/6jluj23r1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/fuac6e8r1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/txls2ffr1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/483e7xmr1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/mmmkgcrr1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/xr46tfzr1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/gol94p3s1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ebubiu7s1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/3kacembs1i5i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/o0gj2ffs1i5i1.png"
-                  },
-                  "spoiler": true
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/4eutpljs1i5i1.png"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 22 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1796371177:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycimyp/73_archon_quest_cutscene_story_via_mainleakflows/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796379028,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "Genshin_Impact_Leaks_1ycjha9": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -1030,12 +601,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Zenlesszonezeroleaks__1ycf1rv": {
+  "Zenlesszonezeroleaks__1ycki2e": {
     "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1ycf1rv/zenless_zone_zero_version_34_character_avatars/",
-    "message_id": "1578269839477178419",
-    "delivered_at": 1796359235,
-    "published_ts": 1796358645,
+    "path": "/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/",
+    "message_id": "1578352799765499958",
+    "delivered_at": 1796379028,
+    "published_ts": 1796378431,
     "payload": {
       "flags": 32768,
       "components": [
@@ -1045,7 +616,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Zenless Zone Zero Version 3.4 Character Avatars](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycf1rv/zenless_zone_zero_version_34_character_avatars/)\n*by cakeel- in r/Zenlesszonezeroleaks_*"
+              "content": "### [New AOD Posts](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/)\n*by cakeel- in r/Zenlesszonezeroleaks_*"
             },
             {
               "type": 14,
@@ -1057,14 +628,19 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/tbxvkegi0h5i1.jpeg"
+                    "url": "https://i.redd.it/ftmx3ehcni5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/j4s1ue1bni5i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 6 \ud83d\udc4d 42   \u2022   \ud83d\udd50 <t:1796358645:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 56   \u2022   \ud83d\udd50 <t:1796378431:f>"
             },
             {
               "type": 14,
@@ -1078,7 +654,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycf1rv/zenless_zone_zero_version_34_character_avatars/",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ycki2e/new_aod_posts/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
