@@ -2609,7 +2609,7 @@
             },
             {
               "type": 10,
-              "content": "[\u2744\ufe0f JP YouTube \u2744\ufe0f](https://www.youtube.com/live/JvJ3DXmwTmE?si=FOwKU_3ChwGwfkG2)\n\n[\u2744\ufe0f EN YouTube \u2744\ufe0f](https://youtu.be/Zi0amxcAoqs?si=KUzOBRR2VZrp80Ci)\n\n[\u2744\ufe0f CN Livestream \u2744\ufe0f](https://live.bilibili.com/21987615)\n\n[\u2744\ufe0f Twitch \u2744\ufe0f ](https://www.twitch.tv/genshinimpactofficial/schedule?segmentID=6b926060-5aa1-4a8d-b03d-45078e82ec29)\n\n\\-----------------------------------------------------------------\n\nLivestream Codes:\n\n\u2726\ufe0e\n\n\u2726\ufe0e\n\n\u2726\ufe0e"
+              "content": "[\u2744\ufe0f EN YouTube \u2744\ufe0f](https://youtu.be/Zi0amxcAoqs?si=KUzOBRR2VZrp80Ci)\n\n[\u2744\ufe0f JP YouTube \u2744\ufe0f](https://www.youtube.com/live/JvJ3DXmwTmE?si=FOwKU_3ChwGwfkG2)\n\n[\u2744\ufe0f CN Livestream \u2744\ufe0f](https://live.bilibili.com/21987615)\n\n[\u2744\ufe0f Twitch \u2744\ufe0f ](https://www.twitch.tv/genshinimpactofficial/schedule?segmentID=6b926060-5aa1-4a8d-b03d-45078e82ec29)\n\n\\-----------------------------------------------------------------\n\nLivestream Codes:\n\n\u2726\ufe0e\n\n\u2726\ufe0e\n\n\u2726\ufe0e"
             },
             {
               "type": 14,
@@ -2621,7 +2621,7 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.ytimg.com/vi/JvJ3DXmwTmE/maxresdefault.jpg"
+                    "url": "https://i.ytimg.com/vi/Zi0amxcAoqs/maxresdefault.jpg"
                   }
                 }
               ]
@@ -2653,7 +2653,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "YouTube",
-                  "url": "https://www.youtube.com/live/JvJ3DXmwTmE?si=FOwKU_3ChwGwfkG2",
+                  "url": "https://youtu.be/Zi0amxcAoqs?si=KUzOBRR2VZrp80Ci",
                   "emoji": {
                     "id": "1483083423290490891",
                     "name": "starwardspark3",
@@ -2693,11 +2693,17 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1,
+    "relay_revision": 2,
     "extra_message_ids": [
       "1578380578246500352"
     ],
-    "youtube_message_id": "1578380578246500352"
+    "youtube_message_id": "1578380578246500352",
+    "message_ids": [
+      "1578380569572679802"
+    ],
+    "continuations": [],
+    "last_checked": 1796387437.8157055,
+    "edited_at": 1796387437.8285449
   },
   "Genshin_Impact_Leaks_1ycmkfc": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -2838,6 +2844,276 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmqhi/metatron_new_weekly_boss_jp_va_announcement/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1ycmtii": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1ycmtii/tsaritsas_combat_appearances_side_by_side_final/",
+    "message_id": "1578388060184248424",
+    "delivered_at": 1796387435,
+    "published_ts": 1796386872,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Tsaritsa's combat appearances side by side (Final version)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmtii/tsaritsas_combat_appearances_side_by_side_final/)\n*by asilvertintedrose in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/izrqp45acj5i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 80   \u2022   \ud83d\udd50 <t:1796386872:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmtii/tsaritsas_combat_appearances_side_by_side_final/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1ycmum5": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1ycmum5/anastasya_new_model_appearance/",
+    "message_id": "1578388081923592354",
+    "delivered_at": 1796387435,
+    "published_ts": 1796386971,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Anastasya new model appearance](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmum5/anastasya_new_model_appearance/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/wrpi665rcj5i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 17 \ud83d\udc4d 116   \u2022   \ud83d\udd50 <t:1796386971:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmum5/anastasya_new_model_appearance/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1ycmwse": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1ycmwse/metatron_splash_art/",
+    "message_id": "1578388094900641867",
+    "delivered_at": 1796387435,
+    "published_ts": 1796387174,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Metatron splash art](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmwse/metatron_splash_art/)\n*by IS_Mythix in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/5exm9dwcdj5i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 17 \ud83d\udc4d 98   \u2022   \ud83d\udd50 <t:1796387174:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ycmwse/metatron_splash_art/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
