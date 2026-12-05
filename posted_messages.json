@@ -928,6 +928,30 @@
     "message_id": "1578745463656677477",
     "delivered_at": 1796472637,
     "published_ts": 1796472310,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796473227,
+    "retracted_reason": "deleted by author or Reddit"
+  },
+  "SilverPalaceLeak_1ydgav4": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydgav4/predownload_will_available_on_dec_11th_before/",
+    "message_id": "1578745478990921749",
+    "delivered_at": 1796472637,
+    "published_ts": 1796472416,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796473227,
+    "retracted_reason": "deleted by author or Reddit"
+  },
+  "SilverPalaceLeak_1ydgdhw": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydgdhw/redemption_code_silverplace1214/",
+    "message_id": "1578747903634047048",
+    "delivered_at": 1796473227,
+    "published_ts": 1796472656,
     "payload": {
       "flags": 32768,
       "components": [
@@ -937,7 +961,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Redemption Code - SILVERPLACE1214](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydg9r4/redemption_code_silverplace1214/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
+              "content": "### [Redemption Code - SILVERPLACE1214](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgdhw/redemption_code_silverplace1214/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
             },
             {
               "type": 14,
@@ -949,14 +973,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/z4n9oy2ieq5i1.png"
+                    "url": "https://i.redd.it/zx5gczgjfq5i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1796472310:f>"
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 8   \u2022   \ud83d\udd50 <t:1796472656:f>"
             },
             {
               "type": 14,
@@ -970,7 +994,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydg9r4/redemption_code_silverplace1214/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgdhw/redemption_code_silverplace1214/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -1012,12 +1036,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "SilverPalaceLeak_1ydgav4": {
+  "SilverPalaceLeak_1ydge03": {
     "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1ydgav4/predownload_will_available_on_dec_11th_before/",
-    "message_id": "1578745478990921749",
-    "delivered_at": 1796472637,
-    "published_ts": 1796472416,
+    "path": "/r/SilverPalaceLeak/comments/1ydge03/predownload_will_available_on_dec_11th_before/",
+    "message_id": "1578747921006862438",
+    "delivered_at": 1796473227,
+    "published_ts": 1796472705,
     "payload": {
       "flags": 32768,
       "components": [
@@ -1027,7 +1051,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Pre-Download will available on Dec 11th before Global Launching on Dec 14th](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgav4/predownload_will_available_on_dec_11th_before/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
+              "content": "### [Pre-Download will available on Dec 11th before Global Launching on Dec 14th](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydge03/predownload_will_available_on_dec_11th_before/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
             },
             {
               "type": 14,
@@ -1039,14 +1063,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/kqqyx39teq5i1.png"
+                    "url": "https://i.redd.it/w8ew8gnofq5i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1796472416:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 6   \u2022   \ud83d\udd50 <t:1796472705:f>"
             },
             {
               "type": 14,
@@ -1060,7 +1084,297 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgav4/predownload_will_available_on_dec_11th_before/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydge03/predownload_will_available_on_dec_11th_before/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1ydgeae": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydgeae/female_and_male_detective_mc_characters/",
+    "message_id": "1578747935565422666",
+    "delivered_at": 1796473227,
+    "published_ts": 1796472731,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Female and Male Detective (MC) Characters](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgeae/female_and_male_detective_mc_characters/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/84snpebrfq5i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/pb65zzgrfq5i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1796472731:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgeae/female_and_male_detective_mc_characters/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1ydgfpe": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydgfpe/11_will_be_a_special_version_having_1_new/",
+    "message_id": "1578747949167550496",
+    "delivered_at": 1796473227,
+    "published_ts": 1796472872,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [1.1 will be a special version having 1 new character(Bunsen) and lasting only 25(instead of 42)](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgfpe/11_will_be_a_special_version_having_1_new/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2dkyqn06gq5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ju4exid6gq5i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 3   \u2022   \ud83d\udd50 <t:1796472872:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgfpe/11_will_be_a_special_version_having_1_new/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1ydgh9d": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydgh9d/silver_palace_official_launch_special_preview/",
+    "message_id": "1578747961444278277",
+    "delivered_at": 1796473227,
+    "published_ts": 1796473020,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Silver Palace Official Launch Special Preview | Information Overview](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgh9d/silver_palace_official_launch_special_preview/)\n*by LuciferMS7777 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/tsajvolfgq5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/3bssp4whgq5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/7tea0jhkgq5i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1796473020:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydgh9d/silver_palace_official_launch_special_preview/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
