@@ -1249,12 +1249,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Zenlesszonezeroleaks__1yddh6f": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1yddh6f/351_da_and_shiyu_changes_via_nanoka/",
-    "message_id": "1578700104305479681",
-    "delivered_at": 1796461831,
-    "published_ts": 1796461681,
+  "SilverPalaceLeak_1ydj44x": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydj44x/bunsen_combat_gameplay/",
+    "message_id": "1578783156331614279",
+    "delivered_at": 1796481629,
+    "published_ts": 1796481040,
     "payload": {
       "flags": 32768,
       "components": [
@@ -1264,7 +1264,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [[3.5.1] DA and Shiyu changes via Nanoka](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yddh6f/351_da_and_shiyu_changes_via_nanoka/)\n*by Esagonoso in r/Zenlesszonezeroleaks_*"
+              "content": "### [Bunsen Combat Gameplay](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydj44x/bunsen_combat_gameplay/)\n*by mysticrsx in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 10,
+              "content": "1.1 Limited 5\\*\n\nAttribute: Gravitas\n\nIdentity: Guardian"
             },
             {
               "type": 14,
@@ -1276,19 +1280,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/pm9owegwip5i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/j4ehgclwip5i1.jpeg"
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fwedaizrg4r5i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fwedaizrg4r5i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1796461681:f>"
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1796481040:f>"
             },
             {
               "type": 14,
@@ -1302,7 +1301,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yddh6f/351_da_and_shiyu_changes_via_nanoka/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydj44x/bunsen_combat_gameplay/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
