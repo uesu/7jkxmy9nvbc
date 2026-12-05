@@ -293,12 +293,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Zenlesszonezeroleaks__1ydljve": {
-    "subreddit": "Zenlesszonezeroleaks_",
-    "path": "/r/Zenlesszonezeroleaks_/comments/1ydljve/v351_rev_21079778_hotfix_update_via_gachabase/",
-    "message_id": "1578808307458773155",
-    "delivered_at": 1796487628,
-    "published_ts": 1796487414,
+  "SilverPalaceLeak_1ydt3co": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ydt3co/silver_palace_revealed_new_characters_launch/",
+    "message_id": "1578891335161741394",
+    "delivered_at": 1796507424,
+    "published_ts": 1796507161,
     "payload": {
       "flags": 32768,
       "components": [
@@ -308,11 +308,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [v3.5.1 Rev. 21079778 Hotfix Update (via Gachabase)](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ydljve/v351_rev_21079778_hotfix_update_via_gachabase/)\n*by Gachabases in r/Zenlesszonezeroleaks_*"
-            },
-            {
-              "type": 10,
-              "content": "Changelog: https://zzz.gachabase.net/changelog/beta#v3.5.1-rev-21079778\n---\n**[Agents] Secilia**\n\n|- **Chinese**: [Changes](https://zzz.gachabase.net/diff/agents/1671/1671?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=chs) ([Full](https://zzz.gachabase.net/agents/1671/1671/beta?lang=chs))\n\n|- **English**: [Changes](https://zzz.gachabase.net/diff/agents/1671/1671?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=en) ([Full](https://zzz.gachabase.net/agents/1671/1671/beta?lang=en))\n\n**[Agents] Hugie**\n\n|- **Chinese**: [Changes](https://zzz.gachabase.net/diff/agents/1691/1691?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=chs) ([Full](https://zzz.gachabase.net/agents/1691/1691/beta?lang=chs))\n\n|- **English**: [Changes](https://zzz.gachabase.net/diff/agents/1691/1691?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=en) ([Full](https://zzz.gachabase.net/agents/1691/1691/beta?lang=en))\n\n**[W-Engines] Lost Pearl of the Ocean's Heart**\n\n|- **Chinese**: [Changes](https://zzz.gachabase.net/diff/w-engines/14167/lost-pearl-of-the-oceans-heart?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=chs) ([Full](https://zzz.gachabase.net/w-engines/14167/lost-pearl-of-the-oceans-heart/beta?lang=chs))\n\n|- **English**: [Changes](https://zzz.gachabase.net/diff/w-engines/14167/lost-pearl-of-the-oceans-heart?prev=beta_3.5.1_21067791&cur=beta_3.5.1_21079778&lang=en) ([Full](https://zzz.gachabase.net/w-engines/14167/lost-pearl-of-the-oceans-heart/beta?lang=en))\n\n---\n**Disclaimer:** While English has been updated this revision, it may still not be up to date with the actual kit, so double check with Chinese!"
+              "content": "### [Silver Palace REVEALED New Characters, Launch Banners, Multiplayer, Housing & More!](https://www.reddit.com/r/SilverPalaceLeak/comments/1ydt3co/silver_palace_revealed_new_characters_launch/)\n*by Dependent-Day2751 in r/SilverPalaceLeak*"
             },
             {
               "type": 14,
@@ -324,14 +320,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://external-preview.redd.it/Apcv46ZzC45Wg1VE4ABqr1OiFhqNo_ALerZQfrFaIfw.jpeg?auto=webp&s=947438b1d9a7d98792c9704103d646b4c010403f"
+                    "url": "https://i.ytimg.com/vi/ucllbnGVE_I/maxresdefault.jpg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 12   \u2022   \ud83d\udd50 <t:1796487414:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796507161:f>"
             },
             {
               "type": 14,
@@ -345,10 +341,21 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ydljve/v351_rev_21079778_hotfix_update_via_gachabase/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ydt3co/silver_palace_revealed_new_characters_launch/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/ucllbnGVE_I",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
                     "animated": true
                   }
                 },
@@ -385,7 +392,11 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1578891345672802439"
+    ],
+    "youtube_message_id": "1578891345672802439"
   },
   "Zenlesszonezeroleaks__1ydn7a3": {
     "subreddit": "Zenlesszonezeroleaks_",
