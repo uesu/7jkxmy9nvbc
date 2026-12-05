@@ -183,6 +183,96 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
+  "SilverPalaceLeak_1y7c8im": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1y7c8im/new_leaks/",
+    "message_id": "1578619576927920149",
+    "delivered_at": 1796442634,
+    "published_ts": 1795837514,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [New leaks!](https://www.reddit.com/r/SilverPalaceLeak/comments/1y7c8im/new_leaks/)\n*by Unlikely-Lawyer-5683 in r/SilverPalaceLeak*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/yu43esxwy94i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 76 \ud83d\udc4d 124   \u2022   \ud83d\udd50 <t:1795837514:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1y7c8im/new_leaks/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "Zenlesszonezeroleaks__1yd7an7": {
     "subreddit": "Zenlesszonezeroleaks_",
     "path": "/r/Zenlesszonezeroleaks_/comments/1yd7an7/v351_rev_21067791_update_via_gachabase/",
@@ -236,6 +326,105 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yd7an7/v351_rev_21067791_update_via_gachabase/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1yd7wcl": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yd7wcl/351_new_bagel_eventmechanic_via_nanoka/",
+    "message_id": "1578619596678762507",
+    "delivered_at": 1796442634,
+    "published_ts": 1796442496,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[3.5.1] New Bagel Event/Mechanic via Nanoka](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yd7wcl/351_new_bagel_eventmechanic_via_nanoka/)\n*by MeatballSandwi in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "There's three rarities of this totally-not-a-pokeball item. And 160ish cards, each with four rarities (Z, S, A, B). It does seem like some monsters are still missing. ie I don't see doppel Pulchra in the list, though maybe I'm just overlooking her.\n\nGotta catch 'em all."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/io5724h2xn5i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/1knk89nixn5i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 15   \u2022   \ud83d\udd50 <t:1796442496:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yd7wcl/351_new_bagel_eventmechanic_via_nanoka/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
