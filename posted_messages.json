@@ -504,5 +504,99 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1yedfyr": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yedfyr/351_m6w5_pyrois_m2w1_roxy_m0w1_cecillia_65k_242m/",
+    "message_id": "1579168171091296267",
+    "delivered_at": 1796573428,
+    "published_ts": 1796572912,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[3.5.1] M6W5 Pyrois M2W1 Roxy M0W1 Cecillia | 65k 242m Thrall](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yedfyr/351_m6w5_pyrois_m2w1_roxy_m0w1_cecillia_65k_242m/)\n*by 01MzOG in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "Buff used:\n\nTBD\n\n\u2022 When a Support specialty Agent's attack hits an enemy, it reduces the enemy's **DEF** by **20%** for **20s**. Repeated triggers reset the duration.\n\u2022 After an **Attack specialty** Agent uses an **EX Special Attack** or **Ultimate**, their **ATK** **increases by 15%** and **CRIT DMG** **increases by 40%** for **30s**. Repeated triggers reset the duration."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2F15r8uyzzny5i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2F15r8uyzzny5i1%2FCMAF_AUDIO_128.m3u8"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 18   \u2022   \ud83d\udd50 <t:1796572912:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yedfyr/351_m6w5_pyrois_m2w1_roxy_m0w1_cecillia_65k_242m/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
   }
 }
