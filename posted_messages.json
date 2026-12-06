@@ -323,5 +323,114 @@
     "retracted": true,
     "retracted_at": 1796580628,
     "retracted_reason": "removed by Reddit (moderator)"
+  },
+  "Zenlesszonezeroleaks__1yekvn1": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yekvn1/m0w1_hugie_m0w1_lucia_jufufudialynnorma_zzz_35_v2/",
+    "message_id": "1579246178317373643",
+    "delivered_at": 1796592026,
+    "published_ts": 1796591531,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [M0W1 Hugie | M0W1 Lucia + Jufufu/Dialyn/Norma | ZZZ 3.5 V2 Beta](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yekvn1/m0w1_hugie_m0w1_lucia_jufufudialynnorma_zzz_35_v2/)\n*by leifuro in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "\u203c\ufe0fDISCLAMER: Take this video with a grain of salt. Runs aren't 100% accurate. The results might be different for others. As this is V2, everything is subject to change. \u203c\ufe0f\n\n(Via Reversed Rooms)\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\\[FIGHT INFO\\]\nZZZ 3.5 Beta Phase 3 Deadly Assault - Wandering Hunter (178.8M HP)\n\n\\* Zone Buffs \\*\n\u00b7 Wandering Hunter's Base DEF increases by 40% in Miasmic Field; when an Agent hits Wandering Hunter with Assist Follow-Up or Dodge Counter, 1 stack of Wavering is applied. Wavering can stack up to 5 times and lasts 15 seconds. Repeated triggers reset the duration.\n\u00b7 When an Agent's attacks hit Wandering Hunter, for each stack of Wavering, the Agent's Sheer DMG is increased by 7%.\n\u00b7 During the hide-and-seek phase, using Perception Technique to break Drowned Ideal Lucia's true form will grant 3,000 Performance Points; Exposing his true form and activating Defensive Assist or Assist Follow-Up against Wandering Hunter will grant 2,000 Performance Points, up to a maximum of 5,000 points.\n\n\\* Buff \\*\nWhen an attack from an agent with the \\[Rupture\\] specialty hits an enemy, it ignores 20% of their Ice DMG RES.\n\nMax HP of the agent is increased by 15%; after inflicting the Daze state on an enemy, CRIT DMG of the entire squad is increased by 40% for 15 seconds, and triggering it repeatedly refreshes the duration.\n\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\nDo not be scared of dialyn/norma's 40+ subs build. They have some critdmg/atk substats which only affect their dmg, which makes a tiny portion of the whole team's dmg. Score would differ very slightly if you had 100% crit rate with much less critdmg/atk subs.\n\nHugie can be a pain to use if you don't know what you're doing. Learning her timings (which give her dots) is a must. All rotations could be improved, yet out of tons of runs i recorded, i picked out the best."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.ytimg.com/vi/anwDExQy-tM/maxresdefault.jpg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 7   \u2022   \ud83d\udd50 <t:1796591531:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yekvn1/m0w1_hugie_m0w1_lucia_jufufudialynnorma_zzz_35_v2/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/anwDExQy-tM",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1579246195480727636"
+    ],
+    "youtube_message_id": "1579246195480727636"
   }
 }
