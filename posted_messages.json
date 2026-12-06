@@ -282,12 +282,11 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "WutheringWavesLeaks_1ye6wpk": {
+  "WutheringWavesLeaks_1yed9n9": {
     "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1ye6wpk/40_special_boss_interaction/",
-    "message_id": "1579082626185044161",
-    "delivered_at": 1796553033,
-    "published_ts": 1796552447,
+    "path": "/r/WutheringWavesLeaks/comments/1yed9n9/heart_shaped_pero_weekly_questions_discussions/",
+    "delivered_at": 1796572841,
+    "published_ts": 1796572479,
     "payload": {
       "flags": 32768,
       "components": [
@@ -297,7 +296,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [4.0| Special Boss interaction](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ye6wpk/40_special_boss_interaction/)\n*by i3oomzoom in r/WutheringWavesLeaks*"
+              "content": "### [Heart Shaped Pero - Weekly Questions & Discussions Megathread](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yed9n9/heart_shaped_pero_weekly_questions_discussions/)\n*by BriefVisit729 in r/WutheringWavesLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "Please use this thread for discussion, questions, or other topics related to the game. Off-topic discussions are welcome. **STORY LEAKS MUST BE PROPERLY SPOILER TAGGED**\n\nThank you to u/Relevant_Note3714 for the megathread title. Remember to be respectful to others and follow the rules.\n\n---\n\n**Guides & Wikis:**\n\n* http://encore.moe (Character wiki + Voicelines in all languages + Leaked OSTs)\n* [Interactive Map 1](https://wuthering.gg/map)\n* [Interactive Map 2](https://www.ghzs666.com/wutheringwaves-map#/?map=default)\n* http://ww.nanoka.cc (Hakush-adjacent site)\n* [Prydwen](https://www.prydwen.gg/wuthering-waves/) (Guides and Builds)\n* https://tethys.gg/ (Community-run guide by theorycrafters and speedrunners)\n* [Wuwa Wiki](https://wuwa.wiki/en)\n\nRIP Hakush\n\n---\n\n**Resources:**\n\n* [Banner Countdown](https://wuthering-countdown.gengamer.in/)\n* [BlackClears' 3.x Wuwa Calcs](https://docs.google.com/spreadsheets/d/1VGNYxq9nmxxRcA719RzfhXFHg8dtCWJmZ9WP-iq5AcQ/edit?gid=262258431#gid=262258431) (Calcs and more calcs)\n* [DPR Calc Results](https://docs.google.com/spreadsheets/d/1eoCTrwYIsRpacvL3KrcQpR5rwY3pbJ6gEljZdBj_DHs/edit?gid=1550476759#gid=1550476759) (Pre-Release/Beta Calc, **reminder that everything is stc and NOT indicative of a character's actual performance in game**)\n* [Maygi's Wuwa DPS Calculator spreadsheet](https://docs.google.com/spreadsheets/d/1vTbG2HfkVxyqvNXF2taikStK-vJJf40QrWa06Fgj17c/edit?usp=sharing) (Can be modified to work with leaked character info, note that **leak info are stc**)\n* [Riley's Calcs](https://riley31415.github.io/wuwa_calc/) (Another damage calculator)\n* [Wudamage](https://wudamage.com/) (Damage Simulator)\n* https://www.wutheringtools.com/ (Build optimizer)\n* [Wuwa Bookkeeping](https://docs.google.com/spreadsheets/d/1msSsnWBcXKniykf4rWQCEdk2IQuB9JHy/edit?gid=792709623#gid=792709623)\n* [Wuwalab](https://wuwalab.com/) (Another Damage Simulator)\n* [Wuwa Tracker](https://wuwatracker.com) (Achievement Tracker, Pull Tracker, Event Timeline, Ascension Planner)\n\n*If you're the owner of any of these resources and would like them to be removed from this list, please inform me via Chat*\n\n---\n\n**Frequently Asked Questions (FAQ):**\n\n**Q1: Banners?**\n\n4.0 1st Phase: Anna, Mornye, Aemeath with Chixia, Mortefi, Lumi\n\n4.0 2nd Phase: Lucielle, Qingxiao, Denia, with Aalto, Yangyang, Buling\n\n4.1 Amethyst, Cairn\n\n4.2 I.YA, Gordia\n\n4.3 Simulsys, April\n\n---\n\n**Q2: Future characters? (STC)**\n\nAnna | 5\\* Fusion Rectifier\n\n[Preview](https://www.youtube.com/shorts/ajNz2sMG5z0) | [Drip](https://www.youtube.com/shorts/9H7MSbUuLPI) | [Nanoka](https://ww.nanoka.cc/character/1213) | [Sig](https://ww.nanoka.cc/weapon/21010114) | [Set](https://ww.nanoka.cc/echo/6000242) **Major Spoilers for 4C**\n\nCombat Roles: Fast Concerto, Basic Attack DMG, DMG Amplification, Basic Attack DMG Amplification, Tune Break Boost, Tune Stability Response & Rupture Response.\n\n---\n\nLucielle | 5\\* Spectro Pistol\n\n[Preview](https://www.youtube.com/shorts/n0ueQ8jAwQc) | [Drip](https://www.youtube.com/shorts/9aS5yX_1xuk) | [Nanoka](https://ww.nanoka.cc/character/1513) | [Sig](https://ww.nanoka.cc/weapon/21030086) | [Set](https://ww.nanoka.cc/echo/6000252) **Major Spoilers for 4C**\n\nCombat Roles: Healing/Sustain, DMG Amplification, Off-Tune Buildup Efficiency, Tune Stability Response & Rupture Response.\n\n---"
             },
             {
               "type": 14,
@@ -309,14 +312,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://v.redd.it/vweu76fl0x5i1/CMAF_480.mp4?source=fallback"
+                    "url": "https://i.ytimg.com/vi/ajNz2sMG5z0/maxresdefault.jpg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 61   \u2022   \ud83d\udd50 <t:1796552447:f>"
+              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1796572479:f> \u2022 \ud83d\udcdc Page 1/2"
             },
             {
               "type": 14,
@@ -330,10 +333,21 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ye6wpk/40_special_boss_interaction/",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yed9n9/heart_shaped_pero_weekly_questions_discussions/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://www.youtube.com/shorts/ajNz2sMG5z0",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
                     "animated": true
                   }
                 },
@@ -369,8 +383,21 @@
         }
       ]
     },
+    "continuations": [],
+    "continuation_next": 1,
+    "message_ids": [
+      "1579165716790116363",
+      "1579165722527928321"
+    ],
+    "last_checked": 1796572847.9985008,
+    "message_id": "1579165716790116363",
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "continuation_completed_at": 1796572847.9986072,
+    "extra_message_ids": [
+      "1579165733445828610"
+    ],
+    "youtube_message_id": "1579165733445828610"
   },
   "Zenlesszonezeroleaks__1ye71gf": {
     "subreddit": "Zenlesszonezeroleaks_",
