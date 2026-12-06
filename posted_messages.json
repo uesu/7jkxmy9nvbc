@@ -340,7 +340,7 @@
             },
             {
               "type": 10,
-              "content": "\u203c\ufe0fDISCLAMER: THIS IS A VERY EARLY SHOWCASE, COULD PROBABLY GET A KILL IF I HAD LESS OF A SKILL ISSUE\u203c\ufe0f\n\nTo those of you who remember when i posted this like 2 hours ago - Turns out the 41k score wasn't a skill issue. I was using a bugged beta where Hugie had 2700 sheer force on stat screen, but 800 in battle... yeah.\n\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n(Via Reversed Rooms)\n\nThis is phase 3 of the 3.5 Deadly Assault - Wandering Hunter (178,8M HP) with this buff:\n\nWhen an attack from an agent with the **\\[Rupture\\]** specialty hits an enemy, it ignores **20%** of their **Ice DMG RES**.\n\nMax HP of the agent is **increased by 15%**; after inflicting the **Daze** state on an enemy, CRIT DMG of the entire squad is **increased by 40%** for **15** seconds, and triggering it repeatedly refreshes the duration.\n\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\nBuilds have been updated since the last vid to be more realistic. I am aware of a less subs JuFufu kill and to show other options i used Norma. She could probably get a kill too, my highest try i haven't recorded was 58k.\n\nI much more understand now how Hugie's combo works, it's fun when you learn it!"
+              "content": "\u203c\ufe0fDISCLAMER: THIS IS A VERY EARLY SHOWCASE, COULD PROBABLY GET A KILL IF I HAD LESS OF A SKILL ISSUE\u203c\ufe0f\n\nTo those of you who remember when i posted this like 2 hours ago - Turns out the 41k score wasn't a skill issue. I was using a bugged beta where Hugie had 2700 sheer force on stat screen, but 800 in battle... yeah.\n\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n(Via Reversed Rooms)\n\nThis is phase 3 of the 3.5 Deadly Assault - Wandering Hunter (178,8M HP) with this buff:\n\nWhen an attack from an agent with the **\\[Rupture\\]** specialty hits an enemy, it ignores **20%** of their **Ice DMG RES**.\n\nMax HP of the agent is **increased by 15%**; after inflicting the **Daze** state on an enemy, CRIT DMG of the entire squad is **increased by 40%** for **15** seconds, and triggering it repeatedly refreshes the duration.\n\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\nHugie's build has been updated since the last vid to be more realistic (Don't mind normas, she barely contributes dmg anyway i swear). I am aware of a less subs JuFufu kill and to show other options i used Norma. She could probably get a kill too, my highest try i haven't recorded was 58k.\n\nI much more understand now how Hugie's combo works, it's fun when you learn it!"
             },
             {
               "type": 14,
@@ -359,7 +359,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 26   \u2022   \ud83d\udd50 <t:1796518338:f>"
+              "content": "-# \ud83d\udcac 26 \ud83d\udc4d 89   \u2022   \ud83d\udd50 <t:1796518338:f>"
             },
             {
               "type": 14,
@@ -413,6 +413,12 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1578939233261981728"
+    ],
+    "continuations": [],
+    "last_checked": 1796520638.9706159,
+    "edited_at": 1796520638.9733603
   }
 }
