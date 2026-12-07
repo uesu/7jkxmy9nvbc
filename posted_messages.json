@@ -105,12 +105,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Genshin_Impact_Leaks_1yezqyt": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yezqyt/based_on_personal_experience_id_be_extremely_wary/",
-    "message_id": "1579442480477372478",
-    "delivered_at": 1796638826,
-    "published_ts": 1796638649,
+  "AnantaLeaks_1yf587y": {
+    "subreddit": "AnantaLeaks",
+    "path": "/r/AnantaLeaks/comments/1yf587y/just_a_bit_confused/",
+    "message_id": "1579525580846530561",
+    "delivered_at": 1796658642,
+    "published_ts": 1796655447,
     "payload": {
       "flags": 32768,
       "components": [
@@ -120,7 +120,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Based on personal experience, I'd be extremely wary of any meals Vesna has come into contact with.](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yezqyt/based_on_personal_experience_id_be_extremely_wary/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
+              "content": "### [Just a bit confused](https://www.reddit.com/r/AnantaLeaks/comments/1yf587y/just_a_bit_confused/)\n*by DifferentFox9710 in r/AnantaLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "So will it be like playing story with missions selector or like gta where u go to a place or person to start a story? I am new to this."
             },
             {
               "type": 14,
@@ -132,14 +136,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2F8j3nq2u1546i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2F8j3nq2u1546i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                    "url": "https://i.redd.it/qdly4hcvi56i1.png"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 17   \u2022   \ud83d\udd50 <t:1796638649:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796655447:f>"
             },
             {
               "type": 14,
@@ -153,7 +157,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yezqyt/based_on_personal_experience_id_be_extremely_wary/",
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1yf587y/just_a_bit_confused/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
