@@ -491,5 +491,99 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1yf8src": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yf8src/351_01_sigrid_01_roxy_01_cecilia_65k_infernal/",
+    "message_id": "1579548229274575020",
+    "delivered_at": 1796664031,
+    "published_ts": 1796663837,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[3.5.1] 01 Sigrid 01 Roxy 01 Cecilia | 65k Infernal Revenant 196m (2:49)](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yf8src/351_01_sigrid_01_roxy_01_cecilia_65k_infernal/)\n*by 01MzOG in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "Buff Used :\n\n**Storm Tribulation**\n\n* Agents' **Wind DMG** increases by **40%**, and **Wind** CRIT DMG increases by **40%**.\n* **Attack** specialty Agents' ATK increases by **25%**, and **Basic Attack** DMG increases by **40%**."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fw358yuic666i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fw358yuic666i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 3   \u2022   \ud83d\udd50 <t:1796663837:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yf8src/351_01_sigrid_01_roxy_01_cecilia_65k_infernal/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
   }
 }
