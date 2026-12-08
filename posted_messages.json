@@ -394,6 +394,101 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
+  "NTELeaks_1yfrbin": {
+    "subreddit": "NTELeaks",
+    "path": "/r/NTELeaks/comments/1yfrbin/graphics_qol_via_seele_leaks/",
+    "message_id": "1579762195003346946",
+    "delivered_at": 1796715037,
+    "published_ts": 1796714838,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Graphics Qol via Seele_leaks](https://www.reddit.com/r/NTELeaks/comments/1yfrbin/graphics_qol_via_seele_leaks/)\n*by SwiftMethod in r/NTELeaks*"
+            },
+            {
+              "type": 10,
+              "content": "||In app TL:\n\nQol allows users to choose the game's graphics quality level.||"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/c2x8xn7ofa6i1.jpeg"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 6   \u2022   \ud83d\udd50 <t:1796714838:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yfrbin/graphics_qol_via_seele_leaks/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "WutheringWavesLeaks_1yfmnt5": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1yfmnt5/postlament_anthropocene_comprehensive_mirror_for/",
@@ -598,5 +693,99 @@
       "1579711769952260167"
     ],
     "youtube_message_id": "1579711769952260167"
+  },
+  "Zenlesszonezeroleaks__1yfr6os": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yfr6os/351_full_01_evelyn_roxy_cecilia_infernal_revenant/",
+    "message_id": "1579762168969170967",
+    "delivered_at": 1796715037,
+    "published_ts": 1796714352,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[3.5.1] Full 01 Evelyn Roxy Cecilia | Infernal Revenant 47k](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yfr6os/351_full_01_evelyn_roxy_cecilia_infernal_revenant/)\n*by 01MzOG in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 10,
+              "content": "Buff Used\n\nStorm Tribulation:\n\nAgents' Wind DMG increases by 40%, and Wind CRIT DMG increases by 40%. Attack specialty Agents' ATK increases by 25%, and Basic Attack DMG increases by 40%."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2F00l1fvnjba6i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2F00l1fvnjba6i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 21   \u2022   \ud83d\udd50 <t:1796714352:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yfr6os/351_full_01_evelyn_roxy_cecilia_infernal_revenant/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
   }
 }
