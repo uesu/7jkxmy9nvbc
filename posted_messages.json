@@ -764,12 +764,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "WutheringWavesLeaks_1yfmnt5": {
+  "WutheringWavesLeaks_1yfsi8h": {
     "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yfmnt5/postlament_anthropocene_comprehensive_mirror_for/",
-    "message_id": "1579699191016591391",
-    "delivered_at": 1796700034,
-    "published_ts": 1796699549,
+    "path": "/r/WutheringWavesLeaks/comments/1yfsi8h/40_annas_flying_car_via_seele/",
+    "message_id": "1579782236432105616",
+    "delivered_at": 1796719833,
+    "published_ts": 1796719310,
     "payload": {
       "flags": 32768,
       "components": [
@@ -779,11 +779,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Post-Lament Anthropocene: Comprehensive Mirror for Historians\u2014Prelude to the New Federation, Part I](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yfmnt5/postlament_anthropocene_comprehensive_mirror_for/)\n*by KarlSQuent in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "The New Federation is a country built upon the ruins of the Resonator War, where commerce, technology, and industry flourish. Here, capital drives the growth of cities, technology reshapes everyday life, and freedom and ambition join hands to push this \"new world\" forward.\n\nBefore you set foot in the New Federation, Rovers, why not get a glimpse of what it has to offer?"
+              "content": "### [4.0 | Anna's Flying Car via seele](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yfsi8h/40_annas_flying_car_via_seele/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
             },
             {
               "type": 14,
@@ -795,19 +791,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/vi5d1ij7696i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/fa7b16n7696i1.jpeg"
+                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2Fx1z2c2fxsa6i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2Fx1z2c2fxsa6i1%2FCMAF_AUDIO_128.m3u8"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 18   \u2022   \ud83d\udd50 <t:1796699549:f>"
+              "content": "-# \ud83d\udcac 19 \ud83d\udc4d 31   \u2022   \ud83d\udd50 <t:1796719310:f>"
             },
             {
               "type": 14,
@@ -821,7 +812,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yfmnt5/postlament_anthropocene_comprehensive_mirror_for/",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yfsi8h/40_annas_flying_car_via_seele/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -861,7 +852,7 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2
   },
   "Zenlesszonezeroleaks__1yfnmcq": {
     "subreddit": "Zenlesszonezeroleaks_",
