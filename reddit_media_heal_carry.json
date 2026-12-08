@@ -1,1 +1,98 @@
-{}
+{
+  "AnantaLeaks_1yfqufy": {
+    "first_seen": 1796755274,
+    "last_checked": 1796755274,
+    "message_id": "1579930777955860624",
+    "next_edit_at": 1796756474,
+    "payload": {
+      "components": [
+        {
+          "accent_color": 16729344,
+          "components": [
+            {
+              "content": "### [ANANTA heist mode leak](https://www.reddit.com/r/AnantaLeaks/comments/1yfqufy/ananta_heist_mode_leak/)\n*by Ruthless-Ride-2333 in r/AnantaLeaks*",
+              "type": 10
+            },
+            {
+              "content": "credit: 忧郁犬神 on Bilibili",
+              "type": 10
+            },
+            {
+              "divider": true,
+              "spacing": 1,
+              "type": 14
+            },
+            {
+              "items": [
+                {
+                  "media": {
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Feo8x67dnaa6i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Feo8x67dnaa6i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                  }
+                }
+              ],
+              "type": 12
+            },
+            {
+              "content": "-# 💬 0 👍 4   •   🕐 <t:1796713157:f>",
+              "type": 10
+            },
+            {
+              "divider": true,
+              "spacing": 1,
+              "type": 14
+            },
+            {
+              "components": [
+                {
+                  "emoji": {
+                    "animated": true,
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm"
+                  },
+                  "label": "Read Post",
+                  "style": 5,
+                  "type": 2,
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1yfqufy/ananta_heist_mode_leak/"
+                },
+                {
+                  "emoji": {
+                    "animated": true,
+                    "id": "1439878792653832253",
+                    "name": "starward11"
+                  },
+                  "label": "Citlali News",
+                  "style": 5,
+                  "type": 2,
+                  "url": "https://discord.gg/HyrVP9wRXu"
+                },
+                {
+                  "emoji": {
+                    "animated": true,
+                    "id": "1509026327548657914",
+                    "name": "starwardfans"
+                  },
+                  "label": "Donate",
+                  "style": 5,
+                  "type": 2,
+                  "url": "https://ko-fi.com/jieunlatte"
+                }
+              ],
+              "type": 1
+            },
+            {
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>",
+              "type": 10
+            }
+          ],
+          "type": 17
+        }
+      ],
+      "flags": 32768
+    },
+    "queued_urls": [
+      "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Feo8x67dnaa6i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Feo8x67dnaa6i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+    ],
+    "runs": 0,
+    "subreddit": "AnantaLeaks"
+  }
+}
