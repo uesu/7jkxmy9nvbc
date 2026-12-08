@@ -311,7 +311,7 @@
             },
             {
               "type": 10,
-              "content": "Buff Used\n\nCorroding Edge:\nAgents' Electric DMG increases by 30%, Sharp DMG increases by 10%. Attack or Armorer specialty Agents' PEN Ratio increases by 20%, and DMG dealt by Special Attack and EX Special Attack increase by 30%.\n\nSanby showcase coming shortly.."
+              "content": "Buff Used\n\nStorm Tribulation\n\nAgents' Wind DMG increases by 40%, and Wind CRIT DMG increases by 40%. Attack specialty Agents' ATK increases by 25%, and Basic Attack DMG increases by 40%.\n\nSanby showcase coming shortly.."
             },
             {
               "type": 14,
@@ -330,7 +330,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 13   \u2022   \ud83d\udd50 <t:1796744640:f>"
+              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 35   \u2022   \ud83d\udd50 <t:1796744640:f>"
             },
             {
               "type": 14,
@@ -384,7 +384,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1579887982335365251"
+    ],
+    "continuations": [],
+    "last_checked": 1796746837.0291216,
+    "edited_at": 1796746837.0313592
   },
   "Zenlesszonezeroleaks__1yg0moc": {
     "subreddit": "Zenlesszonezeroleaks_",
