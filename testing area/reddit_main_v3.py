@@ -436,6 +436,15 @@ SPOILER_MEDIA_AND_BODY = (os.getenv("SPOILER_MEDIA_AND_BODY", "0").strip().lower
 # (no wait=true and no extra request).
 PROXY_VIDEO_HEAL = (os.getenv("PROXY_VIDEO_HEAL") or "1").strip().lower() not in ("0", "false", "no", "off")
 PROXY_VIDEO_HEAL_DELAY = max(0, min(60, _env_int("PROXY_VIDEO_HEAL_DELAY", 6)))
+# A Discord 2xx edit response only confirms acceptance, not client playback.
+# Carry unresolved Reddit video cards across monitor runs so later reads can
+# observe proxy resolution and retry at bounded intervals. This is separate
+# from Devvit's five-hour Reddit edit/delete status-recheck schedule.
+REDDIT_MEDIA_HEAL_CARRY_HOURS = max(0, min(24, _env_int("REDDIT_MEDIA_HEAL_CARRY_HOURS", 5)))
+REDDIT_MEDIA_HEAL_CARRY_FILE = "reddit_media_heal_carry.json"
+REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN = 20
+REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS = 100
+REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES = (20, 40, 60)
 
 # ---------------------------------------------------------------------------
 # ■ ROUND 64 (Pristine Listing Protocol, 2026-10-05) — UPDATE 2026-10-21
@@ -838,8 +847,16 @@ def _init_run_stats():
         "validated_base_retained": 0,
         "terminal_media_fallbacks": 0,
         "heal_queued": 0,
+        # Legacy key retained for log-summary compatibility; a 2xx PATCH means
+        # Discord accepted the edit, never that a client confirmed playback.
         "heal_edit_performed": 0,
         "heal_skipped_after_revalidation": 0,
+        "heal_carry_pending": 0,
+        "heal_carry_checked": 0,
+        "heal_carry_patch_accepted": 0,
+        "heal_carry_resolved": 0,
+        "heal_carry_expired": 0,
+        "heal_carry_dropped": 0,
         # Redlib instance reachability telemetry (REDLIB-REACH)
         "redlib_reach": None,
         "redlib_reach_answered": None,
@@ -8854,94 +8871,298 @@ def _unresolved_healable_video_items(message: dict | None, data: dict) -> list[s
             if url in video_urls]
 
 
+def _reddit_heal_stat(name: str, amount: int = 1) -> None:
+    if isinstance(current_run_stats, dict):
+        current_run_stats[name] = current_run_stats.get(name, 0) + amount
+
+
+def _reddit_heal_backoff_seconds(runs: int) -> int:
+    minutes = REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES[
+        min(max(0, int(runs) - 1), len(REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES) - 1)]
+    return minutes * 60
+
+
+def _reddit_heal_retry_after(headers, now: int) -> int | None:
+    """Honor a numeric Discord Retry-After value without trusting arbitrary input."""
+    try:
+        delay = max(0, min(24 * 3600, int(float(headers.get("Retry-After", "")))))
+    except (AttributeError, TypeError, ValueError, OverflowError):
+        return None
+    return int(now) + delay
+
+
 async def heal_proxy_video_message(session, webhook_url: str, message_id: str,
                                    payload: dict, label: str,
-                                   queued_urls=()) -> bool:
-    """Revalidate, then edit one still-explicitly-unresolved video once.
+                                   queued_urls=()) -> str:
+    """Revalidate and issue one bounded repair; return resolved/carry/drop.
 
-    The create response is an early signal, not a promise that a client still
-    sees a cold tile after the delay — production showed cards whose returned
-    metadata was 0x0 while the same post was already playable. So re-read the
-    existing Discord message (Components V2 included) first: healthy or sparse
-    metadata means no PATCH is necessary.
-
-    `queued_urls` are the unresolved video URLs the CREATE response produced
-    (main's `_unresolved_healable_video_items` output — the card's own
-    non-native video media). Revalidation is URL-specific: only one of those
-    exact URLs may still trigger the edit, so an unrelated video component in
-    the same message can never cause a PATCH. No queued URLs ⇒ nothing to
-    revalidate, so no edit.
-
-    Only a still-explicitly-unresolved queued video receives one IDENTICAL
-    same-message edit (the Discohook "Edit without changing anything" cure).
-    A failed revalidation or edit fails closed and never turns a delivered
-    card into a failure.
+    An accepted PATCH is not playback confirmation. If Discord still explicitly
+    reports one of the queued URLs as unresolved, or a transient request fails,
+    return ``carry`` so a later monitor run can re-read and retry it. Terminal
+    message/auth responses are dropped. The exact existing payload and video
+    structure are preserved byte-for-byte at the object level.
     """
     if not message_id or not webhook_url or not PROXY_VIDEO_HEAL:
-        return False
+        return "drop"
     expected_urls = {str(u).strip() for u in queued_urls if u}
     if not expected_urls:
-        return False
+        return "drop"
     await asyncio.sleep(PROXY_VIDEO_HEAL_DELAY)
+    message_url = f"{webhook_url}/messages/{message_id}?with_components=true"
     try:
-        message_url = f"{webhook_url}/messages/{message_id}"
-        async with session.get(
-                message_url + "?with_components=true",
-                timeout=aiohttp.ClientTimeout(total=15)) as check_resp:
+        async with session.get(message_url, timeout=aiohttp.ClientTimeout(total=15)) as check_resp:
+            if check_resp.status in (401, 403, 404):
+                logging.info(f"[{label}] proxy-video media heal dropped: revalidation HTTP {check_resp.status}")
+                return "drop"
             if check_resp.status != 200:
-                logging.info(f"[{label}] proxy-video media heal skipped: "
-                             f"revalidation HTTP {check_resp.status}")
-                try:
-                    if isinstance(current_run_stats, dict):
-                        current_run_stats["heal_skipped_after_revalidation"] = current_run_stats.get("heal_skipped_after_revalidation", 0) + 1
-                except Exception:
-                    pass
-                return False
+                logging.info(f"[{label}] proxy-video media heal deferred: revalidation HTTP {check_resp.status}")
+                return "carry"
             try:
                 current = await check_resp.json(content_type=None)
             except Exception:
-                logging.info(f"[{label}] proxy-video media heal skipped: "
-                             "revalidation response was not JSON")
-                try:
-                    if isinstance(current_run_stats, dict):
-                        current_run_stats["heal_skipped_after_revalidation"] = current_run_stats.get("heal_skipped_after_revalidation", 0) + 1
-                except Exception:
-                    pass
-                return False
-        still_unresolved = [url for url in unresolved_reddit_video_items(current)
-                            if url.strip() in expected_urls]
-        if not still_unresolved:
-            logging.info(f"[{label}] proxy-video media heal skipped after "
-                         f"{PROXY_VIDEO_HEAL_DELAY}s revalidation: the queued "
-                         "video is no longer explicitly unresolved")
-            try:
-                if isinstance(current_run_stats, dict):
-                    current_run_stats["heal_skipped_after_revalidation"] = current_run_stats.get("heal_skipped_after_revalidation", 0) + 1
-            except Exception:
-                pass
-            return False
+                logging.info(f"[{label}] proxy-video media heal deferred: revalidation response was not JSON")
+                return "carry"
+    except Exception as exc:
+        logging.info(f"[{label}] proxy-video media heal deferred: revalidation {type(exc).__name__}")
+        return "carry"
 
-        async with session.patch(
-                message_url + "?with_components=true",
-                json=payload,
-                timeout=aiohttp.ClientTimeout(total=15)) as resp:
+    still_unresolved = [url.strip() for url in unresolved_reddit_video_items(current)
+                        if url.strip() in expected_urls]
+    if not still_unresolved:
+        logging.info(f"[{label}] proxy-video media heal skipped after "
+                     f"{PROXY_VIDEO_HEAL_DELAY}s revalidation: the queued video is no longer explicitly unresolved")
+        _reddit_heal_stat("heal_skipped_after_revalidation")
+        return "resolved"
+
+    try:
+        async with session.patch(message_url, json=payload,
+                                 timeout=aiohttp.ClientTimeout(total=15)) as resp:
             if resp.status in (200, 204):
-                logging.info(f"[{label}] proxy-video media heal edit succeeded "
-                             f"after {PROXY_VIDEO_HEAL_DELAY}s revalidation")
-                try:
-                    if isinstance(current_run_stats, dict):
-                        current_run_stats["heal_edit_performed"] = current_run_stats.get("heal_edit_performed", 0) + 1
-                except Exception:
-                    pass
-                return True
-            logging.warning(f"[{label}] proxy-video media heal edit HTTP {resp.status}: "
-                            f"{(await resp.text())[:200]}")
-            return False
+                _reddit_heal_stat("heal_edit_performed")
+                logging.info(f"[{label}] proxy-video media heal PATCH accepted after "
+                             f"{PROXY_VIDEO_HEAL_DELAY}s revalidation; playback is unverified, "
+                             "carrying for a later check")
+                return "carry"
+            if resp.status in (401, 403, 404) or (400 <= resp.status < 500 and resp.status != 429):
+                logging.info(f"[{label}] proxy-video media heal dropped: edit HTTP {resp.status}")
+                return "drop"
+            logging.warning(f"[{label}] proxy-video media heal deferred after edit HTTP {resp.status}")
+            retry_at = _reddit_heal_retry_after(getattr(resp, "headers", {}), int(time.time()))
+            return ("carry", retry_at) if retry_at else "carry"
     except Exception as exc:
         # aiohttp exceptions can include the webhook URL (and its token).
-        logging.warning(f"[{label}] proxy-video media heal failed: "
-                        f"{type(exc).__name__}")
-    return False
+        logging.warning(f"[{label}] proxy-video media heal deferred after edit {type(exc).__name__}")
+        return "carry"
+
+
+def load_reddit_media_heal_carry(path: str | None = None) -> dict:
+    path = path or REDDIT_MEDIA_HEAL_CARRY_FILE
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        logging.warning(f"MEDIA-HEAL CARRY: {path} unreadable ({type(exc).__name__}); starting empty.")
+        return {}
+
+
+def save_reddit_media_heal_carry(records: dict, path: str | None = None) -> bool:
+    path = path or REDDIT_MEDIA_HEAL_CARRY_FILE
+    temporary = None
+    try:
+        directory = os.path.dirname(os.path.abspath(path))
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
+                                         prefix=".reddit-media-heal-carry-", delete=False) as fh:
+            temporary = fh.name
+            json.dump(records, fh, indent=2, sort_keys=True, ensure_ascii=False)
+            fh.write("\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(temporary, path)
+        return True
+    except Exception as exc:
+        logging.error(f"MEDIA-HEAL CARRY: could not save {path}: {type(exc).__name__}")
+        return False
+    finally:
+        if temporary and os.path.exists(temporary):
+            try:
+                os.unlink(temporary)
+            except OSError:
+                pass
+
+
+def reddit_media_heal_record(message_id: str, payload: dict, key: str,
+                             subreddit: str, queued_urls, now: int,
+                             *, runs: int = 0, next_edit_at: int | None = None) -> dict:
+    record = {"subreddit": str(subreddit), "message_id": str(message_id),
+              "payload": payload, "queued_urls": sorted({str(u).strip() for u in queued_urls if u}),
+              "first_seen": int(now), "last_checked": int(now), "runs": max(0, int(runs))}
+    if next_edit_at and int(next_edit_at) > int(now):
+        record["next_edit_at"] = int(next_edit_at)
+    return record
+
+
+def _reddit_heal_record_is_sane(record) -> bool:
+    if (not isinstance(record, dict) or not isinstance(record.get("payload"), dict)
+            or not record.get("message_id") or not record.get("subreddit")
+            or record.get("first_seen") is None
+            or not isinstance(record.get("queued_urls"), list)
+            or not any(isinstance(url, str) and url.strip() for url in record["queued_urls"])):
+        return False
+    try:
+        for field in ("first_seen", "last_checked", "runs", "next_edit_at"):
+            if record.get(field) is not None:
+                int(record[field])
+    except (TypeError, ValueError, OverflowError):
+        return False
+    return True
+
+
+async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
+                                        now: int | None = None) -> dict:
+    """Check up to 20 old records per run and retain at most 100 for five hours.
+
+    Each carried item gets one GET. Only an explicit unresolved response for an
+    exact queued URL can lead to one identical PATCH. Healthy/sparse responses
+    resolve without editing; terminal message/auth errors drop the record.
+    Secrets are never persisted: the subreddit maps back to its current webhook.
+    """
+    now = int(now if now is not None else time.time())
+    kept = {k: v for k, v in (records or {}).items() if _reddit_heal_record_is_sane(v)}
+    if REDDIT_MEDIA_HEAL_CARRY_HOURS <= 0 or not PROXY_VIDEO_HEAL:
+        return kept
+    window = REDDIT_MEDIA_HEAL_CARRY_HOURS * 3600
+    # Deterministic five-minute round-robin slices keep the 20-item run bound
+    # fair without rewriting timestamps (and committing cache churn) on GET-only
+    # backoff runs.
+    ordered = sorted(kept.items(), key=lambda kv: (
+        int(kv[1].get("first_seen") or 0), kv[0]))
+    if len(ordered) > REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS:
+        overflow = len(ordered) - REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS
+        logging.warning(f"MEDIA-HEAL CARRY: dropping {overflow} record(s) over the "
+                        f"{REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS}-record cap.")
+        _reddit_heal_stat("heal_carry_dropped", overflow)
+        ordered = ordered[:REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS]
+    batch_count = max(1, (len(ordered) + REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN - 1)
+                      // REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN)
+    batch = (now // 300) % batch_count
+    start = batch * REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN
+    active = ordered[start:start + REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN]
+    active_keys = {key for key, _ in active}
+    result = {key: record for key, record in ordered if key not in active_keys}
+    totals = {"resolved": 0, "patched": 0, "kept": 0, "expired": 0, "dropped": 0}
+
+    async def check_one(key, record):
+        raw_first_seen = record.get("first_seen")
+        first_seen = int(now if raw_first_seen is None else raw_first_seen)
+        age_min = max(0, (now - first_seen) / 60)
+        if now - first_seen > window:
+            logging.warning(f"MEDIA-HEAL CARRY {key}: unresolved after {age_min:.0f} min; "
+                            f"expired at {REDDIT_MEDIA_HEAL_CARRY_HOURS} h.")
+            totals["expired"] += 1
+            _reddit_heal_stat("heal_carry_expired")
+            return None
+        webhook_url = get_webhook_for_subreddit(record["subreddit"])
+        if not webhook_url:
+            logging.warning(f"MEDIA-HEAL CARRY {key}: webhook unavailable for {record['subreddit']}; retaining until expiry.")
+            totals["kept"] += 1
+            return record
+        _reddit_heal_stat("heal_carry_checked")
+        message_url = f"{webhook_url}/messages/{record['message_id']}?with_components=true"
+        try:
+            async with session.get(message_url, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                if response.status in (401, 403, 404):
+                    logging.info(f"MEDIA-HEAL CARRY {key}: GET HTTP {response.status}; dropping (deleted message or changed webhook).")
+                    totals["dropped"] += 1
+                    _reddit_heal_stat("heal_carry_dropped")
+                    return None
+                if response.status != 200:
+                    logging.info(f"MEDIA-HEAL CARRY {key}: GET HTTP {response.status}; keeping without PATCH.")
+                    totals["kept"] += 1
+                    return record
+                current = await response.json(content_type=None)
+        except Exception as exc:
+            logging.info(f"MEDIA-HEAL CARRY {key}: GET {type(exc).__name__}; keeping without PATCH.")
+            totals["kept"] += 1
+            return record
+
+        expected = {url.strip() for url in record["queued_urls"] if isinstance(url, str) and url.strip()}
+        unresolved = {url.strip() for url in unresolved_reddit_video_items(current)}
+        if not expected.intersection(unresolved):
+            logging.info(f"MEDIA-HEAL CARRY {key}: resolved/sparse after {age_min:.0f} min; no further edit.")
+            totals["resolved"] += 1
+            _reddit_heal_stat("heal_carry_resolved")
+            return None
+        try:
+            next_edit_at = int(record.get("next_edit_at") or 0)
+        except (TypeError, ValueError):
+            next_edit_at = 0
+        if next_edit_at > now:
+            totals["kept"] += 1
+            logging.info(f"MEDIA-HEAL CARRY {key}: still unresolved; GET only, next edit in "
+                         f"{max(1, round((next_edit_at - now) / 60))} min.")
+            return record
+
+        runs = int(record.get("runs") or 0) + 1
+        try:
+            async with session.patch(message_url, json=record["payload"],
+                                     timeout=aiohttp.ClientTimeout(total=15)) as response:
+                if response.status in (401, 403, 404) or (400 <= response.status < 500 and response.status != 429):
+                    logging.info(f"MEDIA-HEAL CARRY {key}: PATCH HTTP {response.status}; terminal, dropping.")
+                    totals["dropped"] += 1
+                    _reddit_heal_stat("heal_carry_dropped")
+                    return None
+                retry_at = (_reddit_heal_retry_after(getattr(response, "headers", {}), now)
+                            if response.status == 429 else None)
+                if response.status not in (200, 204):
+                    delay = max(1, (retry_at - now) if retry_at else _reddit_heal_backoff_seconds(runs))
+                    logging.warning(f"MEDIA-HEAL CARRY {key}: PATCH HTTP {response.status}; "
+                                    f"retry after {delay // 60} min.")
+                else:
+                    totals["patched"] += 1
+                    _reddit_heal_stat("heal_carry_patch_accepted")
+                    logging.info(f"MEDIA-HEAL CARRY {key}: PATCH accepted on carried attempt #{runs}; "
+                                 "playback remains unverified until a later GET.")
+                    delay = _reddit_heal_backoff_seconds(runs)
+        except Exception as exc:
+            delay = _reddit_heal_backoff_seconds(runs)
+            logging.warning(f"MEDIA-HEAL CARRY {key}: PATCH {type(exc).__name__}; retry after {delay // 60} min.")
+        updated = dict(record, last_checked=now, runs=runs, next_edit_at=now + delay)
+        totals["kept"] += 1
+        return updated
+
+    if active:
+        answers = await asyncio.gather(*(check_one(key, record) for key, record in active),
+                                       return_exceptions=True)
+        for (key, record), answer in zip(active, answers):
+            if isinstance(answer, dict):
+                result[key] = answer
+            elif isinstance(answer, BaseException):
+                logging.error(f"MEDIA-HEAL CARRY {key}: unexpected {type(answer).__name__}; retaining.")
+                result[key] = record
+                totals["kept"] += 1
+    for item in leftovers or []:
+        if not isinstance(item, dict) or not _reddit_heal_record_is_sane(item):
+            continue
+        key = str(item.get("key") or item.get("message_id"))
+        if key in result:
+            continue
+        if len(result) >= REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS:
+            logging.warning(f"MEDIA-HEAL CARRY {key}: carry queue full; not retained after in-run repair.")
+            _reddit_heal_stat("heal_carry_dropped")
+            continue
+        result[key] = {k: v for k, v in item.items() if k != "key"}
+    if isinstance(current_run_stats, dict):
+        current_run_stats["heal_carry_pending"] = len(result)
+    if active or leftovers:
+        logging.info("MEDIA-HEAL CARRY SUMMARY: "
+                     f"checked={len(active)} resolved={totals['resolved']} "
+                     f"patch_accepted={totals['patched']} still_pending={totals['kept']} "
+                     f"expired={totals['expired']} dropped={totals['dropped']} "
+                     f"records={len(result)}/{REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS}.")
+    return result
 
 
 async def retract_dead_posts(session, posted_messages: dict, now: float) -> None:
@@ -10475,7 +10696,7 @@ async def main():
                                     and message_json.get("id")):
                                 proxy_video_heal_queue.append(
                                     (webhook_url, str(message_json["id"]), payload,
-                                     unique_key, unresolved))
+                                     unique_key, unresolved, subreddit))
                                 logging.info(f"[{unique_key}] proxy-video heal queued: Discord "
                                              f"returned {len(unresolved)} video item(s) with "
                                              "unresolved-media evidence; the edit is "
@@ -10510,14 +10731,44 @@ async def main():
                     run_stats["failed_delivery"] += 1
                     _inc_reason(run_stats.get("other_by_reason", {}), type(e).__name__ if e else "exception")
 
+            heal_leftovers = []
             if proxy_video_heal_queue and not DRY_RUN:
                 logging.info(f"MEDIA-HEAL: {len(proxy_video_heal_queue)} unresolved Reddit "
                              "video card(s) queued; revalidating them concurrently after "
                              "delivery and editing only the still-unresolved ones.")
-                await asyncio.gather(*(
-                    heal_proxy_video_message(session, url, mid, payload, label, urls)
-                    for url, mid, payload, label, urls in proxy_video_heal_queue),
-                    return_exceptions=True)
+                heal_results = await asyncio.gather(*(
+                    heal_proxy_video_message(session, webhook_url, message_id,
+                                             payload, label, urls)
+                    for webhook_url, message_id, payload, label, urls, _subreddit
+                    in proxy_video_heal_queue), return_exceptions=True)
+                now_epoch = int(time.time())
+                for queue_item, result in zip(proxy_video_heal_queue, heal_results):
+                    webhook_url, message_id, payload, label, urls, subreddit = queue_item
+                    if isinstance(result, BaseException):
+                        logging.warning(f"[{label}] proxy-video media heal deferred after "
+                                        f"{type(result).__name__}; retaining for a later run")
+                        result, retry_at = "carry", None
+                    elif isinstance(result, tuple):
+                        result, retry_at = result
+                    else:
+                        retry_at = None
+                    if result == "carry":
+                        retry_at = retry_at or now_epoch + _reddit_heal_backoff_seconds(1)
+                        record = reddit_media_heal_record(
+                            message_id, payload, label, subreddit, urls, now_epoch,
+                            runs=0, next_edit_at=retry_at)
+                        record["key"] = label
+                        heal_leftovers.append(record)
+
+            # Round 121: a Discord 2xx only acknowledges the PATCH. Keep any
+            # still-unverified card in bounded, secret-free state so later runs
+            # GET-check it and retry only when the exact video remains unresolved.
+            if not DRY_RUN:
+                carry_records = load_reddit_media_heal_carry()
+                carry_records = await carry_over_reddit_media_heals(
+                    session, carry_records, heal_leftovers)
+                if not save_reddit_media_heal_carry(carry_records):
+                    logging.error("MEDIA-HEAL CARRY: state was not persisted; later-run retries may be lost.")
 
 
         _reach_line = log_redlib_reachability()   # round 49: which mirrors actually answered

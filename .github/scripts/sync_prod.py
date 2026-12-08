@@ -6,7 +6,7 @@ atomic lockstep with `uesu/News-Express`.
 
 Safety guarantees:
   1. Live cache protection: `posted_reddit.json`, `pending_reddit.json`, `proxy_health.json`,
-     `posted_tweets.json`, and `posted_messages.json` are NEVER created, overwritten, staged,
+     `posted_tweets.json`, `posted_messages.json`, and `reddit_media_heal_carry.json` are NEVER created, overwritten, staged,
      or deleted in either target production repository.
   2. Atomic engine + test delivery: engine files (`testing area/**`) and test suites (`tests/**`)
      land in a single atomic git commit, preventing the Round-75 "smoke guard landed before
@@ -81,6 +81,7 @@ PROTECTED_PROD_FILES = (
     "proxy_health.json",
     "posted_tweets.json",
     "posted_messages.json",
+    "reddit_media_heal_carry.json",
 )
 
 EXCLUDED_DEV_PATHS = (

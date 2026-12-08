@@ -4885,6 +4885,18 @@ _r61_pending = _r61_mod.merge_dicts(
 check("r61: pending merge keeps both one-sided entries and newest last_checked",
       _r61_pending["HNA_1wwnu46"]["last_checked"] == 200.0
       and "only_theirs" in _r61_pending and "only_ours" in _r61_pending)
+with _r61_tmp.TemporaryDirectory() as _r61_carry_dir:
+    _r61_ours = os.path.join(_r61_carry_dir, "ours"); os.mkdir(_r61_ours)
+    _r61_repo = os.path.join(_r61_carry_dir, "repo"); os.mkdir(_r61_repo)
+    with open(os.path.join(_r61_repo, "reddit_media_heal_carry.json"), "w") as _f:
+        json.dump({"resolved-key": {"first_seen": 1}, "pending-key": {"first_seen": 2}}, _f)
+    with open(os.path.join(_r61_ours, "reddit_media_heal_carry.json"), "w") as _f:
+        json.dump({"pending-key": {"first_seen": 2, "last_checked": 3}}, _f)
+    _r61_mod.main([_r61_script, _r61_ours, _r61_repo, "reddit_media_heal_carry.json"])
+    with open(os.path.join(_r61_repo, "reddit_media_heal_carry.json")) as _f:
+        _r61_carry_after_merge = json.load(_f)
+    check("r121: cache recovery honors resolved carry deletions, not resurrecting old items",
+          _r61_carry_after_merge == {"pending-key": {"first_seen": 2, "last_checked": 3}})
 
 # (b) End-to-end through the CLI exactly as the workflow invokes it, plus
 # the hygiene rule (pending keys covered by the merged posted list drop out)
@@ -6909,7 +6921,7 @@ _r72_session = _R72Session(_r72_good_message)
 _r72_sleep.reset_mock()
 _r72_healed = _r72_heal(_r72_session)
 check("r72 regression: rendered video revalidation skips repair PATCH",
-      _r72_healed is False and len(_r72_session.gets) == 1
+      _r72_healed == "resolved" and len(_r72_session.gets) == 1
       and not _r72_session.patches,
       f"get={len(_r72_session.gets)} patch={len(_r72_session.patches)}")
 check("r72: the revalidation reads the delivered message's own components",
@@ -6921,7 +6933,7 @@ _r72_still = _R72Session(_r72_bad_message)
 _r72_sleep.reset_mock()
 _r72_edited = _r72_heal(_r72_still)
 check("r72: a still-unresolved video is re-read, then edited once with the identical payload",
-      _r72_edited is True
+      _r72_edited == "carry"
       and [u for u, _ in _r72_still.gets] ==
       ["https://discord.test/webhooks/token/messages/msg-1?with_components=true"]
       and _r72_still.patches == [
@@ -6930,72 +6942,73 @@ check("r72: a still-unresolved video is re-read, then edited once with the ident
       and _r72_sleep.await_args_list == [((6,), {})])
 _r72_sparse_heal = _R72Session(_r72_sparse_message)
 check("r72 follow-up: sparse revalidation metadata means no PATCH",
-      _r72_heal(_r72_sparse_heal) is False and len(_r72_sparse_heal.gets) == 1
+      _r72_heal(_r72_sparse_heal) == "resolved" and len(_r72_sparse_heal.gets) == 1
       and not _r72_sparse_heal.patches)
 _r72_native_heal = _R72Session(_r72_native_message)
 check("r72: a revalidated native Reddit video is never edited",
-      _r72_heal(_r72_native_heal) is False and not _r72_native_heal.patches)
+      _r72_heal(_r72_native_heal) == "resolved" and not _r72_native_heal.patches)
 _r72_other_heal = _R72Session(_r72_message(_r72_media(_r72_embedz)))
 check("r72 follow-up: an unrelated unresolved video cannot trigger the PATCH",
-      _r72_heal(_r72_other_heal) is False
+      _r72_heal(_r72_other_heal) == "resolved"
       and len(_r72_other_heal.gets) == 1 and not _r72_other_heal.patches)
 _r72_moved_heal = _R72Session(_r72_message(
     _r72_media(_r72_url, 1662, 1080, "video/mp4"), _r72_media(_r72_embedz)))
 check("r72 follow-up: only a still-unresolved QUEUED url is edited",
-      _r72_heal(_r72_moved_heal) is False and not _r72_moved_heal.patches)
+      _r72_heal(_r72_moved_heal) == "resolved" and not _r72_moved_heal.patches)
 _r72_multi = _R72Session(_r72_message(_r72_media(_r72_url), _r72_media(_r72_embedz)))
 _r72_sleep.reset_mock()
 check("r72 follow-up: when the queued url itself is unresolved the edit still fires",
-      _r72_heal(_r72_multi) is True
+      _r72_heal(_r72_multi) == "carry"
       and len(_r72_multi.patches) == 1
       and _r72_multi.patches[0][1] is _r72_payload
       and _r72_sleep.await_args_list == [((6,), {})])
 _r72_no_urls = _R72Session(_r72_bad_message)
 _r72_sleep.reset_mock()
 check("r72 follow-up: no queued urls means no revalidation, no wait and no edit",
-      _r72_heal(_r72_no_urls, queued_urls=()) is False
+      _r72_heal(_r72_no_urls, queued_urls=()) == "drop"
       and not _r72_no_urls.gets and not _r72_no_urls.patches
       and _r72_sleep.await_count == 0)
 _r72_blank_urls = _R72Session(_r72_bad_message)
 check("r72 follow-up: blank queued urls fail closed too",
-      _r72_heal(_r72_blank_urls, queued_urls=("", None)) is False
+      _r72_heal(_r72_blank_urls, queued_urls=("", None)) == "drop"
       and not _r72_blank_urls.gets and not _r72_blank_urls.patches)
 _r72_ws_urls = _R72Session(_r72_message(
     _r72_media(f"  {_r72_url}  ")))
 check("r72 follow-up: a whitespace-padded rendition still matches its queued url",
-      _r72_heal(_r72_ws_urls) is True and len(_r72_ws_urls.patches) == 1)
+      _r72_heal(_r72_ws_urls) == "carry" and len(_r72_ws_urls.patches) == 1)
 _r72_http = _R72Session(_r72_bad_message, get_status=429)
 check("r72: a failed revalidation (HTTP) fails closed with no PATCH",
-      _r72_heal(_r72_http) is False and not _r72_http.patches)
+      _r72_heal(_r72_http) == "carry" and not _r72_http.patches)
 _r72_nojson = _R72Session(None)
 check("r72: a revalidation response that is not JSON fails closed",
-      _r72_heal(_r72_nojson) is False and not _r72_nojson.patches)
+      _r72_heal(_r72_nojson) == "carry" and not _r72_nojson.patches)
 _r72_net = _R72Session(get_raise=ConnectionError("transient outage"))
 check("r72: a network exception during revalidation never fails the delivered card",
-      _r72_heal(_r72_net) is False and not _r72_net.patches)
+      _r72_heal(_r72_net) == "carry" and not _r72_net.patches)
 _r72_failed = _R72Session(_r72_bad_message, patch_status=429)
 check("r72: failed edit does not retry or fail the posted card",
-      _r72_heal(_r72_failed) is False and len(_r72_failed.patches) == 1)
+      _r72_heal(_r72_failed) == "carry" and len(_r72_failed.patches) == 1)
 _r72_error = _R72Session(_r72_bad_message, patch_raise=ConnectionError("outage"))
 check("r72: network exception during the edit does not fail the posted card",
-      _r72_heal(_r72_error) is False and len(_r72_error.patches) == 1)
+      _r72_heal(_r72_error) == "carry" and len(_r72_error.patches) == 1)
 _r72_no_id = _R72Session(_r72_bad_message)
 _r72_sleep.reset_mock()
 check("r72: missing message ID makes no request or wait",
-      _r72_heal(_r72_no_id, message_id="") is False
+      _r72_heal(_r72_no_id, message_id="") == "drop"
       and not _r72_no_id.gets and not _r72_no_id.patches
       and _r72_sleep.await_count == 0)
 _r72_opt_out = _R72Session(_r72_bad_message)
 _r72_sleep.reset_mock()
 check("r72: opt-out skips the revalidation request entirely",
-      _r72_heal(_r72_opt_out, enabled=False) is False
+      _r72_heal(_r72_opt_out, enabled=False) == "drop"
       and not _r72_opt_out.gets and not _r72_opt_out.patches
       and _r72_sleep.await_count == 0)
 
 with patch.dict(os.environ, {"PROXY_VIDEO_HEAL": "", "PROXY_VIDEO_HEAL_DELAY": ""}):
     _r72_defaults = load_module("r72_defaults", "testing area/reddit_main_v3.py")
-check("r72: blank workflow Variables restore on / six seconds",
-      _r72_defaults.PROXY_VIDEO_HEAL and _r72_defaults.PROXY_VIDEO_HEAL_DELAY == 6)
+check("r72/r121: blank workflow Variables restore on / six seconds / five-hour carry",
+      _r72_defaults.PROXY_VIDEO_HEAL and _r72_defaults.PROXY_VIDEO_HEAL_DELAY == 6
+      and _r72_defaults.REDDIT_MEDIA_HEAL_CARRY_HOURS == 5)
 with patch.dict(os.environ, {"PROXY_VIDEO_HEAL": "off", "PROXY_VIDEO_HEAL_DELAY": "999"}):
     _r72_disabled = load_module("r72_disabled", "testing area/reddit_main_v3.py")
 check("r72: opt-out and delay cap are parsed safely",
@@ -7003,10 +7016,111 @@ check("r72: opt-out and delay cap are parsed safely",
 
 with open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"), encoding="utf-8") as _f:
     _r72_workflow = _f.read()
+
+# Round 121: later-run Reddit healing observes playback metadata and retries
+# only the exact originally queued video URL. A PATCH 2xx is not itself a heal.
+def _r121_carry(session, records, now=1000, hours=5, enabled=True):
+    with patch.object(v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", hours), \
+         patch.object(v3, "PROXY_VIDEO_HEAL", enabled), \
+         patch.object(v3, "get_webhook_for_subreddit",
+                      return_value="https://discord.test/webhooks/token"):
+        return asyncio.run(v3.carry_over_reddit_media_heals(session, records, [], now=now))
+
+_r121_record = v3.reddit_media_heal_record(
+    "msg-1", _r72_payload, "TestSub_abc123", "TestSub", [_r72_url], 900,
+    runs=0, next_edit_at=0)
+_r121_healthy = _R72Session(_r72_good_message)
+check("r121: carried message that resolves on GET is dropped without another PATCH",
+      _r121_carry(_r121_healthy, {"TestSub_abc123": _r121_record}) == {}
+      and len(_r121_healthy.gets) == 1 and not _r121_healthy.patches)
+_r121_cold = _R72Session(_r72_bad_message)
+_r121_result = _r121_carry(_r121_cold, {"TestSub_abc123": _r121_record})
+check("r121: exact still-cold queued URL gets one identical PATCH and is retained, not called healed",
+      len(_r121_cold.gets) == 1 and len(_r121_cold.patches) == 1
+      and _r121_cold.patches[0][1] is _r72_payload
+      and _r121_result["TestSub_abc123"]["runs"] == 1
+      and _r121_result["TestSub_abc123"]["next_edit_at"] == 2200)
+_r121_deferred = _R72Session(_r72_bad_message)
+_r121_deferred_record = dict(_r121_record, next_edit_at=1100)
+check("r121: backoff run GET-checks but does not PATCH",
+      _r121_carry(_r121_deferred, {"TestSub_abc123": _r121_deferred_record})
+      == {"TestSub_abc123": _r121_deferred_record}
+      and len(_r121_deferred.gets) == 1 and not _r121_deferred.patches)
+_r121_expired = _R72Session(_r72_bad_message)
+check("r121: expired record is dropped before any HTTP request",
+      _r121_carry(_r121_expired, {"TestSub_abc123": dict(_r121_record, first_seen=0)},
+                  now=5 * 3600 + 1) == {} and not _r121_expired.gets)
+_r121_terminal = _R72Session(_r72_bad_message, get_status=404)
+check("r121: deleted message 404 is terminal and dropped",
+      _r121_carry(_r121_terminal, {"TestSub_abc123": _r121_record}) == {}
+      and not _r121_terminal.patches)
+_r121_transient_get = _R72Session(_r72_bad_message, get_status=503)
+check("r121: transient GET failure preserves the record without a blind PATCH",
+      "TestSub_abc123" in _r121_carry(_r121_transient_get,
+                                        {"TestSub_abc123": _r121_record})
+      and not _r121_transient_get.patches)
+_r121_transient_patch = _R72Session(_r72_bad_message, patch_status=500)
+check("r121: transient PATCH failure remains carried with bounded backoff",
+      _r121_carry(_r121_transient_patch, {"TestSub_abc123": _r121_record})
+      ["TestSub_abc123"]["next_edit_at"] == 2200)
+_r121_terminal_patch = _R72Session(_r72_bad_message, patch_status=400)
+check("r121: non-retryable client PATCH response is dropped",
+      _r121_carry(_r121_terminal_patch, {"TestSub_abc123": _r121_record}) == {})
+_r121_other_url = _R72Session(_r72_message(_r72_media(_r72_embedz)))
+check("r121: an unrelated unresolved video cannot keep or edit the carried URL",
+      _r121_carry(_r121_other_url, {"TestSub_abc123": _r121_record}) == {}
+      and not _r121_other_url.patches)
+check("r121: carry records contain no webhook secret and enforce bounded defaults",
+      "webhook" not in json.dumps(_r121_record).lower()
+      and v3.REDDIT_MEDIA_HEAL_CARRY_HOURS == 5
+      and v3.REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN == 20
+      and v3.REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS == 100)
+_r121_invalid = dict(_r121_record, first_seen="not-a-timestamp")
+_r121_invalid_session = _R72Session(_r72_bad_message)
+_r121_missing_timestamp_session = _R72Session(_r72_bad_message)
+check("r121: malformed or missing persisted timestamps are discarded without aborting the run",
+      _r121_carry(_r121_invalid_session, {"TestSub_bad": _r121_invalid}) == {}
+      and _r121_carry(_r121_missing_timestamp_session,
+                      {"TestSub_missing": {k: v for k, v in _r121_record.items()
+                                            if k != "first_seen"}}) == {}
+      and not _r121_invalid_session.gets and not _r121_missing_timestamp_session.gets)
+_r121_many = {f"TestSub_{i:04d}": dict(_r121_record, message_id=f"msg-{i}",
+             first_seen=i, last_checked=i) for i in range(25)}
+_r121_slice = _R72Session(_r72_good_message)
+_r121_slice_result = _r121_carry(_r121_slice, _r121_many, now=1200)
+check("r121: carry pass checks at most 20 and leaves untouched GET-only cache state stable",
+      len(_r121_slice.gets) == 20 and len(_r121_slice_result) == 5
+      and set(_r121_slice_result) == {f"TestSub_{i:04d}" for i in range(20, 25)}
+      and all(_r121_slice_result[k] == _r121_many[k] for k in _r121_slice_result))
+_r121_disabled = _R72Session(_r72_bad_message)
+check("r121: zero-hours or opt-out preserves records without HTTP requests",
+      _r121_carry(_r121_disabled, {"TestSub_abc123": _r121_record}, hours=0)
+      == {"TestSub_abc123": _r121_record}
+      and not _r121_disabled.gets
+      and _r121_carry(_r121_disabled, {"TestSub_abc123": _r121_record}, enabled=False)
+      == {"TestSub_abc123": _r121_record}
+      and not _r121_disabled.gets)
+with tempfile.TemporaryDirectory() as _r121_cache_dir:
+    _r121_cache_path = os.path.join(_r121_cache_dir, "reddit_media_heal_carry.json")
+    _r121_cache_saved = v3.save_reddit_media_heal_carry(
+        {"TestSub_abc123": _r121_record}, _r121_cache_path)
+    _r121_cache_loaded = v3.load_reddit_media_heal_carry(_r121_cache_path)
+    _r121_cache_scratch = [name for name in os.listdir(_r121_cache_dir)
+                           if name.startswith(".reddit-media-heal-carry-")]
+check("r121: carry cache save is atomic, readable, and leaves no temp files",
+      _r121_cache_saved and _r121_cache_loaded == {"TestSub_abc123": _r121_record}
+      and not _r121_cache_scratch)
+check("r121: workflow force-persists and merges the ignored carry file without stale resurrection",
+      "reddit_media_heal_carry.json" in open(os.path.join(ROOT, ".gitignore"), encoding="utf-8").read()
+      and "reddit_media_heal_carry.json" in open(os.path.join(ROOT, ".github/scripts/sync_prod.py"), encoding="utf-8").read()
+      and ".github/scripts/merge_monitor_caches.py \"$ours_dir\" . posted_reddit.json proxy_health.json pending_reddit.json posted_messages.json reddit_media_heal_carry.json" in _r72_workflow
+      and _r72_workflow.count("git add -f reddit_media_heal_carry.json") == 2)
+
 _r72_main = inspect.getsource(v3.main)
-check("r72: both repository Variables are workflow-wired",
+check("r72/r121: Reddit video-heal Variables are workflow-wired",
       all(f"{name}: ${{{{ vars.{name} }}}}" in _r72_workflow
-          for name in ("PROXY_VIDEO_HEAL", "PROXY_VIDEO_HEAL_DELAY")))
+          for name in ("PROXY_VIDEO_HEAL", "PROXY_VIDEO_HEAL_DELAY",
+                       "REDDIT_MEDIA_HEAL_CARRY_HOURS")))
 # Full-body delivery also needs confirmed IDs; preserve both original conditions.
 check("r72: video/continuation/relay cards request wait=true and read the created message",
       "if inspect_video_response or continuations or relay_auto_edit:" in _r72_main
@@ -7020,11 +7134,11 @@ check("r72: only an explicit unresolved item with message ID queues an edit afte
 check("r72: repairs stay bounded, concurrent and out of DRY_RUN",
       "if proxy_video_heal_queue and not DRY_RUN:" in _r72_main
       and "return_exceptions=True)" in _r72_main)
-check("r72 follow-up: the queue entry carries the create response's exact URLs",
-      "unique_key, unresolved))" in _r72_main
-      and "for url, mid, payload, label, urls in proxy_video_heal_queue" in _r72_main
-      and "heal_proxy_video_message(session, url, mid, payload, label, urls)"
-      in _r72_main)
+check("r72/r121: queue entries carry the exact URLs and subreddit for secret-free retries",
+      "unique_key, unresolved, subreddit))" in _r72_main
+      and "for webhook_url, message_id, payload, label, urls, _subreddit" in _r72_main
+      and "heal_proxy_video_message(session, webhook_url, message_id" in _r72_main
+      and "reddit_media_heal_record" in _r72_main)
 
 
 # Exercise main()'s webhook POST/response/GET-revalidation/PATCH wiring, not
@@ -7101,6 +7215,7 @@ async def _r72_main_case(media, response, current=None, enabled=True,
                 (v3, "PROXY_MEDIA", False),
                 (v3, "PROXY_VIDEO_HEAL", enabled),
                 (v3, "PROXY_VIDEO_HEAL_DELAY", 6),
+                (v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", 5),
                 (v3, "LEGACY_RETRACTION_TEST_SWITCH", retract),
                 (v3, "aiohttp", _Aio),
                 (v3, "fetch_post_json", AsyncMock(return_value=base)),
@@ -7113,6 +7228,8 @@ async def _r72_main_case(media, response, current=None, enabled=True,
                 ("load_posted", {"return_value": posted}),
                 ("load_pending", {"return_value": {}}),
                 ("load_posted_messages", {"return_value": records}),
+                ("load_reddit_media_heal_carry", {"return_value": {}}),
+                ("save_reddit_media_heal_carry", {"return_value": True}),
                 ("save_posted", {"side_effect": lambda keys, fresh: set(keys)}),
                 ("save_pending", {}), ("save_posted_messages", {}),
                 ("get_webhook_for_subreddit", {"return_value": "https://discord.test/webhook"})):
@@ -8590,6 +8707,12 @@ def _r21_test_new_diagnostics_summary():
         "heal_queued": 1,
         "heal_edit_performed": 0,
         "heal_skipped_after_revalidation": 1,
+        "heal_carry_checked": 4,
+        "heal_carry_resolved": 2,
+        "heal_carry_patch_accepted": 1,
+        "heal_carry_pending": 3,
+        "heal_carry_expired": 1,
+        "heal_carry_dropped": 1,
     }
     # Set _cache_result to saved to match repo persistence for #8982 (push 8ace078)
     fake["_cache_result"] = "saved"
@@ -8600,7 +8723,11 @@ def _r21_test_new_diagnostics_summary():
     check("r21: new diagnostics - optional quality candidate result appears", "Optional quality candidate:" in s and "fallback" in s.lower(), s[:1000])
     check("r21: new diagnostics - validated base retained appears", "Validated base retained:" in s and "1" in s, s[:1000])
     check("r21: new diagnostics - terminal media fallback appears distinct from quality", "Terminal media fallback" in s and "1" in s, s[:1000])
-    check("r21: new diagnostics - heal queued/edit/skipped appears", "Heal: queued=1" in s and "skipped_after_revalidation=1" in s, s[:1000])
+    check("r21: new diagnostics - heal and carry outcomes are summarized",
+          "Heal: queued=1" in s and "patch_accepted=1" in s
+          and "resolved_before_patch=1" in s
+          and "carry=4 checked/2 resolved/1 PATCH/3 pending/1 expired/1 dropped" in s,
+          s[:1000])
     check("r21: new diagnostics - quality fallback distinct from terminal fallback", "Quality fallbacks" not in s or "Terminal media fallback" in s, s[:1000])
     check("r21: new diagnostics - no audio inference note present", "do not prove audio" in s.lower(), s[:1000])
     # Missing data not rendered as zero: when no candidates, these should be none/unavailable, not 0 invented
@@ -8646,10 +8773,10 @@ def _r21_test_new_diagnostics_summary():
     check("r21: baseline #8988 - image retained, terminal fallback NOT demonstrated", "Terminal media fallback" not in s_8988, s_8988[:1000])
     check("r21: baseline #8988 - final endpoint i.redd.it", "Final media endpoint:" in s_8988 and "i.redd.it" in s_8988, s_8988[:1000])
     # #8989 / 1xbc1mn : vxReddit 720p retained after EmbedEZ HTTP 400, heal queued then skipped, push 60fb8f7
-    fake_8989 = dict(fake, **{"optional_quality_candidate_result": {"fallback_unavailable": 1}, "quality_fallback_reasons": {"quality_candidate_unavailable": 1}, "heal_queued": 1, "heal_skipped_after_revalidation": 1, "heal_edit_performed": 0})
+    fake_8989 = dict(fake, **{"optional_quality_candidate_result": {"fallback_unavailable": 1}, "quality_fallback_reasons": {"quality_candidate_unavailable": 1}, "heal_queued": 1, "heal_skipped_after_revalidation": 1, "heal_edit_performed": 0, "heal_carry_checked": 0, "heal_carry_resolved": 0, "heal_carry_patch_accepted": 0, "heal_carry_pending": 0, "heal_carry_expired": 0, "heal_carry_dropped": 0})
     s_8989 = _r21_summary_with_data(fake_8989)
     check("r21: baseline #8989 - heal queued", "Heal: queued=1" in s_8989, s_8989[:1000])
-    check("r21: baseline #8989 - heal skipped after revalidation (no PATCH)", "skipped_after_revalidation=1" in s_8989 and "edit_performed=0" in s_8989, s_8989[:1000])
+    check("r21: baseline #8989 - resolved during revalidation (no PATCH)", "resolved_before_patch=1" in s_8989 and "patch_accepted=0" in s_8989, s_8989[:1000])
     check("r21: baseline #8989 - quality fallback unavailable retained", "fallback_unavailable" in s_8989 or "quality_candidate_unavailable" in s_8989, s_8989[:1000])
 
 
@@ -8991,7 +9118,7 @@ async def _r21_test_mocked_impl_heal_no_patch_on_cleared():
         # Simulate queued heal: mimic main's queue increment
         v3.current_run_stats["heal_queued"] = 1
         result = await v3.heal_proxy_video_message(_sess, "https://discord.com/api/webhooks/1/abc", "123", {"content": "test"}, "test", queued_urls=["https://vxreddit.net/r/TestSub/abc.mp4"])
-        heal_test_passed = (result == False and _sess.patch_calls == 0 and _sess.get_calls == 1)
+        heal_test_passed = (result == "resolved" and _sess.patch_calls == 0 and _sess.get_calls == 1)
         check("r21: cleared unresolved evidence executes real heal with zero PATCH calls", heal_test_passed, f"patch:{_sess.patch_calls} get:{_sess.get_calls} result:{result} stats:{v3.current_run_stats}")
         check("r21: heal skipped count one, performed count zero", v3.current_run_stats.get("heal_skipped_after_revalidation",0)==1 and v3.current_run_stats.get("heal_edit_performed",0)==0, str(v3.current_run_stats))
         check("r21: no unexpected exception on heal cleared", exc is None, str(exc) if exc else "none")
@@ -9544,6 +9671,7 @@ with _sync_tempfile.TemporaryDirectory(prefix="ne-sync-test-") as _sync_tmp:
         "proxy_health.json": b'{"vxreddit": {"ok": 10}}\n',
         "posted_tweets.json": b'["2099440781115211916"]\n',
         "posted_messages.json": b'{"HonkaiStarRail_leaks_1abc": {"id": "123"}}\n',
+        "reddit_media_heal_carry.json": b'{"TestSub_abc123": {"first_seen": 1790000000, "last_checked": 1790000000}}\n',
     }
     for _cname, _cbytes in _live_caches.items():
         (_prod_dir / _cname).write_bytes(_cbytes)
@@ -9555,7 +9683,7 @@ with _sync_tempfile.TemporaryDirectory(prefix="ne-sync-test-") as _sync_tmp:
           "testing area/obsolete_engine.py" in _sync_res["removed"]
           and ".github/workflows/sync_prod.yml" in _sync_res["removed"]
           and not (_prod_dir / ".github" / "workflows" / "sync_prod.yml").exists())
-    check("r87 sync_prod: sync_tree preserves all 5 live prod JSON cache files byte-for-byte",
+    check("r87/r121 sync_prod: sync_tree preserves all live prod JSON cache files byte-for-byte",
           all((_prod_dir / _k).read_bytes() == _v for _k, _v in _live_caches.items())
           and sorted(_sync_res["preserved"]) == sorted(_live_caches.keys()))
     check("r87 sync_prod: sync_tree never copies dev-only docs/, README.md, AGENTS.md, or .env.example",

@@ -31,6 +31,9 @@ merge of deduplication state:
     timestamp wins (max of last_checked / first_seen / delivered_at /
     posted_ts when present); ours wins a timestamp tie or when neither
     side carries a timestamp (ours is the freshest full run).
+*   `reddit_media_heal_carry.json` is the exception: the just-finished,
+    live-tip-synced monitor snapshot wins wholesale. Its absent keys mean a
+    heal was resolved, expired, or terminally dropped; union would resurrect it.
 *   Mixed/other JSON types (e.g. proxy_health.json telemetry when shapes
     diverge): ours wins wholesale — it is run telemetry, not correctness
     state.
@@ -141,6 +144,11 @@ def main(argv: list[str]) -> int:
             merged_by_name[name] = ours
         elif not ours_exists:
             merged_by_name[name] = theirs
+        elif (name == "reddit_media_heal_carry.json"
+              and isinstance(theirs, dict) and isinstance(ours, dict)):
+            # The monitor starts from the live tip and runs are serialized.
+            # Missing keys are intentional retirements, not stale omissions.
+            merged_by_name[name] = ours
         else:
             merged_by_name[name] = merge_values(theirs, ours)
 

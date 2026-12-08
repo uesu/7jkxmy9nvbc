@@ -111,6 +111,9 @@ jobs:
           # queue on invalid dimensions or an incomplete Discord proxy attempt.
           PROXY_VIDEO_HEAL: ${{ vars.PROXY_VIDEO_HEAL }}
           PROXY_VIDEO_HEAL_DELAY: ${{ vars.PROXY_VIDEO_HEAL_DELAY }}
+          # Round 121: retry Discord-accepted but still-unverified video edits on
+          # later runs for up to five hours; 0 disables carry-over.
+          REDDIT_MEDIA_HEAL_CARRY_HOURS: ${{ vars.REDDIT_MEDIA_HEAL_CARRY_HOURS }}
           PROXY_WARMUP_POST: ${{ vars.PROXY_WARMUP_POST }}
           EMBEDDIT_INSTANCE: ${{ vars.EMBEDDIT_INSTANCE }}
           # Round 67: video-quality selection mode for the Reddit video
@@ -242,6 +245,9 @@ jobs:
           if [ -f posted_messages.json ]; then
             git add -f posted_messages.json || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE STAGING FAILED — git add failed"; exit 1; }
           fi
+          if [ -f reddit_media_heal_carry.json ]; then
+            git add -f reddit_media_heal_carry.json || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE STAGING FAILED — media-heal state staging failed"; exit 1; }
+          fi
 
           if git diff --cached --quiet; then
             echo "No cache changes to push."
@@ -260,7 +266,7 @@ jobs:
             # 2026-10-03 run #4014 lost its dedup state to a line conflict
             # in pending_reddit.json that a JSON merge resolves trivially).
             ours_dir="$(mktemp -d)" || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE PREPARATION FAILED — mktemp failed"; exit 1; }
-            for f in posted_reddit.json proxy_health.json pending_reddit.json posted_messages.json; do
+            for f in posted_reddit.json proxy_health.json pending_reddit.json posted_messages.json reddit_media_heal_carry.json; do
               if [ -f "$f" ]; then cp "$f" "$ours_dir/$f" || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE COPYING FAILED — cp $f failed"; exit 1; }; fi
             done
             pushed=0
@@ -273,9 +279,9 @@ jobs:
               fi
 
               # A remote cache commit landed between our sync and this push.
-              # Reset to the live tip, semantically merge our caches onto it
-              # (union of dedup keys — a lost key is a double post; an extra
-              # key is merely re-evicted by the round-34 caps), then retry.
+              # Reset to the live tip, semantically merge our caches, then retry.
+              # Dedup caches union; Reddit heal carry uses ours (the current
+              # live-tip snapshot) so resolved items are not resurrected.
               if [ "$attempt" -lt 3 ]; then
                 echo "::warning::Cache push attempt $attempt/3 failed; merging the live ${cache_branch} tip semantically before retry."
                 if ! git fetch origin "$cache_branch"; then
@@ -284,7 +290,7 @@ jobs:
                   break
                 fi
                 git reset --hard FETCH_HEAD || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE PUSH RECOVERY FAILED — reset failed; dedup cache was not persisted."; break; }
-                if ! python .github/scripts/merge_monitor_caches.py "$ours_dir" . posted_reddit.json proxy_health.json pending_reddit.json posted_messages.json; then
+                if ! python .github/scripts/merge_monitor_caches.py "$ours_dir" . posted_reddit.json proxy_health.json pending_reddit.json posted_messages.json reddit_media_heal_carry.json; then
                   echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"
                   echo "::error::CACHE PUSH RECOVERY FAILED — semantic merge failed; dedup cache was not persisted."
                   break
@@ -292,6 +298,9 @@ jobs:
                 git add -f posted_reddit.json proxy_health.json pending_reddit.json || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE PUSH RECOVERY FAILED — staging failed after merge; dedup cache was not persisted."; break; }
                 if [ -f posted_messages.json ]; then
                   git add -f posted_messages.json || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE PUSH RECOVERY FAILED — staging posted_messages failed; dedup cache was not persisted."; break; }
+                fi
+                if [ -f reddit_media_heal_carry.json ]; then
+                  git add -f reddit_media_heal_carry.json || { echo "CACHE_RESULT=failed" >> "$GITHUB_ENV"; echo "::error::CACHE PUSH RECOVERY FAILED — staging media-heal state failed; dedup cache was not persisted."; break; }
                 fi
                 if git diff --cached --quiet; then
                   echo "Live tip already contains our cache state — nothing left to push."
@@ -536,8 +545,6 @@ jobs:
               if data.get("liveness_probe_by_reason"):
                   print(f"  - by reason: {dstr(data['liveness_probe_by_reason'])}")
               line("Unverified (posted)", "liveness_probe_unverified")
-              # r98b: covers EVERY verdict; nesting it under "Unverified
-              # (posted)" printed "0" above "8" (#11658).
               if data.get("liveness_probe_by_source"):
                   print("- Evidence source (all verdicts): "
                         + dstr(data["liveness_probe_by_source"]))
@@ -547,15 +554,9 @@ jobs:
           warm = data.get("proxy_warmup_status", "unavailable")
           services = data.get("proxy_warmup_services")
           if warm == "ok" and isinstance(services, dict):
-              states = ", ".join(f"{k}: {'ok' if s.get('ok') else 'down'}"
-                                 for k, s in sorted(services.items()))
-              print(f"- Proxy warmup: ok ({states})")
-          elif warm == "ok":
-              print("- Proxy warmup: ok")
-          elif warm == "disabled":
-              print("- Proxy warmup: disabled (PROXY_MEDIA=0 or module missing)")
-          else:
-              print(f"- Proxy warmup: {warm}")
+              warm += " (" + ", ".join(f"{k}: {'ok' if s.get('ok') else 'down'}"
+                                       for k, s in sorted(services.items())) + ")"
+          print(f"- Proxy warmup: {warm}")
           print(f"- Video quality mode: {data.get('video_quality', 'unavailable')}")
           reach = data.get("redlib_reach")
           if not reach:
@@ -617,12 +618,18 @@ jobs:
               print(f"- Terminal media fallback (proxy -> native): {data['terminal_media_fallbacks']}")
           heal = (data.get("heal_queued", 0), data.get("heal_edit_performed", 0),
                   data.get("heal_skipped_after_revalidation", 0))
-          if any(heal):
-              print(f"- Heal: queued={heal[0]}, edit_performed={heal[1]}, "
-                    f"skipped_after_revalidation={heal[2]}")
+          carry = tuple(data.get(k, 0) for k in (
+              "heal_carry_checked", "heal_carry_resolved", "heal_carry_patch_accepted",
+              "heal_carry_pending", "heal_carry_expired", "heal_carry_dropped"))
+          if any(heal) or any(carry):
+              print(f"- Heal: queued={heal[0]}, patch_accepted={heal[1] + carry[2]}, "
+                    f"resolved_before_patch={heal[2]}; carry={carry[0]} checked/"
+                    f"{carry[1]} resolved/{carry[2]} PATCH/{carry[3]} pending/"
+                    f"{carry[4]} expired/{carry[5]} dropped")
+              print("  - A Discord PATCH response does not confirm client playback; carry GETs observe later metadata.")
           elif data.get("delivered"):
-              print("- Heal: queued=0, edit_performed=0, skipped_after_revalidation=0 "
-                    "(no unresolved evidence)")
+              print("- Heal: queued=0, patch_accepted=0, resolved_before_patch=0, "
+                    "carry=0 checked/0 pending (no unresolved evidence)")
           fallback = data.get("fallback_status")
           if fallback == "not_attempted":
               print("- Feed fallback: not attempted (" + ("relay is the listing" if relay else "combined succeeded") + ")")
@@ -634,10 +641,8 @@ jobs:
           print("- Note: warmup/HTTP validation/'chain complete' do not prove audio "
                 "inclusion; per-candidate detail stays in monitor.log")
           print()
-          print("Counts describe this run's local observations, not an independent "
-                "subreddit-visibility or end-to-end health audit.")
-          print("Summary source: reddit_run_result.json (per-run, ignored) + monitor.log; "
-                "no additional network requests.")
+          print("Counts are local observations, not a visibility or end-to-end audit.")
+          print("Summary source: reddit_run_result.json + monitor.log; no additional network requests.")
           PY
         env:
           CACHE_RESULT: ${{ env.CACHE_RESULT }}

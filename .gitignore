@@ -12,6 +12,9 @@ pending_reddit.json
 media_heal_carry.json
 # Reddit retraction and durable long-body delivery state; force-added by the workflow.
 posted_messages.json
+# Reddit video media-heal retries; force-added by the Reddit monitor workflow.
+reddit_media_heal_carry.json
+.reddit-media-heal-carry-*
 # Same-directory atomic-save scratch files (may remain after process termination).
 .posted-messages-*
 # Local run-result record for the Reddit monitor (workflow summary source)
