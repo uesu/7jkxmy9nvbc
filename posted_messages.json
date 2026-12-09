@@ -88,17 +88,5 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
-  },
-  "NTELeaks_1ygo2ga": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1ygo2ga/nitsa_mats_via_seele_leaks/",
-    "message_id": "1580189953735008348",
-    "delivered_at": 1796817039,
-    "published_ts": 1796816482,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796835042,
-    "retracted_reason": "deleted by author or Reddit"
   }
 }
