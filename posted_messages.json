@@ -461,24 +461,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "WutheringWavesLeaks_1yhga4m": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yhga4m/40_cutscene_rover_transforms_into_strider/",
-    "message_id": "1580544748421128263",
-    "delivered_at": 1796901629,
-    "published_ts": 1796901190,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796908838,
-    "retracted_reason": "deleted by author or Reddit"
-  },
-  "WutheringWavesLeaks_1yhgxs4": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yhgxs4/some_openworld_puzzles_from_the_cn_article/",
-    "message_id": "1580554877711417457",
-    "delivered_at": 1796904045,
-    "published_ts": 1796903641,
+  "SilverPalaceLeak_1yholkp": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1yholkp/silver_palace_launches_globally_on_1214_take_part/",
+    "message_id": "1580640377667592273",
+    "delivered_at": 1796924430,
+    "published_ts": 1796924315,
     "payload": {
       "flags": 32768,
       "components": [
@@ -488,7 +476,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Some open-world puzzles from the CN article](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhgxs4/some_openworld_puzzles_from_the_cn_article/)\n*by YatoX5 in r/WutheringWavesLeaks*"
+              "content": "### [Silver Palace launches globally on 12/14! Take part in the \"Mystery Unveiled\" web event for a chance to win a GeForce RTX 5080 graphics card, in-game items, and exclusive merchandise! Plus, try out our Detective Personality Quiz!https://silverpalace.elementagames.com/special/overture/?utm_source=we](https://www.reddit.com/r/SilverPalaceLeak/comments/1yholkp/silver_palace_launches_globally_on_1214_take_part/)\n*by mangugli in r/SilverPalaceLeak*"
             },
             {
               "type": 14,
@@ -500,14 +488,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://v.redd.it/tzeav4e11q6i1/CMAF_270.mp4?source=fallback"
+                    "url": "https://i.redd.it/go3vv5h1qr6i1.png"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 13   \u2022   \ud83d\udd50 <t:1796903641:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796924315:f>"
             },
             {
               "type": 14,
@@ -521,7 +509,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yhgxs4/some_openworld_puzzles_from_the_cn_article/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yholkp/silver_palace_launches_globally_on_1214_take_part/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -562,6 +550,18 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "WutheringWavesLeaks_1yhga4m": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1yhga4m/40_cutscene_rover_transforms_into_strider/",
+    "message_id": "1580544748421128263",
+    "delivered_at": 1796901629,
+    "published_ts": 1796901190,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1796908838,
+    "retracted_reason": "deleted by author or Reddit"
   },
   "WutheringWavesLeaks_1yhhg0d": {
     "subreddit": "WutheringWavesLeaks",
