@@ -325,18 +325,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "SilverPalaceLeak_1yh79pi": {
-    "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1yh79pi/for_those_of_you_who_solved_the_gold_bug/",
-    "message_id": "1580406353870979196",
-    "delivered_at": 1796868633,
-    "published_ts": 1796868376,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796870431,
-    "retracted_reason": "removed by Reddit (moderator)"
-  },
   "WutheringWavesLeaks_1yh9kqg": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1yh9kqg/the_prototype_mechsuit_awaitscodename_strider/",
