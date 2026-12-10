@@ -382,17 +382,5 @@
     "retracted": true,
     "retracted_at": 1796925033,
     "retracted_reason": "removed by Reddit (reddit)"
-  },
-  "WutheringWavesLeaks_1yhga4m": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yhga4m/40_cutscene_rover_transforms_into_strider/",
-    "message_id": "1580544748421128263",
-    "delivered_at": 1796901629,
-    "published_ts": 1796901190,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1796908838,
-    "retracted_reason": "deleted by author or Reddit"
   }
 }
