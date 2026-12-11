@@ -301,7 +301,7 @@
             },
             {
               "type": 10,
-              "content": "[>>EN Livestream(Youtube)<<](https://www.youtube.com/live/6turusoT2lU)\n\n[>>EN Livestream(Twitch)<<](https://www.twitch.tv/honkaistarrail)\n\n[>>CN Livestream (Youtube)<<](https://www.youtube.com/live/AaW6XK_tETg?si=1mRgYUuMXRlxf3rz)\n\n[>>JP Livestream<<](https://www.youtube.com/live/HUY13CP6sgw?si=8p1JFDHHizQRKUXY)\n\n[>>KR Livestream<<](https://www.youtube.com/live/icurj1hV2gA?si=RFOYZX9HhSQ0fqJ0)\n\nLivestream Codes:\n\nRedeemable here or in game > Phone Menu > click \u201c\u2026\u201d (to the right of the character pfp) > Redemption Code\n\nCODE 1:\n\nCODE 2:\n\nCODE 3:"
+              "content": "[>>EN Livestream(Youtube)<<](https://www.youtube.com/live/6turusoT2lU)\n\n[>>EN Livestream(Twitch)<<](https://www.twitch.tv/honkaistarrail)\n\n[>>CN Livestream (Youtube)<<](https://www.youtube.com/live/AaW6XK_tETg?si=1mRgYUuMXRlxf3rz)\n\n[>>JP Livestream<<](https://www.youtube.com/live/HUY13CP6sgw?si=8p1JFDHHizQRKUXY)\n\n[>>KR Livestream<<](https://www.youtube.com/live/icurj1hV2gA?si=RFOYZX9HhSQ0fqJ0)\n\nLivestream Codes:\n\nRedeemable here or in game > Phone Menu > click \u201c\u2026\u201d (to the right of the character pfp) > Redemption Code\n\nCODE 1: [HT4DV8SBYFTB](https://hsr.hoyoverse.com/gift?code=HT4DV8SBYFTB)\n\nCODE 2:\n\nCODE 3:"
             },
             {
               "type": 14,
@@ -320,7 +320,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 7   \u2022   \ud83d\udd50 <t:1796987708:f>"
+              "content": "-# \ud83d\udcac 124 \ud83d\udc4d 46   \u2022   \ud83d\udd50 <t:1796987708:f>"
             },
             {
               "type": 14,
@@ -385,11 +385,17 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1,
+    "relay_revision": 2,
     "extra_message_ids": [
       "1580907154137813034"
     ],
-    "youtube_message_id": "1580907154137813034"
+    "youtube_message_id": "1580907154137813034",
+    "message_ids": [
+      "1580907139252355075"
+    ],
+    "continuations": [],
+    "last_checked": 1796989833.9538212,
+    "edited_at": 1796989833.9634717
   },
   "SilverPalaceLeak_1yi7pmp": {
     "subreddit": "SilverPalaceLeak",
