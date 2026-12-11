@@ -105,12 +105,12 @@
     "retracted_at": 1796949039,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "SilverPalaceLeak_1yhro1j": {
+  "SilverPalaceLeak_1yhz2fd": {
     "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1yhro1j/silver_palace_predownload_is_now_live/",
-    "message_id": "1580673128344981706",
-    "delivered_at": 1796932238,
-    "published_ts": 1796931876,
+    "path": "/r/SilverPalaceLeak/comments/1yhz2fd/silver_palace_pc_predownload_is_now_out/",
+    "message_id": "1580758682126393484",
+    "delivered_at": 1796952636,
+    "published_ts": 1796952069,
     "payload": {
       "flags": 32768,
       "components": [
@@ -120,7 +120,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Silver Palace Pre-Download is now live](https://www.reddit.com/r/SilverPalaceLeak/comments/1yhro1j/silver_palace_predownload_is_now_live/)\n*by OkEscape3972 in r/SilverPalaceLeak*"
+              "content": "### [Silver Palace PC Pre-Download is now out](https://www.reddit.com/r/SilverPalaceLeak/comments/1yhz2fd/silver_palace_pc_predownload_is_now_out/)\n*by AnnualEmbarrassed176 in r/SilverPalaceLeak*\n*\ud83d\udd01 Crosspost of [SilverPalace](https://www.reddit.com/r/SilverPalace/comments/1yhz1sp/silver_palace_pc_predownload_is_now_out/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "With it's own standalone launcher, 41.66GB"
             },
             {
               "type": 14,
@@ -132,14 +136,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/rt8sbic1ds6i1.jpeg"
+                    "url": "https://i.redd.it/scan4hxi0u6i1.png"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 7   \u2022   \ud83d\udd50 <t:1796931876:f>"
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1796952069:f>"
             },
             {
               "type": 14,
@@ -153,7 +157,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yhro1j/silver_palace_predownload_is_now_live/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yhz2fd/silver_palace_pc_predownload_is_now_out/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
