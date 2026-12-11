@@ -204,476 +204,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "HonkaiStarRail_leaks_1yianaw": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yianaw/innominate_negative_berta_iii/",
-    "message_id": "1580934818349195315",
-    "delivered_at": 1796994630,
-    "published_ts": 1796993145,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Innominate Negative | Berta III](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yianaw/innominate_negative_berta_iii/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "A genius-in-waiting shall offer a generous treat of sweets. Welcome to Terra Innominata.\n\n[Source](https://x.com/honkaistarrail/status/2131369659987370417)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/mqqynox7fx6i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1796993145:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yianaw/innominate_negative_berta_iii/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "HonkaiStarRail_leaks_1yiaqq8": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yiaqq8/innominate_negative_obsidian/",
-    "message_id": "1580934836732952630",
-    "delivered_at": 1796994630,
-    "published_ts": 1796993448,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Innominate Negative | Obsidian](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiaqq8/innominate_negative_obsidian/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "A haughty sanguivore shall sip upon the greed of all living beings. Welcome to Terra Innominata.\n\n[Source](https://x.com/honkaistarrail/status/2131370919499059491)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/539sikd4gx6i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 38   \u2022   \ud83d\udd50 <t:1796993448:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiaqq8/innominate_negative_obsidian/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "HonkaiStarRail_leaks_1yiau23": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yiau23/innominate_negative_xuan_quan/",
-    "message_id": "1580934849529905183",
-    "delivered_at": 1796994630,
-    "published_ts": 1796993740,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Innominate Negative | Xuan Quan](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiau23/innominate_negative_xuan_quan/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "The Vidyadhara General shall stir the Myriads that encompass all things. Welcome to Terra Innominata.\n\n[Source](https://x.com/honkaistarrail/status/2131372174837440819)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/plh5z8lzgx6i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 14 \ud83d\udc4d 40   \u2022   \ud83d\udd50 <t:1796993740:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiau23/innominate_negative_xuan_quan/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "HonkaiStarRail_leaks_1yiaxml": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yiaxml/innominate_negative_kafka/",
-    "message_id": "1580934862897152092",
-    "delivered_at": 1796994630,
-    "published_ts": 1796994041,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Innominate Negative | Kafka](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiaxml/innominate_negative_kafka/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "An anonymous old friend shall pluck the fruit of a wish. Welcome to Terra Innominata.\n\n[Source](https://x.com/honkaistarrail/status/2131373434378629435)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/igefsogvhx6i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 39   \u2022   \ud83d\udd50 <t:1796994041:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yiaxml/innominate_negative_kafka/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "HonkaiStarRail_leaks_1yib1fd": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yib1fd/innominate_negative_firefly/",
-    "message_id": "1580934877682077859",
-    "delivered_at": 1796994630,
-    "published_ts": 1796994339,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Innominate Negative | Firefly](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yib1fd/innominate_negative_firefly/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "The girl who flies to the flames will once again ignite the long night. Welcome to Terra Innominata.\n\n[Source](https://x.com/honkaistarrail/status/2131374694024503350)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/qmkfr0srix6i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 17   \u2022   \ud83d\udd50 <t:1796994339:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yib1fd/innominate_negative_firefly/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "HonkaiStarRail_leaks_1yibf7y": {
     "subreddit": "HonkaiStarRail_leaks",
     "path": "/r/HonkaiStarRail_leaks/comments/1yibf7y/you_can_choose_the_gender_for_the_limited_5_star/",
@@ -2486,6 +2016,196 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yiilpx/lucielle_banner_art_l2d_via_gamedata_leaks/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "WutheringWavesLeaks_1yiiwk6": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1yiiwk6/40_new_update_highlight_various_arts_assets_via/",
+    "message_id": "1581017899018223699",
+    "delivered_at": 1797014427,
+    "published_ts": 1797014213,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [4.0 New Update Highlight various arts & assets via hiragara](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yiiwk6/40_new_update_highlight_various_arts_assets_via/)\n*by PriscentSnow in r/WutheringWavesLeaks*\n*\ud83d\udd01 Crosspost of [r/WutheringWavesLeaks](https://www.reddit.com/r/WutheringWavesLeaks/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "by u/PriscentSnow \u00b7 4.0 New Update Highlight various arts & assets via hiragara"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.0.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.1.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.2.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.3.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.4.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.5.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.6.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.7.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.8.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.9.source"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.10.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.11.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.12.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.13.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.14.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.15.source"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://embedez.com/api/v2/redirect/search_6b1c43a165ed8741f28834ac?path=content.media.16.source"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1797014213:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yiiwk6/40_new_update_highlight_various_arts_assets_via/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
