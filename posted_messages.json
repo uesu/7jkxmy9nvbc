@@ -204,121 +204,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "HonkaiStarRail_leaks_1yi92cu": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yi92cu/honkai_star_rail_version_48_traveler_from_the/",
-    "message_id": "1580907139252355075",
-    "delivered_at": 1796988030,
-    "published_ts": 1796987708,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Honkai: Star Rail Version 4.8 \"Traveler from the Film Reel\" Special Program Livestream Megathread](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yi92cu/honkai_star_rail_version_48_traveler_from_the/)\n*by kalinaanother in r/HonkaiStarRail_leaks*"
-            },
-            {
-              "type": 10,
-              "content": "[>>EN Livestream(Youtube)<<](https://www.youtube.com/live/6turusoT2lU)\n\n[>>EN Livestream(Twitch)<<](https://www.twitch.tv/honkaistarrail)\n\n[>>CN Livestream (Youtube)<<](https://www.youtube.com/live/AaW6XK_tETg?si=1mRgYUuMXRlxf3rz)\n\n[>>JP Livestream<<](https://www.youtube.com/live/HUY13CP6sgw?si=8p1JFDHHizQRKUXY)\n\n[>>KR Livestream<<](https://www.youtube.com/live/icurj1hV2gA?si=RFOYZX9HhSQ0fqJ0)\n\nLivestream Codes:\n\nRedeemable here or in game > Phone Menu > click \u201c\u2026\u201d (to the right of the character pfp) > Redemption Code\n\nCODE 1: [HT4DV8SBYFTB](https://hsr.hoyoverse.com/gift?code=HT4DV8SBYFTB)\n\nCODE 2: [7SLDDQTSZESF](https://hsr.hoyoverse.com/gift?code=7SLDDQTSZESF)\n\nCODE 3:[4A5DU8BBHXT3](https://hsr.hoyoverse.com/gift?code=4A5DU8BBHXT3)"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.ytimg.com/vi/6turusoT2lU/maxresdefault.jpg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 124 \ud83d\udc4d 46   \u2022   \ud83d\udd50 <t:1796987708:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yi92cu/honkai_star_rail_version_48_traveler_from_the/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "YouTube",
-                  "url": "https://www.youtube.com/live/6turusoT2lU",
-                  "emoji": {
-                    "id": "1483083423290490891",
-                    "name": "starwardspark3",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 3,
-    "extra_message_ids": [
-      "1580907154137813034"
-    ],
-    "youtube_message_id": "1580907154137813034",
-    "message_ids": [
-      "1580907139252355075"
-    ],
-    "continuations": [],
-    "last_checked": 1796995235.2550256,
-    "edited_at": 1796995235.2618282
-  },
   "HonkaiStarRail_leaks_1yi9p6r": {
     "subreddit": "HonkaiStarRail_leaks",
     "path": "/r/HonkaiStarRail_leaks/comments/1yi9p6r/new_in_store_v48_traveler_from_the_film_reel/",
@@ -1988,12 +1873,12 @@
     "retracted_at": 1796995831,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "WutheringWavesLeaks_1yi9478": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yi9478/40_amethyst_reveal/",
-    "message_id": "1580907169719779340",
-    "delivered_at": 1796988030,
-    "published_ts": 1796987887,
+  "SilverPalaceLeak_1yig09a": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1yig09a/is_this_game_f2p_friendly/",
+    "message_id": "1580990181387804673",
+    "delivered_at": 1797007829,
+    "published_ts": 1797007263,
     "payload": {
       "flags": 32768,
       "components": [
@@ -2003,36 +1888,15 @@
           "components": [
             {
               "type": 10,
-              "content": "### [4.0 | Amethyst Reveal](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yi9478/40_amethyst_reveal/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/mf7zvgfjzw6i1.png"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/6z79jjfjzw6i1.png"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/vsqtrefjzw6i1.jpeg"
-                  }
-                }
-              ]
+              "content": "### [Is this game F2P friendly](https://www.reddit.com/r/SilverPalaceLeak/comments/1yig09a/is_this_game_f2p_friendly/)\n*by HarlequinnFK in r/SilverPalaceLeak*"
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 32   \u2022   \ud83d\udd50 <t:1796987887:f>"
+              "content": "Currently, I play Zenless Zone Zero and Neverness to Everness, and this will be the third game that I'll play. Both of these games are actually pretty F2P-friendly, but will Silver Palace be the same, or will they be stingy? If so, I'm thinking of skipping the game."
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1797007263:f>"
             },
             {
               "type": 14,
@@ -2046,7 +1910,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yi9478/40_amethyst_reveal/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yig09a/is_this_game_f2p_friendly/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
