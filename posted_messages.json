@@ -180,12 +180,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "NTELeaks_1yj0dfo": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yj0dfo/nte_version_20_an_m4a1_model_has_been_added_to/",
-    "message_id": "1581249430613663855",
-    "delivered_at": 1797069639,
-    "published_ts": 1797069168,
+  "HonkaiStarRail_leaks_1yj2cic": {
+    "subreddit": "HonkaiStarRail_leaks",
+    "path": "/r/HonkaiStarRail_leaks/comments/1yj2cic/is_it_possible_that_in_version_5057_mr_reca_it/",
+    "message_id": "1581332465501339810",
+    "delivered_at": 1797089436,
+    "published_ts": 1797076922,
     "payload": {
       "flags": 32768,
       "components": [
@@ -195,11 +195,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [NTE Version 2.0 : An M4A1 model has been added to the weapon database.](https://www.reddit.com/r/NTELeaks/comments/1yj0dfo/nte_version_20_an_m4a1_model_has_been_added_to/)\n*by Gloomy_Pomegranate25 in r/NTELeaks*"
+              "content": "### [Is it possible that in version 5.0\u20135.7, Mr. Reca, it will be playable in the future?](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yj2cic/is_it_possible_that_in_version_5057_mr_reca_it/)\n*by Silent-Bite-9236 in r/HonkaiStarRail_leaks*"
             },
             {
               "type": 10,
-              "content": "The \"Firearms System\" has entered the testing phase, and the shooting gameplay and shooting system have been entrusted to a professional outsourced team for development."
+              "content": "HHmmm\u200b"
             },
             {
               "type": 14,
@@ -211,14 +211,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/kwhhaei7p37i1.jpeg"
+                    "url": "https://i.redd.it/z61zbl02b47i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 12   \u2022   \ud83d\udd50 <t:1797069168:f>"
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1797076922:f>"
             },
             {
               "type": 14,
@@ -232,7 +232,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yj0dfo/nte_version_20_an_m4a1_model_has_been_added_to/",
+                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yj2cic/is_it_possible_that_in_version_5057_mr_reca_it/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
