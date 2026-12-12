@@ -489,12 +489,12 @@
     "retracted_at": 1797094229,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "WutheringWavesLeaks_1yj1r25": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yj1r25/new_federation_news_flash_resonance_limiter_from/",
-    "message_id": "1581272110146392066",
-    "delivered_at": 1797075042,
-    "published_ts": 1797074673,
+  "SilverPalaceLeak_1yj887v": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1yj887v/silver_palace_events/",
+    "message_id": "1581355136268107900",
+    "delivered_at": 1797094840,
+    "published_ts": 1797094480,
     "payload": {
       "flags": 32768,
       "components": [
@@ -504,11 +504,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [New Federation News Flash | Resonance Limiter: From Conflicts to Unity](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yj1r25/new_federation_news_flash_resonance_limiter_from/)\n*by Ambitious_Purpose505 in r/WutheringWavesLeaks*"
+              "content": "### [Silver palace events](https://www.reddit.com/r/SilverPalaceLeak/comments/1yj887v/silver_palace_events/)\n*by Temporary-Initial-71 in r/SilverPalaceLeak*"
             },
             {
               "type": 10,
-              "content": "Without a doubt, the Resonance Limiter will pave the way to greater harmony\u2014a tomorrow that is truly shared by all.\n\nWuthering Waves: Embers of the Everbright\u2014Chapter of the Year is set to launch on December 22nd (UTC+8)."
+              "content": "Not able to select rewards when I tap on claim rewards\n\nDid I somehow already claim it by mistake when I drew the first 3 times and selected something\n\nOr what should I be doing now ?"
             },
             {
               "type": 14,
@@ -520,14 +520,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fdi0zhh3m547i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fdi0zhh3m547i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
+                    "url": "https://i.redd.it/qniwg40js57i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 19   \u2022   \ud83d\udd50 <t:1797074673:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1797094480:f>"
             },
             {
               "type": 14,
@@ -541,7 +541,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yj1r25/new_federation_news_flash_resonance_limiter_from/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yj887v/silver_palace_events/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
