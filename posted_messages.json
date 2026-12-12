@@ -5120,12 +5120,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "NTELeaks_1yj9gid": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yj9gid/v16_icons/",
-    "message_id": "1581370236907556877",
-    "delivered_at": 1797098441,
-    "published_ts": 1797097739,
+  "Genshin_Impact_Leaks_1yjgt7e": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjgt7e/74_alt_anastasya_render_via_hiragara/",
+    "message_id": "1581455748179959869",
+    "delivered_at": 1797118829,
+    "published_ts": 1797118469,
     "payload": {
       "flags": 32768,
       "components": [
@@ -5135,11 +5135,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [V1.6 Icons](https://www.reddit.com/r/NTELeaks/comments/1yj9gid/v16_icons/)\n*by Wandering_Panda28 in r/NTELeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Source: Seele\n\nNote we currently don\u2019t have Nitsa\u2019s"
+              "content": "### [[7.4] Alt Anastasya render via hiragara](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjgt7e/74_alt_anastasya_render_via_hiragara/)\n*by 99cent-tea in r/Genshin_Impact_Leaks*"
             },
             {
               "type": 14,
@@ -5151,24 +5147,15 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/q3ahbaf8267i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/lcmr4df8267i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/dz0a5af8267i1.jpeg"
-                  }
+                    "url": "https://i.redd.it/zlmwumaur77i1.png"
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1797097739:f>"
+              "content": "-# \ud83d\udcac 26 \ud83d\udc4d 73   \u2022   \ud83d\udd50 <t:1797118469:f>"
             },
             {
               "type": 14,
@@ -5182,7 +5169,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yj9gid/v16_icons/",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjgt7e/74_alt_anastasya_render_via_hiragara/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
