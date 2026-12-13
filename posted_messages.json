@@ -11,215 +11,6 @@
     "retracted_at": 1797112227,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "Genshin_Impact_Leaks_1yjeb1q": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjeb1q/74_lantern_rite_ui_assets_via_kazusa/",
-    "message_id": "1581425525745000549",
-    "delivered_at": 1797111623,
-    "published_ts": 1797111025,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [7.4 Lantern Rite UI assets via Kazusa](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjeb1q/74_lantern_rite_ui_assets_via_kazusa/)\n*by 707-exe in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/qcwfyzlq577i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/rxgqo3mq577i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/1bzb3zlq577i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/gz2cz1mq577i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 123   \u2022   \ud83d\udd50 <t:1797111025:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjeb1q/74_lantern_rite_ui_assets_via_kazusa/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yjebhp": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjebhp/design_on_a_new_character_via_hiragara/",
-    "message_id": "1581425542836781138",
-    "delivered_at": 1797111623,
-    "published_ts": 1797111059,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Design on a new character via hiragara](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjebhp/design_on_a_new_character_via_hiragara/)\n*by IS_Mythix in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 10,
-              "content": "Avatar\\_Male\\_Bow\\_Ennaios"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/mk8zc39u577i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 121 \ud83d\udc4d 503   \u2022   \ud83d\udd50 <t:1797111059:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjebhp/design_on_a_new_character_via_hiragara/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 2,
-    "message_ids": [
-      "1581425542836781138"
-    ],
-    "continuations": [],
-    "last_checked": 1797113429.9711616,
-    "edited_at": 1797113429.977698
-  },
   "Genshin_Impact_Leaks_1yjebs0": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1yjebs0/new_playable_character_via_hiragara/",
@@ -243,107 +34,6 @@
     "retracted": true,
     "retracted_at": 1797113426,
     "retracted_reason": "removed by Reddit (moderator)"
-  },
-  "Genshin_Impact_Leaks_1yjeepc": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjeepc/alt_anastasya_model_via_hiragara/",
-    "message_id": "1581425585488662531",
-    "delivered_at": 1797111623,
-    "published_ts": 1797111325,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Alt Anastasya model via Hiragara](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjeepc/alt_anastasya_model_via_hiragara/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/x0bthdmm677i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ku6e8emm677i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 138 \ud83d\udc4d 1016   \u2022   \ud83d\udd50 <t:1797111325:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjeepc/alt_anastasya_model_via_hiragara/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 2,
-    "message_ids": [
-      "1581425585488662531"
-    ],
-    "continuations": [],
-    "last_checked": 1797129632.6284747,
-    "edited_at": 1797129632.6347337
   },
   "Genshin_Impact_Leaks_1yjekcm": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -1828,6 +1518,109 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjk01v/73_archon_quest_related_image_story_spoilers_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjknvt": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjknvt/74_additional_ennaios_assets_via_blednaya/",
+    "message_id": "1581508623454969937",
+    "delivered_at": 1797131435,
+    "published_ts": 1797130783,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[7.4] Additional Ennaios assets via blednaya](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjknvt/74_additional_ennaios_assets_via_blednaya/)\n*by 99cent-tea in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/l5m5go3fs87i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/xykvvsffs87i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/nnctkypfs87i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 29 \ud83d\udc4d 88   \u2022   \ud83d\udd50 <t:1797130783:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjknvt/74_additional_ennaios_assets_via_blednaya/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
