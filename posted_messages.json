@@ -3711,7 +3711,7 @@
             },
             {
               "type": 10,
-              "content": "Read desc for yap.\nBuff used - \u2022 When a Support specialty Agent's attack hits an enemy, it reduces the enemy's **DEF** by **20%** for **20s**. Repeated triggers reset the duration.\n\u2022 After an **Attack specialty** Agent uses an **EX Special Attack** or **Ultimate**, their **ATK** **increases by 25%** and **CRIT DMG** **increases by 40%** for **30s**. Repeated triggers reset the duration."
+              "content": "(3.5.2)Full M6W5 Eve Dia Cecilia vs 193 mill Pompey (60s) and 531 mill Adversity Truvia (2:55 kill) (dont know where my title went but aight ig\u270c\ufe0f)\nRead desc for yap.\nBuff used - \u2022 When a Support specialty Agent's attack hits an enemy, it reduces the enemy's **DEF** by **20%** for **20s**. Repeated triggers reset the duration.\n\u2022 After an **Attack specialty** Agent uses an **EX Special Attack** or **Ultimate**, their **ATK** **increases by 25%** and **CRIT DMG** **increases by 40%** for **30s**. Repeated triggers reset the duration."
             },
             {
               "type": 14,
@@ -3730,7 +3730,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1797178702:f>"
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 14   \u2022   \ud83d\udd50 <t:1797178702:f>"
             },
             {
               "type": 14,
@@ -3795,10 +3795,16 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1,
+    "relay_revision": 2,
     "extra_message_ids": [
       "1581707433741652050"
     ],
-    "youtube_message_id": "1581707433741652050"
+    "youtube_message_id": "1581707433741652050",
+    "message_ids": [
+      "1581707430042148865"
+    ],
+    "continuations": [],
+    "last_checked": 1797179434.5323515,
+    "edited_at": 1797179434.5376973
   }
 }
