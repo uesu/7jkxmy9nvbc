@@ -4934,12 +4934,12 @@
     "last_checked": 1797120633.4839907,
     "edited_at": 1797120633.4981537
   },
-  "WutheringWavesLeaks_1yjaorh": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yjaorh/40_strider_mech_render_via_hiragara/",
-    "message_id": "1581382755349172358",
-    "delivered_at": 1797101426,
-    "published_ts": 1797101003,
+  "SilverPalaceLeak_1yjhmc2": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1yjhmc2/no_dedicated_currency_to_pull_on_weapon_banners/",
+    "message_id": "1581465813829943428",
+    "delivered_at": 1797121228,
+    "published_ts": 1797120712,
     "payload": {
       "flags": 32768,
       "components": [
@@ -4949,26 +4949,15 @@
           "components": [
             {
               "type": 10,
-              "content": "### [4.0 - Strider mech render via hiragara](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjaorh/40_strider_mech_render_via_hiragara/)\n*by PriscentSnow in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/cj3jtsevb67i1.png"
-                  }
-                }
-              ]
+              "content": "### [No dedicated currency to pull on weapon banners anymore?](https://www.reddit.com/r/SilverPalaceLeak/comments/1yjhmc2/no_dedicated_currency_to_pull_on_weapon_banners/)\n*by Dependent-Day2751 in r/SilverPalaceLeak*"
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 6   \u2022   \ud83d\udd50 <t:1797101003:f>"
+              "content": "In the latest live streams and reveals there was zero mention or image of the yellow shots, the ones used for weapon banners in previous leaks. Did they completely remove it ?"
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1797120712:f>"
             },
             {
               "type": 14,
@@ -4982,7 +4971,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjaorh/40_strider_mech_render_via_hiragara/",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1yjhmc2/no_dedicated_currency_to_pull_on_weapon_banners/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
