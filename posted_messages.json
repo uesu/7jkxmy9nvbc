@@ -2668,96 +2668,11 @@
     "message_id": "1581606762195325089",
     "delivered_at": 1797154826,
     "published_ts": 1797154398,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [[7.3] World Boss form via hiragara](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjr4ky/73_world_boss_form_via_hiragara/)\n*by 99cent-tea in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/04izqfznqa7i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/yyu10ffoqa7i1.png"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 45   \u2022   \ud83d\udd50 <t:1797154398:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjr4ky/73_world_boss_form_via_hiragara/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797156630,
+    "retracted_reason": "deleted by author or Reddit"
   },
   "Genshin_Impact_Leaks_1yjr6bc": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -2953,24 +2868,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "SilverPalaceLeak_1yjhmc2": {
-    "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1yjhmc2/no_dedicated_currency_to_pull_on_weapon_banners/",
-    "message_id": "1581465813829943428",
-    "delivered_at": 1797121228,
-    "published_ts": 1797120712,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1797139233,
-    "retracted_reason": "removed by Reddit (moderator)"
-  },
-  "WutheringWavesLeaks_1yjmc10": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/",
-    "message_id": "1581531236994654371",
-    "delivered_at": 1797136827,
-    "published_ts": 1797136498,
+  "Genshin_Impact_Leaks_1yjri2w": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjri2w/anastasyas_cs_and_about_lines_via_gachabase/",
+    "message_id": "1581614305382768724",
+    "delivered_at": 1797156630,
+    "published_ts": 1797155923,
     "payload": {
       "flags": 32768,
       "components": [
@@ -2980,11 +2883,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Anna and Lucielle fullscreen splash art (transparent background) via New Update Highlight](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/)\n*by NathLWX in r/WutheringWavesLeaks*"
+              "content": "### [Anastasya's CS and About Lines via Gachabase](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjri2w/anastasyas_cs_and_about_lines_via_gachabase/)\n*by the-roast in r/Genshin_Impact_Leaks*"
             },
             {
               "type": 10,
-              "content": "Kinda late, but here's the fullscreen splash art of Anna and Lucielle if you need it. The other ones posted are animated but zoomed in/cropped.\n\nConverted from Spine (the live2d technology Kuro used) using ww-rm's SpineViewer on GitHub.\n\nIn case Reddit compressed the pics, they are are also available in the (new) wiki: https://wutheringwaves.wiki.gg/images/Anna_Splash_Art.png\nhttps://wutheringwaves.wiki.gg/images/Lucielle_Splash_Art.png"
+              "content": "||its 4 am and all of these notifications riled me||"
             },
             {
               "type": 14,
@@ -2996,19 +2899,63 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/vt3o6kvt897i1.png"
-                  }
+                    "url": "https://i.redd.it/qso9vc6tta7i1.png"
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
-                    "url": "https://i.redd.it/spdn95iu897i1.png"
-                  }
+                    "url": "https://i.redd.it/slhfr5txta7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/h3njwp1zta7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/5mjg3k23ua7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/voscnuv9ua7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/y2m7bkliua7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/gpsdyswrua7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/awqmogfuua7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/p2mua8svua7i1.png"
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 16   \u2022   \ud83d\udd50 <t:1797136498:f>"
+              "content": "-# \ud83d\udcac 35 \ud83d\udc4d 41   \u2022   \ud83d\udd50 <t:1797155923:f>"
             },
             {
               "type": 14,
@@ -3022,7 +2969,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yjmc10/anna_and_lucielle_fullscreen_splash_art/",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjri2w/anastasyas_cs_and_about_lines_via_gachabase/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -3063,5 +3010,279 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjrlbv": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjrlbv/danicas_cs_and_about_lines_via_gachabase/",
+    "message_id": "1581614328568873004",
+    "delivered_at": 1797156630,
+    "published_ts": 1797156255,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Danica's CS and About Lines via Gachabase](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjrlbv/danicas_cs_and_about_lines_via_gachabase/)\n*by the-roast in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/8tih44shva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/rpm84mkjva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2axb8ppkva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/au7cfiylva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/nkran5tmva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/clustdbova7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/w7wc418pva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/y1sjgyhtva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/6tbdt7qxva7i1.png"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/w67mcy3zva7i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/qryhg6k7wa7i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 15   \u2022   \ud83d\udd50 <t:1797156255:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjrlbv/danicas_cs_and_about_lines_via_gachabase/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjrmk2": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjrmk2/gi_74_madame_ping_qingping_materials_via_gachabase/",
+    "message_id": "1581614342326067354",
+    "delivered_at": 1797156630,
+    "published_ts": 1797156392,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[GI 7.4] Madame Ping & Qingping Materials via GachaBase](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjrmk2/gi_74_madame_ping_qingping_materials_via_gachabase/)\n*by Initial-King6096 in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/8u4h48umwa7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/516dce0nwa7i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 18 \ud83d\udc4d 55   \u2022   \ud83d\udd50 <t:1797156392:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjrmk2/gi_74_madame_ping_qingping_materials_via_gachabase/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1yjhmc2": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1yjhmc2/no_dedicated_currency_to_pull_on_weapon_banners/",
+    "message_id": "1581465813829943428",
+    "delivered_at": 1797121228,
+    "published_ts": 1797120712,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797139233,
+    "retracted_reason": "removed by Reddit (moderator)"
   }
 }
