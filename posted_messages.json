@@ -4282,100 +4282,11 @@
     "message_id": "1581629408144400425",
     "delivered_at": 1797160233,
     "published_ts": 1797159488,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Madame Ping and Qingping pre-farm (7.4 beta)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjse84/madame_ping_and_qingping_prefarm_74_beta/)\n*by Blayne16_ in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 10,
-              "content": "||Ok I know it's super early but I'm way too hyped for Madame Ping lol. Checked the mats and you can already farm everything for Qingping, and most of Madame Ping's too, only a couple of her mats aren't in the game yet.\n\nMade pre-farm cards for both, full amounts on my genshin planner site if anyone wants them: https://teyvin.app/characters||"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/30l0cwhu5b7i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/vxu72whu5b7i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 7 \ud83d\udc4d 64   \u2022   \ud83d\udd50 <t:1797159488:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjse84/madame_ping_and_qingping_prefarm_74_beta/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797162028,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "Genshin_Impact_Leaks_1yjsgvh": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -4696,6 +4607,470 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjstm9/gi_74_pingmo_burst_animation_not_finished_via/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjswbx": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjswbx/74_world_quest_related_things_from_seele_more/",
+    "message_id": "1581636938069319701",
+    "delivered_at": 1797162028,
+    "published_ts": 1797161386,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [7.4 World Quest related things from Seele ( more accurate translation in comments)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjswbx/74_world_quest_related_things_from_seele_more/)\n*by AsleepBrilliant8939 in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/dhjgfvbhbb7i1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/w9kvqxghbb7i1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/z0mm3okhbb7i1.jpeg"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 15 \ud83d\udc4d 33   \u2022   \ud83d\udd50 <t:1797161386:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjswbx/74_world_quest_related_things_from_seele_more/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjsweq": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjsweq/gi_73_weekly_boss_materials_description_via_uncle/",
+    "message_id": "1581636955240669265",
+    "delivered_at": 1797162028,
+    "published_ts": 1797161394,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[GI 7.3] Weekly boss materials Description via Uncle Stellar](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjsweq/gi_73_weekly_boss_materials_description_via_uncle/)\n*by Competitive_West3727 in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/rzgvd7chbb7i1.png"
+                  },
+                  "spoiler": true
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 6 \ud83d\udc4d 45   \u2022   \ud83d\udd50 <t:1797161394:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjsweq/gi_73_weekly_boss_materials_description_via_uncle/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjsy18": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjsy18/gi_74_qingping_skill_animation_via_seele/",
+    "message_id": "1581636967563661463",
+    "delivered_at": 1797162028,
+    "published_ts": 1797161563,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[GI 7.4] Qingping Skill Animation via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjsy18/gi_74_qingping_skill_animation_via_seele/)\n*by UncleDaWei in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://v.redd.it/9rpzkwpzbb7i1/CMAF_720.mp4?source=fallback"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 21 \ud83d\udc4d 86   \u2022   \ud83d\udd50 <t:1797161563:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjsy18/gi_74_qingping_skill_animation_via_seele/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjt0rf": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjt0rf/gi_74_qingping_burst_animation_via_seele/",
+    "message_id": "1581636981811581010",
+    "delivered_at": 1797162028,
+    "published_ts": 1797161843,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[GI 7.4] Qingping Burst Animation via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjt0rf/gi_74_qingping_burst_animation_via_seele/)\n*by UncleDaWei in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://v.redd.it/kgzwso7ucb7i1/CMAF_720.mp4?source=fallback"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 9 \ud83d\udc4d 43   \u2022   \ud83d\udd50 <t:1797161843:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjt0rf/gi_74_qingping_burst_animation_via_seele/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjt1cj": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjt1cj/gi_74_qingping_fall_attack_animation_via_seele/",
+    "message_id": "1581636993933123605",
+    "delivered_at": 1797162028,
+    "published_ts": 1797161903,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [[GI 7.4] Qingping Fall Attack Animation via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjt1cj/gi_74_qingping_fall_attack_animation_via_seele/)\n*by UncleDaWei in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://v.redd.it/xi0adhh0db7i1/CMAF_720.mp4?source=fallback"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 14   \u2022   \ud83d\udd50 <t:1797161903:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjt1cj/gi_74_qingping_fall_attack_animation_via_seele/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
