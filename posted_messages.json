@@ -192,36 +192,12 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Genshin_Impact_Leaks_1yjqzg9": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjqzg9/about_traveller_outfit_story_changes_via_gachabase/",
-    "message_id": "1581604293323006012",
-    "delivered_at": 1797154235,
-    "published_ts": 1797153825,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1797154826,
-    "retracted_reason": "deleted by author or Reddit"
-  },
-  "Genshin_Impact_Leaks_1yjr4ky": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjr4ky/73_world_boss_form_via_hiragara/",
-    "message_id": "1581606762195325089",
-    "delivered_at": 1797154826,
-    "published_ts": 1797154398,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1797156630,
-    "retracted_reason": "deleted by author or Reddit"
-  },
-  "Genshin_Impact_Leaks_1yjr6bc": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjr6bc/tsaritsa_about_heavenly_principles_via_gachabase/",
-    "message_id": "1581606786950234132",
-    "delivered_at": 1797154826,
-    "published_ts": 1797154597,
+  "AnantaLeaks_1yjww1w": {
+    "subreddit": "AnantaLeaks",
+    "path": "/r/AnantaLeaks/comments/1yjww1w/characters_alignment_economic_status/",
+    "message_id": "1581689800719736914",
+    "delivered_at": 1797174631,
+    "published_ts": 1797174085,
     "payload": {
       "flags": 32768,
       "components": [
@@ -231,7 +207,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [tsaritsa about heavenly principles via gachabase](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjr6bc/tsaritsa_about_heavenly_principles_via_gachabase/)\n*by Antique-Substance-94 in r/Genshin_Impact_Leaks*"
+              "content": "### [Character\u2019s Alignment & Economic Status](https://www.reddit.com/r/AnantaLeaks/comments/1yjww1w/characters_alignment_economic_status/)\n*by Old_Reindeer_3337 in r/AnantaLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "The same posts as the previous one, but translated into English. Names & Status aren\u2019t official yet and may subject to change. And these are not all the playable characters, some previously leak characters info doesn\u2019t appeared here\n\nThe AI Disposition/Alignment here describes their gameplay behavior tag rather than their personality description.\n\nIn the chart's Korean language (\uac8c\uc784 \ub0b4\ubd80 \ubd84\ub958\uac12\uc774\uba70 \uc815\uc2dd \uc124\uc815\uacfc \ub2e4\ub97c \uc218 \uc788\uc74c \u2014 \"Internal game classification values; may differ from official lore\"), AI \uc131\ud5a5 (AI Disposition / Tendency) dictates how the character's AI acts on its own in the open world when you aren't directly controlling them:\n\n\u2022 **Heroic** : Likely to step in during street emergencies, fight crime/Chaos events, or assist civilians/allies on their own.\n\n\u2022 **Proactive** : Extroverted, energetic, or initiative-taking\u2014more likely to engage in activities, start interactions, or jump into situations actively.\n\n\u2022 **Neutral** : Keeps to their own business or reacts pragmatically depending on the situation rather than seeking trouble or playing hero.\n\n\u2022 **Passive** : Reserved or laid-back\u2014avoids unnecessary conflict and keeps a low profile.\n\n\u2022 **Timid** : Easily startled or cautious\u2014likely to flee, hide, or avoid danger when chaos breaks out nearby.\n\nSo while it aligns closely with their core personality, its main purpose in the client data is telling the game engine how each character should behave autonomously as an NPC in Nova City.\n\nAs for Economic Status, though I\u2019m not sure what is it for, it\u2019s probably on how each character exists and operates in Nova City when you switch to them (or pass them on the street), based on Gemini\u2019s assumptions:\n\n\u2022 **Separate Wallets, Vehicles, and Living Spaces**: In ANANTA, playable characters maintain their own distinct civilian lives, jobs, outfits, vehicles, and homes. Just like switching between Franklin, Michael, and Trevor in GTA V, a Wealthy character like Rin, Dila, or Hendrick is positioned to have higher personal funds, upscale housing, and luxury vehicles, whereas an Impoverished character like Taffy starts out hustling delivery shifts for Blue Cat Logistics just to make ends meet.\n\n\u2022 **Job & Side-Hustle Incentives**: ANANTA ties character progression to their civilian jobs\u2014such as Taffy leveling up by completing deliveries or Richie by doing patrol work. Characters in lower economic tiers may have more hustle/odd-job side missions focused on earning cash, whereas Well-off or Wealthy characters might unlock business, investment, or VIP-access quests.\n\nSource : https://arca.live/b/projectmugen/191538025"
             },
             {
               "type": 14,
@@ -243,15 +223,19 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/gfbymlg7ra7i1.png"
-                  },
-                  "spoiler": true
+                    "url": "https://i.redd.it/ptswqtz8dc7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/lqjqiuz8dc7i1.jpeg"
+                  }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 14 \ud83d\udc4d 17   \u2022   \ud83d\udd50 <t:1797154597:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1797174085:f>"
             },
             {
               "type": 14,
@@ -265,7 +249,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjr6bc/tsaritsa_about_heavenly_principles_via_gachabase/",
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1yjww1w/characters_alignment_economic_status/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -306,6 +290,18 @@
     },
     "relay_auto_edit": true,
     "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjr4ky": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjr4ky/73_world_boss_form_via_hiragara/",
+    "message_id": "1581606762195325089",
+    "delivered_at": 1797154826,
+    "published_ts": 1797154398,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797156630,
+    "retracted_reason": "deleted by author or Reddit"
   },
   "Genshin_Impact_Leaks_1yjr900": {
     "subreddit": "Genshin_Impact_Leaks",
