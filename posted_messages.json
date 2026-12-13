@@ -192,413 +192,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Genshin_Impact_Leaks_1yjpp5e": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjpp5e/v7350_rev_49994921_update_via_gachabase/",
-    "delivered_at": 1797149429,
-    "published_ts": 1797148730,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [v7.3.50 Rev. 49994921 Update (via Gachabase)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjpp5e/v7350_rev_49994921_update_via_gachabase/)\n*by Gachabases in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 10,
-              "content": "Changelog: https://gi.gachabase.net/changelog/beta#v7.3.50-rev-49994921\n---\n**[Characters] Pingmo**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/characters/10000142/pingmo/beta?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/characters/10000142/pingmo/beta?lang=en))\n\n**[Characters] Qingping**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/characters/10000144/qingping/beta?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/characters/10000144/qingping/beta?lang=en))\n\n**[Characters] Ganyu**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000037/ganyu?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000037/ganyu/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000037/ganyu?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000037/ganyu/beta?lang=en))\n\n**[Characters] Hu Tao**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000046/hu-tao?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000046/hu-tao/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000046/hu-tao?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000046/hu-tao/beta?lang=en))\n\n**[Characters] Keqing**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000042/keqing?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000042/keqing/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000042/keqing?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000042/keqing/beta?lang=en))\n\n**[Characters] Xianyun**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000093/xianyun?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000093/xianyun/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000093/xianyun?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000093/xianyun/beta?lang=en))\n\n**[Characters] Xiao**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000026/xiao?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000026/xiao/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000026/xiao?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000026/xiao/beta?lang=en))\n\n**[Characters] Yanfei**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000048/yanfei?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000048/yanfei/beta?lang=chs))\n\n|- **English**: [Changes](https://gi.gachabase.net/diff/characters/10000048/yanfei?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=en) ([Full](https://gi.gachabase.net/characters/10000048/yanfei/beta?lang=en))\n\n**[Characters] Yelan**\n\n|- **Chinese**: [Changes](https://gi.gachabase.net/diff/characters/10000060/yelan?prev=beta_7.2.54_49700932&cur=beta_7.3.50_49994921&lang=chs) ([Full](https://gi.gachabase.net/characters/10000060/yelan/beta?lang=chs))"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://external-preview.redd.it/c_tXQIwNinzIbkPfQQlPEiP41eOvFiOiAs76BEh8HnU.png?auto=webp&s=34a21e7efb9585e58332e6f33d58ee97a482003a"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 39 \ud83d\udc4d 37   \u2022   \ud83d\udd50 <t:1797148730:f> \u2022 \ud83d\udcdc Page 1/2"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjpp5e/v7350_rev_49994921_update_via_gachabase/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "continuations": [],
-    "continuation_next": 1,
-    "message_ids": [
-      "1581584090954600599",
-      "1581584093538426951"
-    ],
-    "last_checked": 1797149432.594118,
-    "message_id": "1581584090954600599",
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "continuation_completed_at": 1797149432.5942378
-  },
-  "Genshin_Impact_Leaks_1yjprju": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjprju/pingmo_full_kit_via_seele/",
-    "message_id": "1581584110252720179",
-    "delivered_at": 1797149429,
-    "published_ts": 1797148947,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Pingmo full kit via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjprju/pingmo_full_kit_via_seele/)\n*by Competitive_West3727 in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/7jzbl4ifaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/sgrn03ifaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/cw50r4ifaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/d7hcg4ifaa7i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 33 \ud83d\udc4d 80   \u2022   \ud83d\udd50 <t:1797148947:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjprju/pingmo_full_kit_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yjps5j": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjps5j/qingping_full_kit_via_seele/",
-    "message_id": "1581584125327052903",
-    "delivered_at": 1797149429,
-    "published_ts": 1797149014,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Qingping full kit via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjps5j/qingping_full_kit_via_seele/)\n*by Competitive_West3727 in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/r0g2boioaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/tnt8aoioaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/k61ecpioaa7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/nrdm8pioaa7i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 47   \u2022   \ud83d\udd50 <t:1797149014:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjps5j/qingping_full_kit_via_seele/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yjptns": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yjptns/gi_74_new_weapon_stats_via_gachabase/",
-    "message_id": "1581584140200054854",
-    "delivered_at": 1797149429,
-    "published_ts": 1797149169,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [[GI 7.4] New Weapon stats via GachaBase](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjptns/gi_74_new_weapon_stats_via_gachabase/)\n*by Competitive_West3727 in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/a7iyjzn3ba7i1.png"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/g1q6d1o3ba7i1.png"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 16 \ud83d\udc4d 42   \u2022   \ud83d\udd50 <t:1797149169:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjptns/gi_74_new_weapon_stats_via_gachabase/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "Genshin_Impact_Leaks_1yjpwyp": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1yjpwyp/gi_74_ganyu_buffs_via_gachabase/",
@@ -6524,28 +6117,32 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/1u7c5hq2tb7i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/xi5tzeq2tb7i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/rs58neq2tb7i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/2vm85gq2tb7i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 22   \u2022   \ud83d\udd50 <t:1797167301:f>"
+              "content": "-# \ud83d\udcac 14 \ud83d\udc4d 125   \u2022   \ud83d\udd50 <t:1797167301:f>"
             },
             {
               "type": 14,
@@ -6599,7 +6196,13 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1581659719066591313"
+    ],
+    "continuations": [],
+    "last_checked": 1797169230.2752264,
+    "edited_at": 1797169230.2827077
   },
   "Genshin_Impact_Leaks_1yjulai": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -6831,6 +6434,106 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjupez/qingping_ingame_animations_via_kazusa/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Genshin_Impact_Leaks_1yjuym2": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1yjuym2/74_new_dishes_via_seele/",
+    "message_id": "1581667135829319727",
+    "delivered_at": 1797169226,
+    "published_ts": 1797168491,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [7.4 new dishes via Seele](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjuym2/74_new_dishes_via_seele/)\n*by Knight_Steve_ in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/5x51gd3mwb7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ovldmd3mwb7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/awt39d3mwb7i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 19 \ud83d\udc4d 98   \u2022   \ud83d\udd50 <t:1797168491:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yjuym2/74_new_dishes_via_seele/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
