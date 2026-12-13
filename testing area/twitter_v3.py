@@ -238,6 +238,10 @@ RSS_INSTANCES = [
     # the same ORIGIN as seat 9, reached through a different edge. Zero runner
     # evidence yet (seats 5+ are never probed while the head answers): TRIAL.
     "https://nitter.mizuki.st",
+    # Round 112: optional DNS/edge fallback alias suggested from Game-Express.
+    # It is not evidence of a separate backend; keep it adjacent to mizuki,
+    # and retain the existing serial first-nonempty-feed behavior.
+    "https://ruf.st",
     # Round 111 (2026-11-06): DEMOTED seat 5 -> 9 by operator direction, not
     # deleted. Game-Express run #4399 (2026-11-05 21:50 UTC, same runners)
     # measured it HTTP 502 on honkaistarrail and HTTP 429 on HonkaiNA and

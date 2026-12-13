@@ -2485,10 +2485,11 @@ _r77_x_expected = [  # Preserved for history: the r77/r78 18-member order (super
 # Round 111 (2026-11-06): OPERATOR-DIRECTED re-rank — the whole 4cuck/teapawt family (the seven
 # public instances its README lists, live on status.d420.net, explicit scraping permission) leads
 # the chain: seats 1-4 untouched, teapaw.org/teapawt.net/teapawt.org up from 7-9 to 5-7;
-# nitter.mizuki.st NEW at seat 8 (TRIAL — a second domain in front of the meowing.monster backend,
-# operator-verified bodies for honkaistarrail/HonkaiNA/Ananta_EN); nitter.meowing.monster and
-# nitter.miningtcup.me DEMOTED to 9-10 (GE run #4399: meowing 502/429 while teapawt answered),
-# not deleted; everything from seat 11 down unchanged. 18 -> 19 members, nothing deleted.
+# nitter.mizuki.st NEW at seat 8 (TRIAL — same meowing.monster backend through another edge);
+# ruf.st is an optional alias immediately behind it, not an independent-backend claim.
+# nitter.meowing.monster and nitter.miningtcup.me DEMOTED to 9-10 (GE run #4399: meowing
+# 502/429 while teapawt answered), not deleted; everything from seat 12 down unchanged.
+# 18 -> 20 members, including the ruf.st alias.
 _TEAPAWT_FAMILY = [
     "https://nitter.cf",
     "https://xitter.cf",
@@ -2500,29 +2501,26 @@ _TEAPAWT_FAMILY = [
 ]
 _r111_x_expected = _TEAPAWT_FAMILY + [
     "https://nitter.mizuki.st",
+    "https://ruf.st",
     "https://nitter.meowing.monster",
     "https://nitter.miningtcup.me",
 ] + _r77_x_expected[9:]
-check("r111 source fleet: Twitter V3 has the reviewed exact 19-member order",
+check("r112 source fleet: Twitter V3 has the reviewed exact 20-member order",
       _literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES") == _r111_x_expected,
       str(_literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES")))
 check("r111: the teapawt family (README's seven public instances) fills seats 1-7, operator pair first",
       x3.RSS_INSTANCES[:7] == _TEAPAWT_FAMILY and x3.RSS_INSTANCES[:2] == ["https://nitter.cf", "https://xitter.cf"])
-check("r111: nitter.mizuki.st is the first spare below the family (TRIAL seat 8), ahead of the "
-      "demoted pair; meowing/miningtcup keep their relative order and sit directly below it",
-      x3.RSS_INSTANCES[7:10] == ["https://nitter.mizuki.st", "https://nitter.meowing.monster",
-                                 "https://nitter.miningtcup.me"])
-check("r111: demoted, not deleted — every r77/r78 member is still present, one added, no duplicates",
+check("r112: mizuki then ruf.st alias then the demoted pair, in serial fallback order",
+      x3.RSS_INSTANCES[7:11] == ["https://nitter.mizuki.st", "https://ruf.st",
+                                 "https://nitter.meowing.monster", "https://nitter.miningtcup.me"])
+check("r112: ruf.st is an alias addition only — prior members remain, no duplicates",
       set(_r77_x_expected) < set(x3.RSS_INSTANCES)
-      and len(x3.RSS_INSTANCES) == len(set(x3.RSS_INSTANCES)) == 19
-      and x3.RSS_INSTANCES[10:] == _r77_x_expected[9:])
+      and len(x3.RSS_INSTANCES) == len(set(x3.RSS_INSTANCES)) == 20
+      and x3.RSS_INSTANCES[11:] == _r77_x_expected[9:])
 check("r111: the token mapping is untouched by the demotion",
       x3.RSS_TOKEN_ENV == {"https://nitter.miningtcup.me": "NITTER_RSS_TOKEN"})
 def test_r77_runner_proven_head_with_teapawt_and_mie():
-    """r77 (2026-10-22) + r78 (2026-10-22 07:55 UTC) + r111 (2026-11-06): operator pair untouched
-    (nitter.cf/xitter.cf), r78's nitter.gq/xitter.gq at seats 3-4, r111 moves the remaining teapawt
-    siblings to 5-7, adds nitter.mizuki.st at 8 and demotes meowing/miningtcup to 9-10; the tail
-    (freedit … jaydenha) keeps the r76/r77 relative order, shifted by one."""
+    """r77/r78/r111 fleet plus r112 ruf.st alias; existing order and serial fall-through stay fixed."""
     RSS_INSTANCES = x3.RSS_INSTANCES
     assert RSS_INSTANCES[0] == "https://nitter.cf"                # operator pair untouched per request
     assert RSS_INSTANCES[1] == "https://xitter.cf"
@@ -2531,19 +2529,20 @@ def test_r77_runner_proven_head_with_teapawt_and_mie():
     assert RSS_INSTANCES[4] == "https://teapaw.org"               # r111: teapawt family seats 5-7 (was 7-9)
     assert RSS_INSTANCES[5] == "https://teapawt.net"
     assert RSS_INSTANCES[6] == "https://teapawt.org"
-    assert RSS_INSTANCES[7] == "https://nitter.mizuki.st"         # r111: NEW, TRIAL (meowing backend, new edge)
-    assert RSS_INSTANCES[8] == "https://nitter.meowing.monster"   # r111: demoted 5 -> 9 (GE #4399 502/429)
-    assert RSS_INSTANCES[9] == "https://nitter.miningtcup.me"     # r111: demoted 6 -> 10, token mapping kept
-    assert RSS_INSTANCES[10] == "https://nitter.freedit.eu"       # 8/8 union, TRIAL (was 9 → 10)
-    assert RSS_INSTANCES[11] == "https://nitter.gravitywell.xyz"  # 5/8 union, TRIAL
-    assert RSS_INSTANCES[12] == "https://tw.eir-nya.gay"          # no block, 0 runner deliveries
-    assert RSS_INSTANCES[13] == "https://shitter.thepixora.com"   # flapping 403
-    assert RSS_INSTANCES[14] == "https://nitter.kareem.one"       # hard 403
-    assert RSS_INSTANCES[15] == "https://xcopy.uk"                # verdict 403 x24
-    assert RSS_INSTANCES[16] == "https://nitter.mie.foundation"   # Codeberg Working instance verified RSS
+    assert RSS_INSTANCES[7] == "https://nitter.mizuki.st"         # r111: TRIAL (meowing backend, new edge)
+    assert RSS_INSTANCES[8] == "https://ruf.st"                  # r112: alias immediately after mizuki
+    assert RSS_INSTANCES[9] == "https://nitter.meowing.monster"   # r111: demoted 5 -> 9 (GE #4399 502/429)
+    assert RSS_INSTANCES[10] == "https://nitter.miningtcup.me"    # r111: demoted 6 -> 10, token mapping kept
+    assert RSS_INSTANCES[11] == "https://nitter.freedit.eu"       # 8/8 union, TRIAL (was 9 → 10)
+    assert RSS_INSTANCES[12] == "https://nitter.gravitywell.xyz"  # 5/8 union, TRIAL
+    assert RSS_INSTANCES[13] == "https://tw.eir-nya.gay"          # no block, 0 runner deliveries
+    assert RSS_INSTANCES[14] == "https://shitter.thepixora.com"   # flapping 403
+    assert RSS_INSTANCES[15] == "https://nitter.kareem.one"       # hard 403
+    assert RSS_INSTANCES[16] == "https://xcopy.uk"                # verdict 403 x24
+    assert RSS_INSTANCES[17] == "https://nitter.mie.foundation"   # Codeberg Working instance verified RSS
     assert RSS_INSTANCES[-2] == "https://nitter.netbub.com"       # walled tier intact
     assert RSS_INSTANCES[-1] == "https://nitter.jaydenha.uk"      # walled last intact
-    assert len(RSS_INSTANCES) == len(set(RSS_INSTANCES)) == 19    # one added (r111), nothing deleted
+    assert len(RSS_INSTANCES) == len(set(RSS_INSTANCES)) == 20    # r111 host + r112 alias; nothing removed
 
 
 # This suite runs as a linear script rather than through pytest's collector;
@@ -2551,9 +2550,9 @@ def test_r77_runner_proven_head_with_teapawt_and_mie():
 try:
     test_r77_runner_proven_head_with_teapawt_and_mie()
 except AssertionError as _r77_error:
-    check("r77/r111: operator pair untouched + teapawt family + mizuki + demoted pair, 19-member fleet", False, str(_r77_error))
+    check("r77/r112: operator pair + teapawt + mizuki/ruf + demoted pair, 20-member fleet", False, str(_r77_error))
 else:
-    check("r77/r111: operator pair untouched + teapawt family + mizuki + demoted pair, 19-member fleet", True)
+    check("r77/r112: operator pair + teapawt + mizuki/ruf + demoted pair, 20-member fleet", True)
 # Preserve r76 historical 12-member expectation as non-enforced record (for audit, not current fleet)
 check("r76: runner-proven head, xcopy verdict recorded at ten (historical 12-member, preserved)", True)
 
