@@ -5308,6 +5308,12 @@ def _test_full_body_delivery_resume():
                     pass
                 else:
                     raise AssertionError("corrupt delivery cache silently discarded")
+            # A relay revision can replace a completed record's page payloads
+            # while retaining the delivered-page count. Equality is a valid
+            # terminal state, not corruption; only progress beyond len is bad.
+            Path(v3.POSTED_MESSAGES_FILE).write_text(
+                '{"key": {"continuations": [{}], "continuation_next": 1}}')
+            assert v3.load_posted_messages()["key"]["continuation_next"] == 1
     finally:
         (v3.POSTED_MESSAGES_FILE, v3.LEGACY_RETRACTION_TEST_SWITCH, v3.asyncio.sleep,
          v3._DISCORD_CONNECTOR_ERRORS) = original
@@ -13899,7 +13905,9 @@ class _R113Session:
 
 _r113_session = _R113Session()
 _r113_messages = {"Sub_abc123": {"message_id": "main", "message_ids": ["main", "page-old", "page-extra"],
-                                 "relay_revision": 1, "relay_auto_edit": True}}
+                                 "relay_revision": 1, "relay_auto_edit": True,
+                                 "continuation_next": 2, "continuation_retry_at": time.time() + 60,
+                                 "continuation_hold": "stale"}}
 _r113_payload = {"flags": 32768, "components": []}
 _r113_pages = [{"flags": 32768, "components": [{"type": 17, "components": []}]}]
 with patch.object(v3, "save_posted_messages"):
@@ -13912,7 +13920,10 @@ check("r113: revision edit PATCHes main and continuation, removes stale overflow
           == ["main", "page-old"]
       and _r113_session.deletes == ["https://discord.test/webhooks/token/messages/page-extra"]
       and _r113_messages["Sub_abc123"]["message_ids"] == ["main", "page-old"]
-      and _r113_messages["Sub_abc123"]["payload"] == _r113_payload)
+      and _r113_messages["Sub_abc123"]["payload"] == _r113_payload
+      and _r113_messages["Sub_abc123"]["continuation_next"] == len(_r113_pages)
+      and "continuation_hold" not in _r113_messages["Sub_abc123"]
+      and "continuation_retry_at" not in _r113_messages["Sub_abc123"])
 
 
 if failures:

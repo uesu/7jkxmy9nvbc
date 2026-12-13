@@ -1809,8 +1809,14 @@ def load_posted_messages() -> dict:
             if "continuations" in record:
                 pages = record["continuations"]
                 index = record.get("continuation_next", 0)
+                # `continuation_next == len(pages)` is the valid completed
+                # state: all saved pages have already been delivered. Relay
+                # edits can replace the saved payload list without changing
+                # the already-delivered progress marker, so rejecting this
+                # boundary makes the whole monitor fail before it can process
+                # any feeds. Empty lists also retain legacy completion markers.
                 if (not isinstance(pages, list) or type(index) is not int or index < 0
-                        or (pages and index >= len(pages))
+                        or (pages and index > len(pages))
                         or any(not isinstance(page, dict) for page in pages)):
                     raise ValueError("invalid saved continuation progress")
             for ids_field in ("message_ids", "extra_message_ids"):
@@ -1897,6 +1903,14 @@ async def edit_relay_delivery(session, webhook_url: str, key: str,
     record["message_ids"] = [main_id] + ids[1:1 + len(continuations)]
     record["payload"] = payload
     record["continuations"] = continuations
+    # Every continuation now exists on Discord (patched or newly posted), so
+    # persist the terminal progress for this exact revision. The old marker may
+    # exceed the new page count when an edit shortens a long post; leaving it
+    # untouched would create an unreadable cache and stop the next monitor run.
+    record["continuation_next"] = len(continuations)
+    record["continuation_completed_at"] = time.time()
+    record.pop("continuation_hold", None)
+    record.pop("continuation_retry_at", None)
     record.pop("edit_hold", None)
     record["last_checked"] = time.time()
     save_posted_messages(messages)
