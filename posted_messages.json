@@ -959,7 +959,7 @@
             },
             {
               "type": 10,
-              "content": "buff used\n\n\u2022 When a Support specialty Agent's attack hits an enemy, it reduces the enemy's **DEF** by **20%** for **20s**. Repeated triggers reset the duration.\n\u2022 After an **Attack specialty** Agent uses an **EX Special Attack** or **Ultimate**, their **ATK** **increases by 25%** and **CRIT DMG** **increases by 40%** for **30s**. Repeated triggers reset the duration."
+              "content": "buff used\n\n\u2022 When a Support specialty Agent's attack hits an enemy, it reduces the enemy's **DEF** by **20%** for **20s**. Repeated triggers reset the duration.\n\u2022 After an **Attack specialty** Agent uses an **EX Special Attack** or **Ultimate**, their **ATK** **increases by 25%** and **CRIT DMG** **increases by 40%** for **30s**. Repeated triggers reset the duration.\n\nEdit: just for clarification, i know nothing about seed and cissia this was my first hour ever playing them, so if you see fucked up builds, pardon me idk their stat caps"
             },
             {
               "type": 14,
@@ -971,14 +971,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2Fqweb1ias6i7i1%2FCMAF_1080.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2Fqweb1ias6i7i1%2FCMAF_AUDIO_128.m3u8"
+                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2Fqweb1ias6i7i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2Fqweb1ias6i7i1%2FCMAF_AUDIO_128.m3u8"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1797246293:f>"
+              "content": "-# \ud83d\udcac 23 \ud83d\udc4d 99   \u2022   \ud83d\udd50 <t:1797246293:f>"
             },
             {
               "type": 14,
@@ -1032,6 +1032,14 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1581991813558960229"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797264633.7963457,
+    "last_checked": 1797264633.796347,
+    "edited_at": 1797264633.7989419
   }
 }
