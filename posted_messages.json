@@ -18,7 +18,7 @@
             },
             {
               "type": 10,
-              "content": "Source: https://arca.live/b/projectmugen/192022019?category=leak&p=1\n\nGo to source page to see all 88 cars that can be obtained at launch, there's more paid & others you get from other events, by playing & in future updates\n\nIn a previous leaks i counted a full list of 157+ vehicles confirmed in game"
+              "content": "Source: https://arca.live/b/projectmugen/192022019?category=leak&p=1\n\nGo to source page to see all 88 cars that can be obtained at launch FREE, there's more cars paid & others you get from other events, by playing & in future updates\n\nIn a previous leaks i counted a full list of 157+ vehicles confirmed in game"
             },
             {
               "type": 14,
@@ -57,7 +57,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1797218417:f>"
+              "content": "-# \ud83d\udcac 28 \ud83d\udc4d 135   \u2022   \ud83d\udd50 <t:1797218417:f>"
             },
             {
               "type": 14,
@@ -111,7 +111,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1581876030988091423"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797237050.863638,
+    "last_checked": 1797237050.863639,
+    "edited_at": 1797237050.8679829
   },
   "AnantaLeaks_1ykh39t": {
     "subreddit": "AnantaLeaks",
