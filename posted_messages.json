@@ -306,100 +306,6 @@
     "retracted_at": 1797219635,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "Genshin_Impact_Leaks_1ykcsm9": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1ykcsm9/v730_rev_49815652_update_via_gachabase/",
-    "message_id": "1581876052698079344",
-    "delivered_at": 1797219033,
-    "published_ts": 1797218432,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [v7.3.0 Rev. 49815652 Update (via Gachabase)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ykcsm9/v730_rev_49815652_update_via_gachabase/)\n*by Gachabases in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 10,
-              "content": "Changelog: https://gi.gachabase.net/changelog/release#v7.3.0-rev-49815652\n---\n**[Characters] Anastasya**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/characters/10000149/anastasya/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/characters/10000149/anastasya/release?lang=en))\n\n**[Characters] Danica**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/characters/10000147/danica/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/characters/10000147/danica/release?lang=en))\n\n**[Weapons] Blazing Lionfang**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/weapons/12438/blazing-lionfang/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/weapons/12438/blazing-lionfang/release?lang=en))\n\n**[Weapons] Silverdawn**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/weapons/15517/silverdawn/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/weapons/15517/silverdawn/release?lang=en))\n\n**[Weapons] Torrents of Spring**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/weapons/12517/torrents-of-spring/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/weapons/12517/torrents-of-spring/release?lang=en))\n\n**[Artifacts] Empyrean Sojourn**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/artifacts/15050/empyrean-sojourn/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/artifacts/15050/empyrean-sojourn/release?lang=en))\n\n**[Artifacts] Epochal Advent**\n\n|- **Chinese**: - ([Full](https://gi.gachabase.net/artifacts/15049/epochal-advent/release?lang=chs))\n\n|- **English**: - ([Full](https://gi.gachabase.net/artifacts/15049/epochal-advent/release?lang=en))"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://external-preview.redd.it/c_tXQIwNinzIbkPfQQlPEiP41eOvFiOiAs76BEh8HnU.png?auto=webp&s=34a21e7efb9585e58332e6f33d58ee97a482003a"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 21   \u2022   \ud83d\udd50 <t:1797218432:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ykcsm9/v730_rev_49815652_update_via_gachabase/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "Genshin_Impact_Leaks_1ykcyzu": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1ykcyzu/qingping_3d_renders_via_uncle_zukeroon_hoyotoon/",
@@ -1621,78 +1527,11 @@
     "message_id": "1581883617012093039",
     "delivered_at": 1797220839,
     "published_ts": 1797220215,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Any possible way on rerolling/loging out on PS5?](https://www.reddit.com/r/SilverPalaceLeak/comments/1ykdc3s/any_possible_way_on_rerollingloging_out_on_ps5/)\n*by Trenki_Melow in r/SilverPalaceLeak*"
-            },
-            {
-              "type": 10,
-              "content": "I messed up and started playing this game first on my PS5 even tho I have a phone capable of running the game, so is there any possible way of rerrolling from my current attached email in my PS5? And if not what is the process to do?"
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1797220215:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ykdc3s/any_possible_way_on_rerollingloging_out_on_ps5/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797238844,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "SilverPalaceLeak_1ykdqqd": {
     "subreddit": "SilverPalaceLeak",
