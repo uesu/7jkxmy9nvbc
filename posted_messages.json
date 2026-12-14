@@ -18,7 +18,7 @@
             },
             {
               "type": 10,
-              "content": "From Nobless-3"
+              "content": "From Nobless-3 on YouTube"
             },
             {
               "type": 14,
@@ -37,7 +37,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 16   \u2022   \ud83d\udd50 <t:1797277488:f>"
+              "content": "-# \ud83d\udcac 4 \ud83d\udc4d 78   \u2022   \ud83d\udd50 <t:1797277488:f>"
             },
             {
               "type": 14,
@@ -91,7 +91,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1582127683276644396"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797285034.7199352,
+    "last_checked": 1797285034.7199368,
+    "edited_at": 1797285034.7230663
   },
   "Genshin_Impact_Leaks_1ykroqg": {
     "subreddit": "Genshin_Impact_Leaks",
