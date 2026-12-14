@@ -13522,14 +13522,14 @@ check("r116: build_v3_payload marks the body before formatting and preserves tok
       _r109_src.index("_mark_inline_gallery_images(") < _r109_src.index("_drop_gallery_media_lines(")
       and _r109_src.count("_strip_inline_img_tokens(") == 1
       and "_inline_img_segments(body_out)" in _r109_src
-      and "body_rest, data[\"media\"], spoiler=bool(data.get(\"spoiler\"))" in inspect.getsource(v3))
+      and "body_rest, data[\"media\"], spoiler=(bool(data.get(\"spoiler\"))" in inspect.getsource(v3)
+      and "or SPOILER_MEDIA_AND_BODY))" in inspect.getsource(v3))
 
 # ---- round 112 (2026-11-11): spoiler / NSFW relay posts blur IMAGE tiles only ----
 # A relay record Reddit flags `spoiler` or `nsfw` (own flag, newest re-check item,
 # or the crosspost parent's) sets Discord's gallery-item `spoiler: true` on every
-# image / gif tile of the card. A VIDEO tile never gets it, whatever host serves
-# it (the cover removes the player's fullscreen control). Unflagged cards are
-# byte-identical: the key is omitted, never written as false.
+# image / gif / video tile of the card. Unflagged cards are byte-identical unless
+# the independent force-all setting is enabled: the key is omitted, never false.
 _r112_age = "n" + "sfw"  # assembled like _r35_token: the engine spells its key the same way
 
 
@@ -13554,28 +13554,25 @@ _r112_vid = _r109_build(dict(_r109_data("intro", 1, video=True), spoiler=True))
 _r112_mir = _r109_build(dict(_r109_data("intro", 1), spoiler=True,
                              media=[{"kind": "image", "url": _r109_url(0)},
                                     {"kind": "video", "url": _r112_mirror}]))
-check("r112c: the video tile is never spoilered — native v.redd.it and an embedez mirror alike "
-      "(exempt by kind, not host); the photo next to it still is",
-      _r112_items(_r112_vid) == [(_r109_url(0), True), ("https://v.redd.it/abcd1234/DASH_720.mp4", None)]
-      and _r112_items(_r112_mir) == [(_r109_url(0), True), (_r112_mirror, None)],
+check("r112c: a post-level spoiler covers both native v.redd.it and mirrored video tiles",
+      _r112_items(_r112_vid) == [(_r109_url(0), True), ("https://v.redd.it/abcd1234/DASH_720.mp4", True)]
+      and _r112_items(_r112_mir) == [(_r109_url(0), True), (_r112_mirror, True)],
       (_r112_items(_r112_vid), _r112_items(_r112_mir)))
 _r112_vonly = {"title": "T", "author": "a", "crosspost": None, "youtube_url": None, "stats": None,
                "body": "", "media": [{"kind": "video", "url": _r112_mirror}]}
-check("r112d: a flagged video-only post builds the byte-identical card of an unflagged one",
-      json.dumps(_r109_build(dict(_r112_vonly, spoiler=True)), sort_keys=True)
-      == json.dumps(_r109_build(_r112_vonly), sort_keys=True))
+check("r112d: a flagged video-only post is covered; the same unflagged video is not",
+      _r112_items(_r109_build(dict(_r112_vonly, spoiler=True))) == [(_r112_mirror, True)]
+      and _r112_items(_r109_build(_r112_vonly)) == [(_r112_mirror, None)])
 _r112_gif = _r109_build(dict(_r112_plain, spoiler=True,
                              media=[{"kind": "gif", "url": "https://i.redd.it/anim.gif"}]))
 check("r112e: a gif tile is an image tile — blurred like one",
       _r112_items(_r112_gif) == [("https://i.redd.it/anim.gif", True)])
 _r112_two = _r109_build(dict(_r109_data("x", 14, video=True), spoiler=True))
 _r112_inl = _r109_build(dict(_r109_data(f"a {_r109_url(0)}\n\nb {_r109_url(1)}", 3, video=True), spoiler=True))
-check("r112f: multi-container and interleaved layouts keep photo covers and default video behavior; flagged body is hidden",
-      all(s is True for u, s in _r112_items(_r112_two) if "v.redd.it" not in u)
-      and [s for u, s in _r112_items(_r112_two) if "v.redd.it" in u] == [None]
+check("r112f: multi-container and interleaved layouts cover every flagged media kind; flagged body is hidden",
+      all(s is True for _u, s in _r112_items(_r112_two))
       and len(_r112_items(_r112_two)) == 15
-      and all(s is True for u, s in _r112_items(_r112_inl) if "v.redd.it" not in u)
-      and [s for u, s in _r112_items(_r112_inl) if "v.redd.it" in u] == [None]
+      and all(s is True for _u, s in _r112_items(_r112_inl))
       and len(_r112_items(_r112_inl)) == 4
       and [u for u, _ in _r112_items(_r112_two)]
           == [u for u, _ in _r112_items(_r109_build(_r109_data("x", 14, video=True)))]
@@ -13603,9 +13600,10 @@ check("r112h: the relay base carries the flag and resolve_post_media forwards it
       and '"spoiler": bool(base.get("spoiler"))' in inspect.getsource(v3.resolve_post_media)
       and '"spoiler": relay_record_spoiler(rec)' in inspect.getsource(v3.intake_base_data))
 _r112_src = inspect.getsource(v3.build_v3_payload)
-check("r112i: the blur lives in the ONE gallery() closure, keyed on media kind, never on a host",
+check("r122: the effective spoiler decision lives in the one gallery closure and applies host-agnostically",
       _r112_src.count("def gallery(") == 1
-      and 'm.get("kind") != "video"' in _r112_src
+      and 'if _blur:' in _r112_src
+      and '_spoiler_all = bool(data.get("spoiler")) or SPOILER_MEDIA_AND_BODY' in _r112_src
       and _r112_src.count("_strip_inline_img_tokens(") == 1
       and not re.search(r"redd\.it|embedez|vxreddit|redditez", _r112_src.split("def gallery(")[1].split("\n\n")[0]))
 
@@ -13852,15 +13850,43 @@ with patch.object(v3, "SPOILER_MEDIA_AND_BODY", False):
     _r113_video_default = _r109_build(_r113_video)
 with patch.object(v3, "SPOILER_MEDIA_AND_BODY", True):
     _r113_video_enabled = _r109_build(_r113_video)
-check("r115: body is hidden by default; combined mode only additionally flags video media",
-      [flag for _url, flag in _r112_items(_r113_video_default)] == [None]
+check("r122: Reddit's post spoiler automatically covers video, independent of the custom override",
+      [flag for _url, flag in _r112_items(_r113_video_default)] == [True]
       and [flag for _url, flag in _r112_items(_r113_video_enabled)] == [True]
       and any("||video description||" in x["content"]
               for c in _r113_video_default["components"]
-              for x in c["components"] if x.get("type") == 10)
-      and any("||video description||" in x["content"]
-              for c in _r113_video_enabled["components"]
               for x in c["components"] if x.get("type") == 10))
+_r122_force_all = _r109_data("custom override body", 1, video=True)
+_r122_force_all["spoiler"] = False
+with patch.object(v3, "SPOILER_MEDIA_AND_BODY", True):
+    _r122_force_payload = _r109_build(_r122_force_all)
+check("r122: custom SPOILER_MEDIA_AND_BODY force-all covers body and every media kind even when Reddit spoiler is false",
+      all(flag is True for _url, flag in _r112_items(_r122_force_payload))
+      and any("||custom override body||" in x["content"]
+              for c in _r122_force_payload["components"]
+              for x in c["components"] if x.get("type") == 10))
+_r122_long_data = _r109_data("override continuation " * 400, 0, video=True)
+_r122_long_data["spoiler"] = False
+with patch.object(v3, "SPOILER_MEDIA_AND_BODY", True):
+    _r122_long_main, _r122_long_rest = _r109_build(_r122_long_data, return_remainder=True)
+    _r122_long_pages = v3.build_continuation_payloads(
+        _r122_long_rest, _r122_long_data["media"], spoiler=True)
+_r122_long_body = [x["content"] for payload in [_r122_long_main] + _r122_long_pages
+                   for c in payload["components"] for x in c["components"]
+                   if x.get("type") == 10 and "override continuation" in x.get("content", "")]
+check("r122: independent force-all also carries through long-body continuation pages",
+      len(_r122_long_body) >= 2
+      and all(text.startswith("||") and text.endswith("||") and text.count("||") == 2
+              for text in _r122_long_body)
+      and "spoiler=(bool(data.get(\"spoiler\"))" in inspect.getsource(v3.main)
+      and "or SPOILER_MEDIA_AND_BODY))" in inspect.getsource(v3.main))
+with patch.object(v3, "SPOILER_MEDIA_AND_BODY", False):
+    _r122_unflagged_video = _r109_build(_r122_force_all)
+check("r122: unflagged video stays uncovered when the independent force-all setting is off",
+      all(flag is None for _url, flag in _r112_items(_r122_unflagged_video))
+      and not any("||custom override body||" in x.get("content", "")
+                  for c in _r122_unflagged_video["components"]
+                  for x in c["components"]))
 
 check("r120: legacy and lifecycle five-hour windows stay fixed; the removed age Variable is not wired",
       v3.LEGACY_MAX_AGE_SECONDS == 5 * 3600

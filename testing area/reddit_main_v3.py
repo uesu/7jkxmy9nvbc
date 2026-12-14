@@ -413,8 +413,8 @@ LEGACY_RETRACTION_TEST_SWITCH = False
 LEGACY_RETRACT_MODE = "edit"
 LEGACY_RETRACT_WINDOW_SECONDS = 21600
 POSTED_MESSAGES_FILE = "posted_messages.json"
-# Additive mode: Reddit-flagged posts already blur media; this opt-in also
-# conceals their complete rendered body. Unset/false preserves body rendering.
+# Independent force-all mode: when enabled, spoiler-wrap the complete rendered
+# body and every media tile even if Reddit's post-level spoiler flag is false.
 SPOILER_MEDIA_AND_BODY = (os.getenv("SPOILER_MEDIA_AND_BODY", "0").strip().lower()
                           in ("1", "true", "yes", "on"))
 
@@ -8585,20 +8585,20 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
             if next_total == total_pages:
                 break
             total_pages = max(2, next_total)
-    if data.get("spoiler") and body_out:
+    # A Reddit post-level spoiler flag applies to every media kind, including
+    # video. The explicit custom setting remains an independent force-all
+    # override for the complete body and every media tile, even on unflagged posts.
+    _spoiler_all = bool(data.get("spoiler")) or SPOILER_MEDIA_AND_BODY
+    if _spoiler_all and body_out:
         body_out = _spoilerize_body_text(body_out)
 
-    # Round 112: Reddit-flagged posts blur image/GIF tiles by default. A VIDEO
-    # tile keeps the established behavior because Discord's cover can obscure
-    # player controls; SPOILER_MEDIA_AND_BODY remains an opt-in to blur videos.
-    # The body itself is now always spoiler-wrapped for a post-level flag above.
-    _blur = bool(data.get("spoiler"))
+    _blur = _spoiler_all
 
     def gallery(items: list) -> dict:
         out = []
         for m in items:
             item = {"media": {"url": m["url"]}}
-            if _blur and (m.get("kind") != "video" or SPOILER_MEDIA_AND_BODY):
+            if _blur:
                 item["spoiler"] = True
             out.append(item)
         return {"type": 12, "items": out}
@@ -10490,7 +10490,8 @@ async def main():
                     payload, body_rest = build_v3_payload(subreddit, data, reddit_url,
                                                           posted_ts, return_remainder=True)
                     continuations = build_continuation_payloads(
-                        body_rest, data["media"], spoiler=bool(data.get("spoiler")))
+                        body_rest, data["media"], spoiler=(bool(data.get("spoiler"))
+                                                           or SPOILER_MEDIA_AND_BODY))
 
                     if DRY_RUN:
                         kinds = ",".join(sorted({m["kind"] for m in data["media"]})) or "text"
