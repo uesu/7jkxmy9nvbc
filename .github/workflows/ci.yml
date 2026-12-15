@@ -81,5 +81,8 @@ jobs:
       - name: Install (lockfile-exact)
         run: npm ci
 
+      - name: Security audit (zero findings required)
+        run: npm audit
+
       - name: Typecheck + lint + unit tests + bundle
         run: npm test
