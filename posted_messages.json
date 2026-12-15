@@ -753,6 +753,115 @@
     "retracted_at": 1797358834,
     "retracted_reason": "removed by Reddit (moderator)"
   },
+  "WutheringWavesLeaks_1ylnll9": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1ylnll9/some_new_fed_enemies_will_have_60_vuln_to_concord/",
+    "message_id": "1582507693015433449",
+    "delivered_at": 1797369630,
+    "published_ts": 1797359554,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Some New Fed enemies will have 60% Vuln to Concord DMG (STC) by Sleep](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylnll9/some_new_fed_enemies_will_have_60_vuln_to_concord/)\n*by Yellow_IMR in r/WutheringWavesLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "Chem's article in image 2, 3, 4."
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ekfn605rnr7i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/ks6l7fbfor7i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/cfojauxfor7i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/wz5zot3hor7i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 11   \u2022   \ud83d\udd50 <t:1797359554:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylnll9/some_new_fed_enemies_will_have_60_vuln_to_concord/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "Zenlesszonezeroleaks__1yllufv": {
     "subreddit": "Zenlesszonezeroleaks_",
     "path": "/r/Zenlesszonezeroleaks_/comments/1yllufv/new_boo_via_unknown/",
