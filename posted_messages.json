@@ -715,6 +715,18 @@
     "message_id": "1582384399742275665",
     "delivered_at": 1797340231,
     "published_ts": 1797339926,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797340832,
+    "retracted_reason": "deleted by author or Reddit"
+  },
+  "WutheringWavesLeaks_1ylg128": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1ylg128/amethysts_feet_model_details_via_gemberry78/",
+    "message_id": "1582386899354652864",
+    "delivered_at": 1797340832,
+    "published_ts": 1797340457,
     "payload": {
       "flags": 32768,
       "components": [
@@ -724,11 +736,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Amethyst's Render via teamgemberry78](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylfutb/amethysts_render_via_teamgemberry78/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "[deleted]"
+              "content": "### [Amethyst's Feet Model Details via gemberry78](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylg128/amethysts_feet_model_details_via_gemberry78/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
             },
             {
               "type": 14,
@@ -740,14 +748,39 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/p7lcw0eb2q7i1.png"
+                    "url": "https://i.redd.it/pked3kpx3q7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/3y71ivvx3q7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/zotvuv1y3q7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/x0a70l7y3q7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/vpbx8udy3q7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/bo3zf1hy3q7i1.jpeg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 6   \u2022   \ud83d\udd50 <t:1797339926:f>"
+              "content": "-# \ud83d\udcac 12 \ud83d\udc4d 31   \u2022   \ud83d\udd50 <t:1797340457:f>"
             },
             {
               "type": 14,
@@ -761,7 +794,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylfutb/amethysts_render_via_teamgemberry78/",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ylg128/amethysts_feet_model_details_via_gemberry78/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
