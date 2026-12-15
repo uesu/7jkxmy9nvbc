@@ -90,6 +90,96 @@
     "retracted_at": 1797340231,
     "retracted_reason": "removed by Reddit (moderator)"
   },
+  "Genshin_Impact_Leaks_1ylh0f0": {
+    "subreddit": "Genshin_Impact_Leaks",
+    "path": "/r/Genshin_Impact_Leaks/comments/1ylh0f0/february_it_via_clockwork_princess/",
+    "message_id": "1582399493490343937",
+    "delivered_at": 1797343835,
+    "published_ts": 1797343290,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [February IT via Clockwork Princess](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ylh0f0/february_it_via_clockwork_princess/)\n*by Dj4pis in r/Genshin_Impact_Leaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/w0otqhlacq7i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 27 \ud83d\udc4d 52   \u2022   \ud83d\udd50 <t:1797343290:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1ylh0f0/february_it_via_clockwork_princess/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "SilverPalaceLeak_1ylawby": {
     "subreddit": "SilverPalaceLeak",
     "path": "/r/SilverPalaceLeak/comments/1ylawby/i_found_and_unlocked_27_safes_in_silver_palace/",
@@ -267,118 +357,6 @@
     ],
     "youtube_message_id": "1581712464867885077",
     "edited_at": 1797187236.0221791
-  },
-  "WutheringWavesLeaks_1yl6hkd": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/",
-    "message_id": "1582240929740230751",
-    "delivered_at": 1797306029,
-    "published_ts": 1797305674,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [4.0 | New Enemies Def & Res UI via FS](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/)\n*by Shirasaki- in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Starting in 4.0, Tacet Discords will also show Resistance & Defense Tier.\nDefense Tiers (Base DEF only):\n\u2022 Tier 1 (0\u2013200): Basically just \\[Figure 1\\]\n\u2022 Tier 2 (201\u2013800): 99% of enemies\n\u2022 Tier 3 (800+): Mostly 1600 Base DEF (e.g., the gun boss)|\n\nnote : this means it classified base DEF based on tier and showed it with this UI into in-game."
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/0eabb3378n7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/5y0o78378n7i1.jpeg"
-                  }
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/2ldb12378n7i1.jpeg"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 120 \ud83d\udc4d 144   \u2022   \ud83d\udd50 <t:1797305674:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yl6hkd/40_new_enemies_def_res_ui_via_fs/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 4,
-    "message_ids": [
-      "1582240929740230751"
-    ],
-    "continuations": [],
-    "continuation_next": 0,
-    "continuation_completed_at": 1797324041.758322,
-    "last_checked": 1797324041.7583232,
-    "edited_at": 1797324041.7617435
   },
   "WutheringWavesLeaks_1yle4vd": {
     "subreddit": "WutheringWavesLeaks",
