@@ -294,22 +294,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "SilverPalaceLeak_1ylawby": {
-    "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1ylawby/i_found_and_unlocked_27_safes_in_silver_palace/",
-    "message_id": "1582306434719416321",
-    "delivered_at": 1797321646,
-    "published_ts": 1797321278,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "extra_message_ids": [
-      "1582306447088164894"
-    ],
-    "youtube_message_id": "1582306447088164894",
-    "retracted": true,
-    "retracted_at": 1797328851,
-    "retracted_reason": "removed by Reddit (moderator)"
-  },
   "SilverPalaceLeak_1ylbo08": {
     "subreddit": "SilverPalaceLeak",
     "path": "/r/SilverPalaceLeak/comments/1ylbo08/please/",
