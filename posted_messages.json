@@ -101,6 +101,100 @@
     "last_checked": 1797285034.7199368,
     "edited_at": 1797285034.7230663
   },
+  "AnantaLeaks_1yl1gxf": {
+    "subreddit": "AnantaLeaks",
+    "path": "/r/AnantaLeaks/comments/1yl1gxf/all_playable_characters/",
+    "message_id": "1582185636906016802",
+    "delivered_at": 1797292847,
+    "published_ts": 1797291131,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [All Playable Characters](https://www.reddit.com/r/AnantaLeaks/comments/1yl1gxf/all_playable_characters/)\n*by Royal-Vera6969 in r/AnantaLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "Sourced from trailers & leaks\n\nI put all playable characters confirmed so far, so 30 character to unlock & play as after release\n\nYes there's others too will update the list with more info\n\nThe way you unlock them is by taking missions with them complete it & then complete the conditions to obtain, some by playing story, some by playing side character missions"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/pgocwnlfzl7i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1797291131:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1yl1gxf/all_playable_characters/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
   "Genshin_Impact_Leaks_1ykvw6k": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1ykvw6k/mare_jivari_battle_theme_v1_genshin_impact_74/",
