@@ -1227,78 +1227,11 @@
     "message_id": "1582127734791086273",
     "delivered_at": 1797279027,
     "published_ts": 1797278757,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Cant change fps or vsync after update???](https://www.reddit.com/r/SilverPalaceLeak/comments/1ykwq37/cant_change_fps_or_vsync_after_update/)\n*by Ok_Ad9289 in r/SilverPalaceLeak*"
-            },
-            {
-              "type": 10,
-              "content": "After the new update i am unable to change fps or vsync, there is a lock beside it. Any ideas?"
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1797278757:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ykwq37/cant_change_fps_or_vsync_after_update/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1797297029,
+    "retracted_reason": "removed by Reddit (moderator)"
   },
   "SilverPalaceLeak_1yl03ry": {
     "subreddit": "SilverPalaceLeak",
