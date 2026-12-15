@@ -815,180 +815,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "NTELeaks_1yl2mk5": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yl2mk5/nitsa_awakenings_passive/",
-    "delivered_at": 1797294634,
-    "published_ts": 1797294142,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Nitsa Awakenings & Passive](https://www.reddit.com/r/NTELeaks/comments/1yl2mk5/nitsa_awakenings_passive/)\n*by Wandering_Panda28 in r/NTELeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Source: Seele\n\n**Passive**\n\nFlash General\n\nWhen triggering an Esper-related Ring Combination through an Assist Skill, both the active character and Nitsa each gain 1 stack of an effect that increases Esper DMG and Mental DMG by 10%. This effect lasts 30 seconds and can stack up to 2 times.\n\nAfterwards, both the active character and Nitsa each deal 2 additional instances of Mental DMG to the target monster, each dealing 600% of the character\u2019s ATK. This damage is considered Rail Shift Skill damage.\n\nThis effect can trigger at most once every 18 seconds.\n\nEnhanced Dark Star:\n\n* When the Dark Star state ends, based on the cumulative damage actually received by the target during the Dark Star state, Nitsa deals additional Mental DMG equal to 12% of that cumulative damage.\n* Cumulative damage does not include the Assist Skill that triggered the Dark Star state or the damage dealt by that Dark Star state itself.\n* This damage cannot exceed 800 times Nitsa\u2019s base ATK and is unaffected by other damage-increasing or damage-reducing effects.\n* Afterwards, Nitsa applies Dark Star to the target one additional time.\n* Dark Star applied through this effect cannot trigger another Dark Star application.\n* Among effects of the same type, only the one that deals the highest damage takes effect, and only one can take effect at a time.\n\nTwin General\n\nUpon entering Hyper-Symbiosis State, Nitsa\u2019s ATK increases by 7.5% for 20 seconds.\n\nIf the team includes a character with the Dark Esper attribute, Rail Shift Skill: Hyper-Symbiosis applies Dark Star to the targets hit.\n\n\u2e3b\n\n**Awakening**\n\n1. Stars Fall Upon the Snow of Early Spring\n\n* Upon entering combat, Nitsa immediately gains 100 Scatterthought.\n* When using Rail Shift Skill: General, each stack of Solidified Emotion reduces the Mental RES of targets hit by 4%.\n* When triggering Mental Vulnerability, the Esper RES of targets hit is reduced by 4%.\n* Both resistance-reduction effects last 25 seconds and can stack up to 3 times independently.\n\n2. An Empty Shell, Deeply Loved\n\n* Nitsa\u2019s Crit Rate increases by 12%.\n* When using Rail Shift Skill: Induce Fear, entering Hyper-Symbiosis State, or triggering Mental Vulnerability, nearby enemies around the target are pulled in.\n\n3. Meeting, Then Parting\n\n* The damage multiplier of each Solidified Emotion stack for Rail Shift Skill: General and Mental Vulnerability increases by 50%.\n* If only one target is hit, an additional instance of corresponding attribute damage is dealt, equal to 36% of the current Solidified Emotion damage multiplier.\n\n4. Announcing Birth Through Wailing\n\n* When obtaining Reshaped Self or Renewed Resolve, Nitsa\u2019s damage increases by 4%.\n* This effect lasts 30 seconds and can stack up to 5 times.\n\n5. Mirage of a Fairy Tale\u2019s Farewell\n\n* When Nitsa uses Normal Attack: Lockdown, her interruption resistance increases by 50%.\n* For every stack of Solidified Emotion consumed:\n* Restores HP to Nitsa equal to 300% of her base ATK.\n* Nitsa\u2019s DEF increases by 10% for 20 seconds.\n* The DEF increase can stack up to 3 times.\n\n6. In This Moment, See Me as I Am\n\n* Upon entering Hyper-Symbiosis State, Nitsa\u2019s ATK increases by 20% for 20 seconds.\n* While in Hyper-Symbiosis State, Nitsa\u2019s interruption resistance increases by 80%.\n\n\u2e3b\n\n**EX Awakening**\n\n1. Untangling the Mystery of the Heart"
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 3   \u2022   \ud83d\udd50 <t:1797294142:f> \u2022 \ud83d\udcdc Page 1/2"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yl2mk5/nitsa_awakenings_passive/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "continuations": [],
-    "continuation_next": 1,
-    "message_ids": [
-      "1582193136992788494",
-      "1582193138993209435"
-    ],
-    "last_checked": 1797294640.2665353,
-    "message_id": "1582193136992788494",
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "continuation_completed_at": 1797294640.2665787
-  },
-  "NTELeaks_1yl2ogq": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yl2ogq/ellie_awakening_passives/",
-    "delivered_at": 1797294634,
-    "published_ts": 1797294300,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Ellie Awakening & Passives](https://www.reddit.com/r/NTELeaks/comments/1yl2ogq/ellie_awakening_passives/)\n*by Wandering_Panda28 in r/NTELeaks*"
-            },
-            {
-              "type": 10,
-              "content": "Source: Seele (translated from CN)\n\n**Passive**\n\nEnsemble Theater\n\n* Each time Scene Change is triggered, all team members gain 25% Summon DMG for 25 seconds. Repeated triggers refresh the duration.\n* Enhanced Turbid Burn: When Turbid Burn deals damage, it independently generates an additional 4 points of Applause. This can trigger at most once per second.\n\nMain Character Aura\n\n* Upon entering combat, Ellie gains the maximum 120 Applause.\n* When a character in Spotlight Moment receives fatal damage, they become immune to that instance of damage, and Ellie grants the active character a shield equal to 50% of Ellie\u2019s Max HP, lasting 20 seconds. This effect can trigger at most once every 10 minutes.\n* Characters in Spotlight Moment gain 25% increased interruption resistance.\n\nStage Illusion\n\n\u201cSorry, please remain quiet during the performance!\u201d\n\nEllie dances in the open world, using spotlights to lock onto nearby weak enemies and eliminate them.\n\nIf Ellie is in the team, defeating weak enemies in the open world grants additional Heterogeneous Unit rewards. This can be obtained up to 10 times per day, with a maximum of 3,000 times.\n\n\u2e3b\n\n**Awakening**\n\n1. Prologue: Once Upon a Time\n\nWhile Spotlight Moment is active, its holder\u2019s damage increases by 20%.\n\n2. Act I: The Lonely Kingdom\n\n* Provides herself with 36% Healing Bonus.\n* While Spotlight Moment is active, every 2 seconds, restores HP to all team members based on the current tier:\n* 2% / 2.5% / 3% / 3.5% Max HP.\n* Additionally restores HP to the character in Spotlight Moment:\n* 1% / 1.25% / 1.5% / 1.75% Max HP.\n\n3. Interlude: The Forgotten Story\n\nWhile Ellie is off-field, she gains 5 Applause every second.\n\n4. Act II: The Storyteller\n\nThe damage multiplier of Puppet Theater increases from 2/4/6/8% to 3/6/9/12%.\n\n5. Act III: The Chorus of Flowers\n\n* Damage dealt by Rail Ultimate: Dance of the Puppeteer increases by 30%.\n* After using Rail Shift Skill: Intermezzo, Ellie can immediately use Rail Ultimate: Dance of the Puppeteer.\n* This effect does not provide charge to teammates\u2019 Rail Ultimate skills and can trigger at most once every 16 seconds.\n\n6. Epilogue: Happily Ever After\n\nWhile Spotlight Moment is active, when a Spotlight target dies, the Spotlight mark is transferred to a nearby unmarked enemy, and the Spotlight duration is refreshed to 20 seconds.\n\nSpotlight marks transferred through this effect cannot be transferred again.\n\n\u2e3b\n\n**EX Awakening**\n\n1. We Are the Material Dreams Are Made Of\n\n* Normal Attack: Thread Manipulation, Rail Shift Skill: Intermezzo, and Rail Ultimate: Dance of the Puppeteer levels increase by 1.\n* The damage cap of Puppet Theater increases to 10,000% of Ellie\u2019s base ATK.\n* The types of damage that can be recorded expand to include all damage types, excluding settlement damage.\n* However, Thread Damage dealt by Puppet Theater itself is still not recorded and continues to use the current damage formula.\n* Upon entering combat, Ellie gains 300% Healing Bonus for 20 seconds.\n* Cooldown: 10 minutes.\n\n2. The Entire World Is a Stage\n\n* The final hit of Rail Shift Skill: Intermezzo and Rail Ultimate: Dance of the Puppeteer gains 100% increased Crit DMG.\n* The Scene Change effect can be triggered by the character currently in Spotlight Moment.\n* While Spotlight Moment is active, it can be transferred an unlimited number of times when switching between the currently controlled characters.\n\n\u2e3b\n\n**Terminology**\n\nApplause"
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 3   \u2022   \ud83d\udd50 <t:1797294300:f> \u2022 \ud83d\udcdc Page 1/2"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yl2ogq/ellie_awakening_passives/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "continuations": [],
-    "continuation_next": 1,
-    "message_ids": [
-      "1582193159109222563",
-      "1582193161378336871"
-    ],
-    "last_checked": 1797294645.731426,
-    "message_id": "1582193159109222563",
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "continuation_completed_at": 1797294645.7314694
-  },
   "NTELeaks_1yl2uct": {
     "subreddit": "NTELeaks",
     "path": "/r/NTELeaks/comments/1yl2uct/new_btr_rewards/",
@@ -2236,6 +2062,96 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yl8ssj/new_overworld_assets/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "Zenlesszonezeroleaks__1yl8yg3": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1yl8yg3/new_bosss_parry_mechanic/",
+    "message_id": "1582276228545777685",
+    "delivered_at": 1797314445,
+    "published_ts": 1797313922,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [New boss's parry mechanic](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yl8yg3/new_bosss_parry_mechanic/)\n*by StirDrem in r/Zenlesszonezeroleaks_*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://v.redd.it/7jvgpng1xn7i1/CMAF_480.mp4?source=fallback"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 23   \u2022   \ud83d\udd50 <t:1797313922:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1yl8yg3/new_bosss_parry_mechanic/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
