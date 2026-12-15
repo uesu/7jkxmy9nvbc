@@ -172,198 +172,6 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
-  "Genshin_Impact_Leaks_1yl61td": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yl61td/here_we_go_again/",
-    "message_id": "1582235917811192001",
-    "delivered_at": 1797304834,
-    "published_ts": 1797304319,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1797306636,
-    "retracted_reason": "deleted by author or Reddit"
-  },
-  "Genshin_Impact_Leaks_1yl6mj8": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yl6mj8/hu_tao_echoes_showcase_via_astral_leaks/",
-    "message_id": "1582243483165532221",
-    "delivered_at": 1797306636,
-    "published_ts": 1797306128,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Hu Tao echoes showcase via Astral Leaks](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yl6mj8/hu_tao_echoes_showcase_via_astral_leaks/)\n*by 707-exe in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fs2evurcu9n7i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fs2evurcu9n7i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 13 \ud83d\udc4d 41   \u2022   \ud83d\udd50 <t:1797306128:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yl6mj8/hu_tao_echoes_showcase_via_astral_leaks/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yl6na3": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yl6na3/xianyun_echoes_showcase_via_astral_leaks/",
-    "message_id": "1582243517659488288",
-    "delivered_at": 1797306636,
-    "published_ts": 1797306196,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Xianyun echoes showcase via Astral Leaks](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yl6na3/xianyun_echoes_showcase_via_astral_leaks/)\n*by 707-exe in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fb39jweb1an7i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fb39jweb1an7i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 31   \u2022   \ud83d\udd50 <t:1797306196:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yl6na3/xianyun_echoes_showcase_via_astral_leaks/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "Genshin_Impact_Leaks_1yl6yyt": {
     "subreddit": "Genshin_Impact_Leaks",
     "path": "/r/Genshin_Impact_Leaks/comments/1yl6yyt/character_trailer_danica_whirling_anchorblade/",
@@ -867,6 +675,105 @@
                   "style": 5,
                   "label": "Read Post",
                   "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ylbo08/please/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
+  },
+  "SilverPalaceLeak_1ylc2nn": {
+    "subreddit": "SilverPalaceLeak",
+    "path": "/r/SilverPalaceLeak/comments/1ylc2nn/i_didnt_get_anything_5_star_after_80_pulls/",
+    "message_id": "1582326505843720255",
+    "delivered_at": 1797326434,
+    "published_ts": 1797326074,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [I didnt get anything 5 star after 80 pulls](https://www.reddit.com/r/SilverPalaceLeak/comments/1ylc2nn/i_didnt_get_anything_5_star_after_80_pulls/)\n*by VincentBaysic in r/SilverPalaceLeak*\n*\ud83d\udd01 Crosspost of [SilverPalace](https://www.reddit.com/r/SilverPalace/comments/1ylc264/i_didnt_get_anything_5_star_after_80_pulls/) Subreddit*"
+            },
+            {
+              "type": 10,
+              "content": "I am so confused. I thought i was supposed to get any limited 5 star after 80 pulls but none execpt i got cinderella around 88 pulls. I never got anything 5 star before those pulls am i tripping?"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/z2r4rbp0xo7i1.jpeg"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/7fht9cp0xo7i1.jpeg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 0   \u2022   \ud83d\udd50 <t:1797326074:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ylc2nn/i_didnt_get_anything_5_star_after_80_pulls/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
