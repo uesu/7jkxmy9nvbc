@@ -565,6 +565,115 @@
     "relay_auto_edit": true,
     "relay_revision": 1
   },
+  "HonkaiStarRail_leaks_1ym055v": {
+    "subreddit": "HonkaiStarRail_leaks",
+    "path": "/r/HonkaiStarRail_leaks/comments/1ym055v/keeping_up_with_star_rail_ellen_magical_shark/",
+    "message_id": "1582610864320553104",
+    "delivered_at": 1797394230,
+    "published_ts": 1797393660,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Keeping Up With Star Rail \u2014 Ellen: Magical Shark Housekeeping | Honkai: Star Rail](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1ym055v/keeping_up_with_star_rail_ellen_magical_shark/)\n*by LuciferMS7777 in r/HonkaiStarRail_leaks*"
+            },
+            {
+              "type": 10,
+              "content": "After Keeping Up With Star Rail aired, viewers showed immense interest in Miss Ellen. Hence, an Interastral Peace Entertainment reporter immediately reached out to her for an exclusive interview.\n\n\"Hello, Miss Ellen! Thank you for accepting our interview!\"\n\nEllen: Zzz...\n\n\"Miss Ellen, could we know where your hometown is?\"\n\nEllen: Zzz...\n\n\"Um, excuse me, Miss Ellen... Are you asleep?\"\n\nEllen: Zzz...\n\n\u203b The stats displayed in the combat demo is for reference only. Please regard the launch version as final.\n\nEnglish Voice:\n\nOwlbert \u2014 Bill Butts\n\nEvanescia \u2014 Nathalie Ferare"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.ytimg.com/vi/ucaMYZbgKTM/maxresdefault.jpg"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 8   \u2022   \ud83d\udd50 <t:1797393660:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1ym055v/keeping_up_with_star_rail_ellen_magical_shark/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/ucaMYZbgKTM?si=JGsPEbQ57QZUmwYl",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1582610871627284490"
+    ],
+    "youtube_message_id": "1582610871627284490"
+  },
   "NTELeaks_1ylyw0i": {
     "subreddit": "NTELeaks",
     "path": "/r/NTELeaks/comments/1ylyw0i/new_single_module_pieces/",
