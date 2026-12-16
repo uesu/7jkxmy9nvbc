@@ -1,83 +1,4 @@
 {
-  "SilverPalaceLeak_1ym2vkt": {
-    "subreddit": "SilverPalaceLeak",
-    "path": "/r/SilverPalaceLeak/comments/1ym2vkt/96_fix/",
-    "message_id": "1582648636163104860",
-    "delivered_at": 1797403234,
-    "published_ts": 1797402855,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [96% fix](https://www.reddit.com/r/SilverPalaceLeak/comments/1ym2vkt/96_fix/)\n*by No-Swan2274 in r/SilverPalaceLeak*\n*\ud83d\udd01 Crosspost of [SilverPalace](https://www.reddit.com/r/SilverPalace/comments/1ym2vfe/96_fix/) Subreddit*"
-            },
-            {
-              "type": 10,
-              "content": "Title: Silver Palace stuck at 96%? I found a possible workaround!\n\nAfter days of troubleshooting, reinstalling the game, switching networks, and trying different servers, I finally discovered something interesting.\n\nMy Samsung Galaxy S21 5G (Snapdragon 888, 8GB RAM) consistently crashes at 96% when I try to enter the game using my new account.\n\nHowever, I tried logging in with my friend's Level 6 account on the exact same phone, and surprisingly, the game launched successfully!\n\nI was able to enter the European server, explore the world, and play normally.\n\nThen I switched back to my own account, and the game crashed at 96% again.\n\nMy possible workaround:\n\nI'm going to ask my friend to log into my account on his device and complete the first 15 minutes/tutorial. After that, I'll try logging in again on my phone.\n\nI haven't confirmed whether this fixes the issue yet, but this test suggests that the problem might be related to new-account initialization or the tutorial rather than hardware compatibility alone.\n\nHas anyone else experienced this? I'll update this post after testing the workaround!"
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1797402855:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ym2vkt/96_fix/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
   "WutheringWavesLeaks_1yjz3zh": {
     "subreddit": "WutheringWavesLeaks",
     "path": "/r/WutheringWavesLeaks/comments/1yjz3zh/mamma_mia_here_we_go_again_weekly_questions/",
@@ -215,6 +136,96 @@
     ],
     "youtube_message_id": "1581712464867885077",
     "edited_at": 1797187236.0221791
+  },
+  "WutheringWavesLeaks_1ym7z6r": {
+    "subreddit": "WutheringWavesLeaks",
+    "path": "/r/WutheringWavesLeaks/comments/1ym7z6r/cairn_render_via_team_gemberry78/",
+    "message_id": "1582731698171547701",
+    "delivered_at": 1797423036,
+    "published_ts": 1797422510,
+    "payload": {
+      "flags": 32768,
+      "components": [
+        {
+          "type": 17,
+          "accent_color": 16729344,
+          "components": [
+            {
+              "type": 10,
+              "content": "### [Cairn render via Team Gemberry78](https://www.reddit.com/r/WutheringWavesLeaks/comments/1ym7z6r/cairn_render_via_team_gemberry78/)\n*by PriscentSnow in r/WutheringWavesLeaks*"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 12,
+              "items": [
+                {
+                  "media": {
+                    "url": "https://i.redd.it/kza0qjnxvw7i1.png"
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# \ud83d\udcac 23 \ud83d\udc4d 74   \u2022   \ud83d\udd50 <t:1797422510:f>"
+            },
+            {
+              "type": 14,
+              "divider": true,
+              "spacing": 1
+            },
+            {
+              "type": 1,
+              "components": [
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Read Post",
+                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1ym7z6r/cairn_render_via_team_gemberry78/",
+                  "emoji": {
+                    "id": "1472388018689282261",
+                    "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Citlali News",
+                  "url": "https://discord.gg/HyrVP9wRXu",
+                  "emoji": {
+                    "id": "1439878792653832253",
+                    "name": "starward11",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "Donate",
+                  "url": "https://ko-fi.com/jieunlatte",
+                  "emoji": {
+                    "id": "1509026327548657914",
+                    "name": "starwardfans",
+                    "animated": true
+                  }
+                }
+              ]
+            },
+            {
+              "type": 10,
+              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
+            }
+          ]
+        }
+      ]
+    },
+    "relay_auto_edit": true,
+    "relay_revision": 1
   },
   "Zenlesszonezeroleaks__1ym5n77": {
     "subreddit": "Zenlesszonezeroleaks_",
