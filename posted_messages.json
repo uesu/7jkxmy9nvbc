@@ -17,26 +17,11 @@
             },
             {
               "type": 10,
-              "content": "Note: This is me forming my own hypothesis after watching several video of CN players pulling for P6+5 Cinderella. I am very sure in my answer, but nothing is 100% guaranteed. I will be using 2 video examples to show why I think there's a soft pity mechanic for this game.\n\n# Pull results by \u5ff5\u7199(Nianxi):\n\n[Video Link](https://b23.tv/CwFphNe)\n\n\\- P0 Cinderella: 82 Pulls\n\n\\- P1 Cinderella: 80 Pulls\n\n\\- P2 Cinderella: 80 Pulls\n\n\\- P3 Cinderella: 5 Pulls\n\n\\- P4 Cinderella: 38 Pulls\n\n\\- P5 Cinderella: 81 Pulls\n\n\\- P6 Cinderella: 23 Pulls\n\n\\- A1 Burning Stone: 75 Pulls\n\n\\- A2 Burning Stone: 67 Pulls\n\n\\- A3 Burning Stone: 79 Pulls\n\n\\- A4 Burning Stone: 8 Pulls\n\n\\- A5 Burning Stone: 79 Pulls\n\nNianxi got some lucky pulls, but despite pulling for Cinderella 7 times, it never took him more than 82 pulls before obtaining a limited 5 star.\n\n# Pull results by \u68c9\u82b1\u5927\u54e5\u54e5(Mianhua):\n\n[Video Link](https://b23.tv/RtDyyCm)\n\n\\- P0 Cinderella: 84 Pulls (Gratia at 75)\n\n\\- P1 Cinderella: 86 Pulls\n\n\\- P2 Cinderella: 83 Pulls (Cynthia at 28)\n\n\\- P3 Cinderella: 82 Pulls (Tinsley at 37)\n\n\\- P4 Cinderella: 78 Pulls (Gratia at 40)\n\n\\- P5 Cinderella: 65 Pulls\n\n\\- P6 Cinderella: 80 Pulls\n\n\\- A1 Burning Stone: 53 Pulls\n\n\\- A2 Burning Stone: 80 Pulls (Hard pity)\n\n\\- A3 Burning Stone: 70 Pulls (Hard Pity, Chivalry at 61)\n\n\\- A4 Burning Stone: 72 Pulls\n\n\\- A5 Burning Stone: 75 Pulls\n\nMinhua also never go beyond 86 pulls before obtaining a limited 5 star. So, does that mean the soft pity system work like Genshin, where it's basically impossible to hit hard pity?\n\n# Soft Pity\n\nThe soft pity for limited characters is 80, which can be found using this formula. 1/((1\u22120.996\\^80)\u00f70.004) = 0.014. It match with the overall probability of 1.4% shown in game.\n\nThe soft pity for limited motives is 75, which can also be found using the same formula. 1/((1\u22120.996\\^75)\u00f70.004) = 0.015. It match with the overall probability of 1.5% shown in game\n\n# What happen if you hit hard pity\n\nHitting hard pity is possible, but the chance are quite low, and I was only manage to find two instance of this happening\n\n[Example 1](https://b23.tv/v0Qp4vE)\n\n[Example 2](https://b23.tv/9hgc9oA)\n\nIn both cases, you can see the pity is starting over at 90 rather than at 100. And no, you have to hit hard pity to get the 10 pity reduction. [Here's someone obtaining Cinderella on the 98th pull, but the pity still reset back to 100](https://b23.tv/hZqs8Ob)\n\nThe same applies for motives. At [27:29](https://b23.tv/RtDyyCm), you can see Minhua hit hard pity for Burning Stone, and the pity reset to 70 rather than 80. At [28:34](https://b23.tv/RtDyyCm), Minhua hit hard pity twice in a row, yet the counter reset to 80 instead of 70.\n\n# Conclusion\n\nWith all of these data gather, I can say this with certainty.\n\n\\- **Soft pity start at 80 for limited characters, and 75 for limited motives. The soft pity chance increase isn't as much as other gacha game like Genshin or HSR, and it's possible to hit hard pity, although the chance is really low**\n\n\\- **If you reach hard pity, your next pity will start at 10 less than of the original. However if you reach hard pity twice in a row, the second hard pity will reset you to the original count, rather than 10 less like the first time**"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://embedez.com/pic/share/og-default-1200x630.png"
-                  }
-                }
-              ]
+              "content": "Note: This is me forming my own hypothesis after watching several video of CN players pulling for P6+5 Cinderella. I am very sure in my answer, but nothing is 100% guaranteed. I will be using 2 video examples to show why I think there's a soft pity mechanic for this game.\n\n# Pull results by \u5ff5\u7199(Nianxi):\n\n[Video Link](https://b23.tv/CwFphNe)\n\n\\- P0 Cinderella: 82 Pulls\n\n\\- P1 Cinderella: 80 Pulls\n\n\\- P2 Cinderella: 80 Pulls\n\n\\- P3 Cinderella: 5 Pulls\n\n\\- P4 Cinderella: 38 Pulls\n\n\\- P5 Cinderella: 81 Pulls\n\n\\- P6 Cinderella: 23 Pulls\n\n\\- A1 Burning Stone: 75 Pulls\n\n\\- A2 Burning Stone: 67 Pulls\n\n\\- A3 Burning Stone: 79 Pulls\n\n\\- A4 Burning Stone: 8 Pulls\n\n\\- A5 Burning Stone: 79 Pulls\n\nNianxi got some lucky pulls, but despite pulling for Cinderella 7 times, it never took him more than 82 pulls before obtaining a limited 5 star.\n\n# Pull results by \u68c9\u82b1\u5927\u54e5\u54e5(Mianhua):\n\n[Video Link](https://b23.tv/RtDyyCm)\n\n\\- P0 Cinderella: 84 Pulls (Gratia at 75)\n\n\\- P1 Cinderella: 86 Pulls\n\n\\- P2 Cinderella: 83 Pulls (Cynthia at 28)\n\n\\- P3 Cinderella: 82 Pulls (Tinsley at 37)\n\n\\- P4 Cinderella: 78 Pulls (Gratia at 40)\n\n\\- P5 Cinderella: 65 Pulls\n\n\\- P6 Cinderella: 80 Pulls\n\n\\- A1 Burning Stone: 53 Pulls\n\n\\- A2 Burning Stone: 80 Pulls (Hard pity)\n\n\\- A3 Burning Stone: 70 Pulls (Hard Pity, Chivalry at 61)\n\n\\- A4 Burning Stone: 72 Pulls\n\n\\- A5 Burning Stone: 75 Pulls\n\nMinhua also never go beyond 86 pulls before obtaining a limited 5 star. So, does that mean the soft pity system work like Genshin, where it's basically impossible to hit hard pity?\n\n# Soft Pity\n\nThe soft pity for limited characters is 80, which can be found using this formula. 1/((1\u22120.996\\^80)\u00f70.004) = 0.014. It match with the overall probability of 1.4% shown in game.\n\nThe soft pity for limited motives is 75, which can also be found using the same formula. 1/((1\u22120.996\\^75)\u00f70.004) = 0.015. It match with the overall probability of 1.5% shown in game\n\n# What happen if you hit hard pity?\n\nHitting hard pity is possible, but the chance are quite low, and I was only manage to find two instance of this happening\n\n[Example 1](https://b23.tv/v0Qp4vE)\n\n[Example 2](https://b23.tv/9hgc9oA)\n\nIn both cases, you can see the pity is starting over at 90 rather than at 100. And no, you have to hit hard pity to get the 10 pity reduction. [Here's someone obtaining Cinderella on the 98th pull, but the pity still reset back to 100](https://b23.tv/hZqs8Ob)\n\nThe same applies for motives. At [27:29](https://b23.tv/RtDyyCm), you can see Minhua hit hard pity for Burning Stone, and the pity reset to 70 rather than 80. At [28:34](https://b23.tv/RtDyyCm), Minhua hit hard pity twice in a row, yet the counter reset to 80 instead of 70.\n\n# Conclusion\n\nWith all of these data gather, I can say this with certainty.\n\n\\- **Soft pity start at 80 for limited characters, and 75 for limited motives. The soft pity chance increase isn't as much as other gacha game like Genshin or HSR, and it's possible to hit hard pity, although the chance is really low**\n\n\\- **If you reach hard pity, your next pity will start at 10 less than of the original. However if you reach hard pity twice in a row, the second hard pity will reset you to the original count, rather than 10 less like the first time**"
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 5   \u2022   \ud83d\udd50 <t:1797526823:f> \u2022 \ud83d\udcdc Page 1/2"
+              "content": "-# \ud83d\udcac 22 \ud83d\udc4d 39   \u2022   \ud83d\udd50 <t:1797526823:f> \u2022 \ud83d\udcdc Page 1/2"
             },
             {
               "type": 14,
@@ -89,17 +74,38 @@
         }
       ]
     },
-    "continuations": [],
+    "continuations": [
+      {
+        "flags": 32768,
+        "components": [
+          {
+            "type": 17,
+            "accent_color": 16729344,
+            "components": [
+              {
+                "type": 10,
+                "content": "Please help me shared this post! It took me 3 hours to research this and I want to let people know that there is a soft pity system in the game!"
+              },
+              {
+                "type": 10,
+                "content": "-# \ud83d\udcdc Page 2/2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
     "continuation_next": 1,
     "message_ids": [
       "1583169553649635531",
       "1583169557864910879"
     ],
-    "last_checked": 1797527436.7163143,
+    "last_checked": 1797529256.2191243,
     "message_id": "1583169553649635531",
     "relay_auto_edit": true,
-    "relay_revision": 1,
-    "continuation_completed_at": 1797527436.7164352
+    "relay_revision": 2,
+    "continuation_completed_at": 1797529256.2191224,
+    "edited_at": 1797529256.2206883
   },
   "WutheringWavesLeaks_1yjz3zh": {
     "subreddit": "WutheringWavesLeaks",
@@ -238,96 +244,6 @@
     ],
     "youtube_message_id": "1581712464867885077",
     "edited_at": 1797187236.0221791
-  },
-  "WutheringWavesLeaks_1yn1460": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yn1460/wuwa_iphone_18_pro_collab_pv/",
-    "message_id": "1583094089446981744",
-    "delivered_at": 1797509438,
-    "published_ts": 1797509173,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Wuwa \u00d7 iPhone 18 Pro Collab PV](https://www.reddit.com/r/WutheringWavesLeaks/comments/1yn1460/wuwa_iphone_18_pro_collab_pv/)\n*by PriscentSnow in r/WutheringWavesLeaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fpnnhppoj148i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fpnnhppoj148i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 13   \u2022   \ud83d\udd50 <t:1797509173:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/WutheringWavesLeaks/comments/1yn1460/wuwa_iphone_18_pro_collab_pv/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
   },
   "Zenlesszonezeroleaks__1yn2vyd": {
     "subreddit": "Zenlesszonezeroleaks_",
