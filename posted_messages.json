@@ -326,18 +326,20 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/s068hgfdkz7i1.png"
-                  }
+                  },
+                  "spoiler": true
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/5eeagvzdkz7i1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 13   \u2022   \ud83d\udd50 <t:1797454944:f>"
+              "content": "-# \ud83d\udcac 23 \ud83d\udc4d 134   \u2022   \ud83d\udd50 <t:1797454944:f>"
             },
             {
               "type": 14,
@@ -391,7 +393,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1582867569285529772"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797473442.911248,
+    "last_checked": 1797473442.911249,
+    "edited_at": 1797473442.9135711
   },
   "SilverPalaceLeak_1ymo3t4": {
     "subreddit": "SilverPalaceLeak",
