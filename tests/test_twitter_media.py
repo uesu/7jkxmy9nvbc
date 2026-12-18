@@ -37,17 +37,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Match the smoke/signal suites: these tests never open a connection, so
 # lightweight stubs keep the suite runnable in offline/minimal sandboxes.
-try:
-    import aiohttp  # noqa: F401
-    import feedparser  # noqa: F401
-    import dotenv  # noqa: F401
-except ImportError:
-    for name in ("aiohttp", "feedparser", "dotenv"):
-        if name not in sys.modules:
-            sys.modules[name] = types.ModuleType(name)
+# `__import__` registers the module in sys.modules without binding an unused
+# name; a stub is created only for a module that is really missing.
+_stubbed = []
+for _name in ("aiohttp", "feedparser", "dotenv"):
+    try:
+        __import__(_name)
+    except ImportError:
+        if _name not in sys.modules:
+            sys.modules[_name] = types.ModuleType(_name)
+        _stubbed.append(_name)
+if "aiohttp" in _stubbed:
     sys.modules["aiohttp"].ClientSession = object
     sys.modules["aiohttp"].ClientTimeout = lambda total=None: None
+if "feedparser" in _stubbed:
     sys.modules["feedparser"].parse = lambda *a, **k: None
+if "dotenv" in _stubbed:
     sys.modules["dotenv"].load_dotenv = lambda *a, **k: None
 
 failures = []

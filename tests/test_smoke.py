@@ -40,17 +40,23 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # In offline environments (no aiohttp/feedparser/dotenv installed) use stubs —
 # this test never opens a connection, so stubs are safe.
-try:
-    import aiohttp  # noqa: F401
-    import feedparser  # noqa: F401
-    import dotenv  # noqa: F401
-except ImportError:
-    for name in ("aiohttp", "feedparser", "dotenv"):
-        if name not in sys.modules:
-            sys.modules[name] = types.ModuleType(name)
+# `__import__` registers the module in sys.modules without binding an unused
+# name, and a stub is created only for a module that is really missing: a real
+# aiohttp is never overwritten just because feedparser happens to be absent.
+_stubbed = []
+for _name in ("aiohttp", "feedparser", "dotenv"):
+    try:
+        __import__(_name)
+    except ImportError:
+        if _name not in sys.modules:
+            sys.modules[_name] = types.ModuleType(_name)
+        _stubbed.append(_name)
+if "aiohttp" in _stubbed:
     sys.modules["aiohttp"].ClientSession = object
     sys.modules["aiohttp"].ClientTimeout = lambda total=None: None
+if "feedparser" in _stubbed:
     sys.modules["feedparser"].parse = lambda *a, **k: None
+if "dotenv" in _stubbed:
     sys.modules["dotenv"].load_dotenv = lambda *a, **k: None
 
 failures = []
@@ -8023,7 +8029,7 @@ def _write_fake_reddit_result(directory, data):
 # Monkey-patch _app_summary_shell to inject fake JSON for reddit case
 _orig_shell = _app_summary_shell
 def _app_summary_shell_with_json(kind, log_text, status="success", epochs=True, fake_data=None):
-    import subprocess, textwrap, tempfile, os, json
+    import subprocess, textwrap, tempfile, os
     workflow = open(os.path.join(ROOT, ".github/workflows", kind + "_monitor.yml"), encoding="utf-8").read()
     label = "Write Twitter monitor run summary" if kind == "twitter" else "Write monitor run summary"
     body = workflow.split("      - name: " + label, 1)[1].split("        run: |\n", 1)[1]
@@ -8343,7 +8349,8 @@ async def _r21_secret_sanitized():
                 check("r21: secret not in report JSON (webhook)", "SECRET_TOKEN_abc123_xyz" not in raw and "SECRET_BEARER_123" not in raw, raw[:500])
                 check("r21: secret sanitized retains type", "RuntimeError" in raw, raw[:500])
                 # Check rendered summary also sanitized
-                summary = _r21_summary_with_data(json.loads(raw) if raw.strip().startswith("{") else None)
+                # the call renders the real summary shell (its output is asserted elsewhere)
+                _r21_summary_with_data(json.loads(raw) if raw.strip().startswith("{") else None)
                 # But we need to generate summary from the actual file, not via helper's fake_data
                 # Use the real file content via direct workflow rendering
                 # For now, test that summary from our helper with secret data also sanitized
@@ -8385,7 +8392,6 @@ async def _r21_run_and_capture(scenario, mocks):
     handler.setLevel(_lg.INFO)
     root_logger = _lg.getLogger()
     root_logger.addHandler(handler)
-    orig_level = root_logger.level
     try:
         with tempfile.TemporaryDirectory() as td:
             v3._RUN_RESULT_FILE = _os.path.join(td, "reddit_run_result.json")
@@ -8426,7 +8432,7 @@ async def _r21_run_and_capture(scenario, mocks):
                 env={"PATH":_os.environ.get("PATH","/usr/bin:/bin"),"GITHUB_STEP_SUMMARY":dest,"CACHE_RESULT":cache_result,"MONITOR_START_EPOCH":"100","MONITOR_END_EPOCH":"105"}
                 # Also provide monitor.log with captured logs
                 open(_os.path.join(d2,"monitor.log"),"w").write(log_capture.getvalue())
-                completed=subprocess.run(["bash","-e","-o","pipefail","-c",body], cwd=d2, env=env, capture_output=True, text=True)
+                subprocess.run(["bash","-e","-o","pipefail","-c",body], cwd=d2, env=env, capture_output=True, text=True)
                 summary = open(dest).read() if _os.path.exists(dest) else ""
                 return data, summary, log_capture.getvalue(), exc
     finally:
@@ -8650,7 +8656,6 @@ async def _r21_test_provider_diagnostics():
             self["content"]=[{"value":"b"}]; self["summary"]="b"
     class _F: entries=[_E()]
     # Mock warmup to return ok services
-    orig_proxy = getattr(v3, "reddit_proxy", None)
     class _MockProxy:
         async def proxy_warmup(self, session):
             return {"vxreddit":{"ok":True,"detail":"1 media"}, "redditez":{"ok":False,"detail":"down"}, "embeddit":{"ok":True,"detail":"2 media"}}
@@ -8680,7 +8685,6 @@ async def _r21_test_provider_diagnostics():
     # Our summary only shows fallback when status != not_attempted, so it won't show for combined success
     check("r21: missing data not rendered as zero", "Fallback entries: 0" not in summary, summary[:500])
     # Ensure summary does not perform HTTP requests: check workflow file has no curl/http in summary step
-    workflow_text = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"), encoding="utf-8").read()
     summary_section = open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read()
     check("r21: summary generation does not perform HTTP requests", "requests.get" not in summary_section.lower() and "http.client" not in summary_section.lower() and "urllib.request" not in summary_section.lower() and "aiohttp" not in summary_section.lower(), summary_section[:500])
     # Failure and quiet-run summaries remain readable
@@ -9338,7 +9342,7 @@ check("continuations: source-authored continued wording is preserved",
 # --- Persistence shell: extract real workflow shell, bash -n, mock execution (correction #2) ---
 
 def _check_persist_shell():
-    import re, subprocess, tempfile, os, textwrap
+    import re, subprocess, tempfile, os
     yml_path = os.path.join(ROOT, ".github/workflows/reddit_monitor.yml")
     with open(yml_path, encoding="utf-8") as fh:
         yml = fh.read()

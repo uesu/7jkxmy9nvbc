@@ -6932,7 +6932,7 @@ async def proxy_video_quality_upgrade(session: aiohttp.ClientSession, vid: str |
     extra probe happens only on Reddit-video posts (never on image, GIF,
     photo or gallery paths).
     """
-    global _video_quality_budget_used, current_run_stats
+    global _video_quality_budget_used
     if not vid or not base_url:
         return base_url
     mode = VIDEO_QUALITY_MODE if VIDEO_QUALITY_MODE in VIDEO_QUALITY_MODES else "balanced"
@@ -7996,7 +7996,6 @@ def _motion_video_url(item: dict | None) -> str | None:
 
 def _log_media_outcome(label: str, media: list, *, fallback_reason: str | None = None,
                        provider_hint: str | None = None):
-    global current_run_stats
     kinds = [x.get("kind") for x in media if isinstance(x, dict)]
     kind = kinds[0] if kinds else "none"
     provider = "none"
@@ -10684,7 +10683,6 @@ async def main():
                             _outcome = "sub_mismatch"
                         elif isinstance(_rpost, dict):
                             _rtitle = str(_rpost.get("title") or "")
-                            _rbody = str(_rpost.get("selftext") or "")
                             try:
                                 _rpub = (float(_rpost.get("created_utc") or 0)
                                          or float(_rrec.get("published_ts") or 0))
