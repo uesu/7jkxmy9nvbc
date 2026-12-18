@@ -215,6 +215,7 @@
 #   run: python "testing area/reddit_main_v3.py"
 # ---------------------------------------------------------------------------
 import os
+import copy
 import pathlib
 import tempfile
 import math
@@ -445,6 +446,14 @@ REDDIT_MEDIA_HEAL_CARRY_FILE = "reddit_media_heal_carry.json"
 REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN = 20
 REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS = 100
 REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES = (20, 40, 60)
+# A Bilibili tile that could not be resolved at delivery time (EmbedEZ outage,
+# no key issued for that video, a probe timeout) leaves a correct card with the
+# original link and no video. The same bounded repair path adds the tile to the
+# SAME message once a later attempt resolves it — it never reposts and never
+# rewrites anything else on the card. Resolution attempts are the expensive
+# part, so a run only re-tries this many of them.
+BILIBILI_HEAL_MAX_PER_RUN = 5
+BILIBILI_HEAL_RETRY_DELAY = 2.0
 
 # ---------------------------------------------------------------------------
 # ■ ROUND 64 (Pristine Listing Protocol, 2026-10-05) — UPDATE 2026-10-21
@@ -857,6 +866,13 @@ def _init_run_stats():
         "heal_carry_resolved": 0,
         "heal_carry_expired": 0,
         "heal_carry_dropped": 0,
+        # Bilibili tile repair (separate from the Reddit proxy-video ladder:
+        # there is no Discord "unresolved" evidence to read — the tile was
+        # simply never resolved, so a later resolution is the repair).
+        "heal_bilibili_queued": 0,
+        "heal_bilibili_patched": 0,
+        "heal_bilibili_resolved": 0,
+        "heal_bilibili_carry_pending": 0,
         # Redlib instance reachability telemetry (REDLIB-REACH)
         "redlib_reach": None,
         "redlib_reach_answered": None,
@@ -1435,12 +1451,6 @@ VIDEO_PROBE_BYTES = 64 * 1024
 #   TEST_POST_ID=<sub>/<post_id>  -> process exactly that post (bypasses feed)
 #   DRY_RUN=1                     -> build + log payloads, never touch Discord/cache
 TEST_POST_ID = os.getenv("TEST_POST_ID", "").strip()
-# Edit-only refresh: an explicit workflow_dispatch target plus the exact cached
-# Discord message IDs is required. This never falls back to a fresh POST.
-RELAY_REFRESH_POST = os.getenv("RELAY_REFRESH_POST", "").strip()
-RELAY_REFRESH_EXPECTED_MESSAGE_IDS = tuple(
-    item.strip() for item in os.getenv("RELAY_REFRESH_EXPECTED_MESSAGE_IDS", "").split(",")
-    if item.strip())
 DRY_RUN = os.getenv("DRY_RUN", "0").strip().lower() in ("1", "true", "yes", "on")
 
 # Discohook share-link preview (public API, no key — see the function).
@@ -3531,12 +3541,16 @@ async def fetch_intake_records(session: aiohttp.ClientSession, now: float) -> di
             continue
         out["seen"] += 1
         sub = _subreddit_by_name(rec["sub"])
-        if not sub or rec["id"] in by_id:
+        # Identity is (subreddit, post id) — the same pair every downstream
+        # key and cache entry uses. Keying by id alone let one engine's copy
+        # silently delete another tracked subreddit's record for the same id.
+        # A repeat within ONE subreddit is still deduped (newest wins).
+        if not sub or (sub, rec["id"]) in by_id:
             continue
         rec["sub"] = sub
         rec["_message_id"] = str(m["id"])
         rec["_attachment"] = _intake_attachment_url(m)
-        by_id[rec["id"]] = rec
+        by_id[(sub, rec["id"])] = rec
         records.append(rec)
     out["updates"] = len(updates)
     _INTAKE_UPDATES.update(updates)
@@ -8634,6 +8648,7 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
         str((post_json or {}).get("url") or ""),
         str((post_json or {}).get("selftext") or ""),
     )
+    _bilibili_unresolved = []
     if _bilibili_sources:
         _bilibili_media = await resolve_bilibili_video_media(
             session, _bilibili_sources, label=label or "bilibili")
@@ -8641,6 +8656,11 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
             media.extend(_bilibili_media)
             has_video = True
             media_provider = media_provider or "embedez"
+        else:
+            # The card is still correct (the source link stays as authored), so
+            # delivery continues — but the miss is REMEMBERED, not swallowed: the
+            # delivery loop queues one bounded repair for this exact message.
+            _bilibili_unresolved = list(_bilibili_sources)
 
     # Round 38a (2026-09-30): link posts carry the YouTube URL as the
     # DESTINATION (youtu.be/... as the post URL, a bare URL line in the
@@ -8701,6 +8721,9 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
         "full_mode": bool(post_json),
         "media_provider": media_provider,
         "proxy_media_used": proxy_media_used,
+        # Bilibili sources that were detected but produced no tile this run;
+        # empty for every post without a Bilibili link (and for a resolved one).
+        "bilibili_unresolved": _bilibili_unresolved,
         # Round 112: only the relay base sets this; RSS / Arctic / proxy /
         # TEST_POST bases have no flag source, so they stay exactly as before.
         "spoiler": bool(base.get("spoiler")),
@@ -9186,6 +9209,18 @@ def _unresolved_healable_video_items(message: dict | None, data: dict) -> list[s
             if url in video_urls]
 
 
+def _bilibili_heal_message_ids(label: str, message_id: str, posted_messages) -> list[str]:
+    """Every page of the delivered card, main first (max 3 reads per repair)."""
+    ids = [str(message_id)] if message_id else []
+    record = (posted_messages or {}).get(label) if isinstance(posted_messages, dict) else None
+    if isinstance(record, dict):
+        for raw in [record.get("message_id")] + list(record.get("message_ids") or []):
+            mid = str(raw or "").strip()
+            if mid and mid not in ids:
+                ids.append(mid)
+    return ids[:3]
+
+
 def _reddit_heal_stat(name: str, amount: int = 1) -> None:
     if isinstance(current_run_stats, dict):
         current_run_stats[name] = current_run_stats.get(name, 0) + amount
@@ -9270,6 +9305,320 @@ async def heal_proxy_video_message(session, webhook_url: str, message_id: str,
         return "carry"
 
 
+def _payload_has_media_url(components, url: str) -> bool:
+    """Is this exact media URL already on the card? (no request, no guessing)"""
+    if not url:
+        return False
+    for container in components if isinstance(components, list) else []:
+        if not isinstance(container, dict):
+            continue
+        for child in container.get("components") or []:
+            if not isinstance(child, dict) or child.get("type") != 12:
+                continue
+            for item in child.get("items") or []:
+                if isinstance(item, dict) and (item.get("media") or {}).get("url") == url:
+                    return True
+    return False
+
+
+def _text_mentions_bilibili_source(content: str, sources) -> bool:
+    """Does this text component carry one of the queued Bilibili links?
+
+    Matched on the raw URL *and* on the BV identity, so a card whose body says
+    `bilibiliez.com/video/BV…/en` still anchors its `bilibili.com/video/BV…`
+    source (and the reverse).
+    """
+    text = (content or "").lower()
+    if not text:
+        return False
+    for source in sources or []:
+        raw = str(source or "").strip().lower()
+        if not raw:
+            continue
+        if raw in text:
+            return True
+        identity, _canonical = _bilibili_url_identity(source)
+        if identity and identity.lower() in text:
+            return True
+    return False
+
+
+def _insert_component(container: dict, index: int, gallery_item: dict,
+                      *, grow: bool = True) -> bool:
+    """Insert a gallery at `index`, or append its item to a gallery with room.
+
+    `grow` is the caller's budget decision. A live card may hold well over ten
+    children in one container — a production page renders with 17 — so the real
+    limit is Discord's 40-component message cap, which the caller checks first.
+    When growing is not allowed (the message is at the cap, or Discord refused
+    the shape) the tile merges into a gallery with room instead; galleries stay
+    at MEDIA_PER_GALLERY items. Neither possible: the card is left untouched,
+    never forced.
+    """
+    children = container.get("components")
+    if not isinstance(children, list):
+        return False
+    if grow:
+        children.insert(max(0, min(index, len(children))), gallery_item)
+        return True
+    for child in children:
+        if not isinstance(child, dict) or child.get("type") != 12:
+            continue
+        items = child.get("items")
+        if isinstance(items, list) and len(items) < MEDIA_PER_GALLERY:
+            items.extend(gallery_item["items"])
+            return True
+    return False
+
+
+def insert_bilibili_tile(payload: dict, sources, tile_url: str,
+                         *, merge_only: bool = False) -> tuple[dict | None, str]:
+    """Add one video tile to an existing card payload; never rewrites the rest.
+
+    Placement mirrors delivery: right after the text paragraph that carries the
+    source link; a post whose link was only the destination (no body mention)
+    gets it before the stats line of the LAST page, exactly where the delivery
+    path appends unreferenced media. A card already at the 40-component cap (or
+    `merge_only`, used when Discord rejects the placement) merges the tile into
+    a gallery with room instead of growing the card. Returns (payload, outcome)
+    with outcome in {inserted, duplicate, no_room, invalid}.
+    """
+    if not isinstance(payload, dict) or not tile_url:
+        return None, "invalid"
+    containers = payload.get("components")
+    if not isinstance(containers, list) or not containers:
+        return None, "invalid"
+    if _payload_has_media_url(containers, tile_url):
+        return None, "duplicate"
+    grow = not merge_only and _count_v2_components(containers) + 1 <= _V2_COMPONENT_CAP
+    # Mirror the card's own spoiler treatment: a spoilered post's photos are
+    # already blurred, so a repaired video tile must not leak its face.
+    _spoiler = any(isinstance(item, dict) and item.get("spoiler")
+                   for container in containers if isinstance(container, dict)
+                   for child in container.get("components") or [] if isinstance(child, dict)
+                   for item in child.get("items") or [])
+    tile_item = {"media": {"url": tile_url}}
+    if _spoiler:
+        tile_item["spoiler"] = True
+    gallery_item = {"type": 12, "items": [tile_item]}
+    for container in containers:
+        if not isinstance(container, dict):
+            continue
+        for index, child in enumerate(container.get("components") or []):
+            if (isinstance(child, dict) and child.get("type") == 10
+                    and _text_mentions_bilibili_source(child.get("content"), sources)):
+                if _insert_component(container, index + 1, gallery_item, grow=grow):
+                    return payload, "inserted"
+                return None, "no_room"
+    # No body mention (link-post destination, or a source Discord kept out of
+    # the text): append like the delivery path does, before the stats line.
+    for container in reversed([c for c in containers if isinstance(c, dict)]):
+        children = container.get("components") or []
+        for index, child in enumerate(children):
+            content = (child.get("content") or "") if isinstance(child, dict) else ""
+            if (isinstance(child, dict) and child.get("type") == 10
+                    and content.startswith("-#") and ("\U0001f4ac" in content or "\U0001f551" in content)):
+                if _insert_component(container, index, gallery_item, grow=grow):
+                    return payload, "inserted"
+                return None, "no_room"
+    for container in reversed([c for c in containers if isinstance(c, dict)]):
+        children = container.get("components") or []
+        for index, child in enumerate(children):
+            if isinstance(child, dict) and child.get("type") in (1, 14):
+                if _insert_component(container, index, gallery_item, grow=grow):
+                    return payload, "inserted"
+                return None, "no_room"
+    if isinstance(containers[-1], dict) and _insert_component(
+            containers[-1], len(containers[-1].get("components") or []), gallery_item, grow=grow):
+        return payload, "inserted"
+    return None, "no_room"
+
+
+async def _bilibili_tile_present(session, webhook_url: str, message_ids,
+                                 tile_urls) -> bool | None:
+    """True when EVERY given tile is live on a readable page; None when none is.
+
+    A card can need more than one tile (a post with several Bilibili links), and
+    they may sit on different pages, so every readable page is checked.
+    """
+    wanted = [str(u).strip() for u in (tile_urls if isinstance(tile_urls, (list, tuple, set))
+                                       else [tile_urls]) if str(u).strip()]
+    if not wanted:
+        return None
+    missing = set(wanted)
+    read_any = False
+    for message_id in [str(m).strip() for m in (message_ids or []) if str(m).strip()][:3]:
+        url = f"{webhook_url}/messages/{message_id}?with_components=true"
+        try:
+            async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                if response.status != 200:
+                    continue
+                current = await response.json(content_type=None)
+        except Exception:
+            continue
+        if not isinstance(current, dict):
+            continue
+        read_any = True
+        missing = {u for u in missing
+                   if not _payload_has_media_url(current.get("components"), u)}
+        if not missing:
+            return True
+    return False if read_any else None
+
+
+async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
+                                label: str, *, known_tile_urls=()) -> tuple[str, int | None, list]:
+    """Resolve once and add the missing tiles to the already-delivered card.
+
+    A post can carry several Bilibili links, so EVERY resolved tile is inserted
+    (each after its own source paragraph) in a single PATCH — a manual repair of
+    the `1yn7m8f` card needed five, and repairing only the first would leave the
+    card in exactly the state a hand edit had to fix.
+
+    Returns (outcome, retry_at, tile_urls) with outcome in {resolved, carry,
+    drop}. Nothing is posted and nothing else on the card is rewritten: the
+    tiles are inserted into the live message and the PATCH is verified with one
+    read. A miss stays "carry" for a bounded later attempt.
+    """
+    if not webhook_url or not PROXY_VIDEO_HEAL:
+        return "drop", None, []
+    ids = [str(m).strip() for m in (message_ids or []) if str(m).strip()][:3]
+    if not ids:
+        return "drop", None, []
+    cleaned = [str(u).strip() for u in (sources or []) if str(u).strip()][:BILIBILI_VIDEO_LINK_LIMIT]
+    known = [str(u).strip() for u in (known_tile_urls if isinstance(known_tile_urls, (list, tuple, set))
+                                      else [known_tile_urls]) if str(u).strip()]
+    if known:
+        # We already pushed these tiles once: a read settles it without spending
+        # another EmbedEZ lookup. `None` means no page could be read at all —
+        # keep the record rather than guess.
+        present = await _bilibili_tile_present(session, webhook_url, ids, known)
+        if present is True:
+            logging.info(f"[{label}] Bilibili media heal resolved: every tile is live on the card.")
+            _reddit_heal_stat("heal_bilibili_resolved")
+            return "resolved", None, known
+        if present is None:
+            return "carry", None, known
+    if not cleaned:
+        return "drop", None, known
+    media = await resolve_bilibili_video_media(session, cleaned, label=f"{label}-heal")
+    if not media:
+        logging.info(f"[{label}] Bilibili media heal: still unresolved "
+                     f"({len(cleaned)} source(s)); carrying for a later run.")
+        return "carry", None, known
+    tiles = []
+    for item in media:
+        tile_url = str((item or {}).get("url") or "").strip()
+        if not tile_url:
+            continue
+        _sources = [str(u).strip() for u in ((item or {}).get("bilibili_sources") or cleaned)
+                    if str(u).strip()]
+        tiles.append((tile_url, _sources or cleaned))
+    if not tiles:
+        return "drop", None, known
+    tiles = tiles[:BILIBILI_VIDEO_LINK_LIMIT]
+    tile_urls = [tile_url for tile_url, _srcs in tiles]
+    read_any = False
+    outcome_seen = ""
+    for message_id in ids:
+        url = f"{webhook_url}/messages/{message_id}?with_components=true"
+        try:
+            async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
+                if response.status in (401, 403, 404):
+                    continue
+                if response.status != 200:
+                    continue
+                current = await response.json(content_type=None)
+        except Exception as exc:
+            logging.info(f"[{label}] Bilibili media heal deferred: read {type(exc).__name__}.")
+            continue
+        if not isinstance(current, dict) or not isinstance(current.get("components"), list):
+            continue
+        read_any = True
+        candidate = {"components": copy.deepcopy(current["components"])}
+        inserted_here, already_here = [], []
+        # Reverse order: every tile lands immediately after its anchor paragraph,
+        # so inserting the last reference first makes the finished card show the
+        # tiles in body order — the order a normal delivery produces.
+        for tile_url, _sources in reversed(tiles):
+            if _payload_has_media_url(candidate["components"], tile_url):
+                if tile_url not in already_here:
+                    already_here.append(tile_url)
+                outcome_seen = "duplicate"
+                continue
+            updated, outcome = insert_bilibili_tile(candidate, _sources, tile_url)
+            outcome_seen = outcome
+            if outcome == "inserted" and updated:
+                candidate = updated
+                inserted_here.append(tile_url)
+        if not inserted_here:
+            if len(already_here) == len(tiles):
+                # Every tile is already live (an earlier PATCH landed): done.
+                logging.info(f"[{label}] Bilibili media heal resolved: the tile(s) are already "
+                             "on the card.")
+                _reddit_heal_stat("heal_bilibili_resolved")
+                return "resolved", None, tile_urls
+            logging.info(f"[{label}] Bilibili media heal: page {message_id} cannot take the tile "
+                         f"({outcome_seen}); trying the next page.")
+            continue
+        body = {"components": candidate["components"]}
+        if isinstance(current.get("flags"), int):
+            body["flags"] = current["flags"]
+
+        async def _send(payload_body):
+            """One PATCH; a transport error comes back as the exception itself."""
+            try:
+                async with session.patch(url, json=payload_body,
+                                         timeout=aiohttp.ClientTimeout(total=15)) as response:
+                    return response.status, getattr(response, "headers", None)
+            except Exception as exc:
+                return exc, None
+
+        status, headers = await _send(body)
+        if status == 400:
+            # Discord refused the shape (a container it will not grow, for one).
+            # Do not lose the tiles: merge them into galleries with room and try
+            # that shape once. A plain 400 leaves the card untouched, so this
+            # cannot half-apply anything.
+            merged = {"components": copy.deepcopy(current["components"])}
+            merged_any = False
+            for tile_url, _sources in tiles:
+                updated, outcome = insert_bilibili_tile(merged, _sources, tile_url,
+                                                       merge_only=True)
+                if outcome == "inserted" and updated:
+                    merged = updated
+                    merged_any = True
+            if merged_any:
+                body = {"components": merged["components"]}
+                if isinstance(current.get("flags"), int):
+                    body["flags"] = current["flags"]
+                logging.info(f"[{label}] Bilibili media heal: Discord refused the placement; "
+                             "retrying with the tile(s) merged into an existing gallery.")
+                status, headers = await _send(body)
+        if isinstance(status, BaseException):
+            logging.warning(f"[{label}] Bilibili media heal deferred after edit {type(status).__name__}.")
+            return "carry", None, tile_urls
+        if status in (401, 403, 404) or (400 <= status < 500 and status != 429):
+            logging.info(f"[{label}] Bilibili media heal dropped: edit HTTP {status}.")
+            return "drop", None, tile_urls
+        if status not in (200, 204):
+            logging.warning(f"[{label}] Bilibili media heal deferred after edit HTTP "
+                            f"{status}.")
+            retry_at = _reddit_heal_retry_after(headers or {}, int(time.time()))
+            return "carry", retry_at, tile_urls
+        _reddit_heal_stat("heal_bilibili_patched")
+        logging.info(f"[{label}] Bilibili media heal PATCH accepted on page {message_id} "
+                     f"({len(inserted_here)} tile(s)); verifying with one read.")
+        verified = await _bilibili_tile_present(session, webhook_url, ids, tile_urls)
+        if verified is True:
+            _reddit_heal_stat("heal_bilibili_resolved")
+            return "resolved", None, tile_urls
+        return "carry", None, tile_urls
+    if not read_any:
+        return "carry", None, tile_urls          # every read failed: transient
+    return ("drop", None, tile_urls) if outcome_seen == "no_room" else ("carry", None, tile_urls)
+
+
 def load_reddit_media_heal_carry(path: str | None = None) -> dict:
     path = path or REDDIT_MEDIA_HEAL_CARRY_FILE
     if not os.path.exists(path):
@@ -9320,11 +9669,18 @@ def reddit_media_heal_record(message_id: str, payload: dict, key: str,
 
 
 def _reddit_heal_record_is_sane(record) -> bool:
-    if (not isinstance(record, dict) or not isinstance(record.get("payload"), dict)
+    if (not isinstance(record, dict)
             or not record.get("message_id") or not record.get("subreddit")
             or record.get("first_seen") is None
             or not isinstance(record.get("queued_urls"), list)
             or not any(isinstance(url, str) and url.strip() for url in record["queued_urls"])):
+        return False
+    if record.get("kind") == "bilibili":
+        # A Bilibili repair carries no payload: it resolves the video again and
+        # inserts one tile into the live message, so there is nothing to replay.
+        if record.get("message_ids") is not None and not isinstance(record.get("message_ids"), list):
+            return False
+    elif not isinstance(record.get("payload"), dict):
         return False
     try:
         for field in ("first_seen", "last_checked", "runs", "next_edit_at"):
@@ -9369,6 +9725,61 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
     result = {key: record for key, record in ordered if key not in active_keys}
     totals = {"resolved": 0, "patched": 0, "kept": 0, "expired": 0, "dropped": 0}
 
+    bilibili_budget = {"left": BILIBILI_HEAL_MAX_PER_RUN}
+
+    async def check_bilibili(key, record, webhook_url, age_min):
+        """Later-run repair of a card whose Bilibili tile never resolved.
+
+        Resolution is the costly step, so a backoff that has not expired costs
+        no request at all, and only BILIBILI_HEAL_MAX_PER_RUN records resolve
+        per run. A resolved tile is inserted into the live message and verified;
+        anything else is kept inside the same five-hour window as the Reddit
+        repair records.
+        """
+        try:
+            next_edit_at = int(record.get("next_edit_at") or 0)
+        except (TypeError, ValueError):
+            next_edit_at = 0
+        if next_edit_at > now:
+            totals["kept"] += 1
+            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile still missing; next attempt in "
+                         f"{max(1, round((next_edit_at - now) / 60))} min (no request).")
+            return record
+        if bilibili_budget["left"] <= 0:
+            totals["kept"] += 1
+            logging.info(f"MEDIA-HEAL CARRY {key}: per-run Bilibili resolution budget "
+                         f"({BILIBILI_HEAL_MAX_PER_RUN}) is spent; keeping.")
+            return record
+        bilibili_budget["left"] -= 1
+        _reddit_heal_stat("heal_carry_checked")
+        _known = record.get("tile_urls")
+        if not isinstance(_known, list):
+            # Older records stored a single tile under `tile_url`.
+            _known = [record["tile_url"]] if record.get("tile_url") else []
+        outcome, retry_at, tile_urls = await heal_bilibili_message(
+            session, webhook_url, record.get("message_ids") or [record["message_id"]],
+            record.get("queued_urls") or [], key, known_tile_urls=_known)
+        if outcome == "resolved":
+            totals["resolved"] += 1
+            _reddit_heal_stat("heal_carry_resolved")
+            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile resolved after {age_min:.0f} min.")
+            return None
+        if outcome == "drop":
+            totals["dropped"] += 1
+            _reddit_heal_stat("heal_carry_dropped")
+            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili repair cannot be performed; dropped.")
+            return None
+        runs = int(record.get("runs") or 0) + 1
+        delay = max(1, (retry_at - now) if retry_at else _reddit_heal_backoff_seconds(runs))
+        updated = dict(record, last_checked=now, runs=runs, next_edit_at=now + delay)
+        updated.pop("tile_url", None)
+        if tile_urls:
+            updated["tile_urls"] = list(tile_urls)
+        totals["kept"] += 1
+        logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile still missing after {age_min:.0f} min; "
+                     f"retry in {delay // 60} min.")
+        return updated
+
     async def check_one(key, record):
         raw_first_seen = record.get("first_seen")
         first_seen = int(now if raw_first_seen is None else raw_first_seen)
@@ -9384,6 +9795,8 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
             logging.warning(f"MEDIA-HEAL CARRY {key}: webhook unavailable for {record['subreddit']}; retaining until expiry.")
             totals["kept"] += 1
             return record
+        if record.get("kind") == "bilibili":
+            return await check_bilibili(key, record, webhook_url, age_min)
         _reddit_heal_stat("heal_carry_checked")
         message_url = f"{webhook_url}/messages/{record['message_id']}?with_components=true"
         try:
@@ -9471,6 +9884,8 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
         result[key] = {k: v for k, v in item.items() if k != "key"}
     if isinstance(current_run_stats, dict):
         current_run_stats["heal_carry_pending"] = len(result)
+        current_run_stats["heal_bilibili_carry_pending"] = sum(
+            1 for rec in result.values() if isinstance(rec, dict) and rec.get("kind") == "bilibili")
     if active or leftovers:
         logging.info("MEDIA-HEAL CARRY SUMMARY: "
                      f"checked={len(active)} resolved={totals['resolved']} "
@@ -9628,6 +10043,10 @@ def test_post_intake_candidate(intake: dict, subreddit: str, post_id: str,
     """The relay-backed TEST_POST_ID candidate, or None if the current relay
     window does not contain that exact post. Never reaches into legacy Reddit
     JSON/RSS/Redlib sources while the relay is the selected primary engine.
+
+    The record is matched on (subreddit, post id) — never on the id alone: two
+    tracked subreddits can relay the same post, and an id-only match would hand
+    back the other subreddit's record (wrong permalink, wrong cache key).
     """
     if not isinstance(intake, dict) or intake.get("status") != "ok":
         return None
@@ -9651,63 +10070,6 @@ def test_post_intake_candidate(intake: dict, subreddit: str, post_id: str,
         return (subreddit, path, f"{subreddit}_{target_id}", published,
                 published, entry)
     return None
-
-
-def relay_refresh_intake_candidate(intake: dict, target: str,
-                                   posted_messages: dict,
-                                   expected_message_ids: tuple | list,
-                                   now: float) -> tuple | None:
-    """Build one EDIT-ONLY relay candidate after matching its saved Discord IDs.
-
-    The explicit target is `<subreddit>/<post_id>`. A refresh is rejected unless
-    the latest relay record exists, the saved cache is auto-edit eligible, and
-    the operator-supplied ordered message IDs exactly match the cached main and
-    continuation IDs. A successful live edit is marked consumed in the cache.
-    """
-    parts = str(target or "").strip().split("/", 1)
-    if len(parts) != 2 or not parts[0] or not re.fullmatch(r"[A-Za-z0-9]{5,20}", parts[1]):
-        logging.error("RELAY_REFRESH_POST must be <subreddit>/<post_id>; no delivery will occur.")
-        return None
-    subreddit = _subreddit_by_name(parts[0])
-    if not subreddit:
-        logging.error("RELAY_REFRESH_POST subreddit is not configured; no delivery will occur.")
-        return None
-    candidate = test_post_intake_candidate(intake, subreddit, parts[1], now)
-    if not candidate:
-        logging.error("RELAY_REFRESH_POST not found in the current primary relay intake; no delivery will occur.")
-        return None
-    _sub, path, key, _published, _activity, entry = candidate
-    prior = posted_messages.get(key) if isinstance(posted_messages, dict) else None
-    if not isinstance(prior, dict):
-        logging.error("[%s] refresh refused: no saved delivery record.", key)
-        return None
-    main_id = str(prior.get("message_id") or "")
-    if (not main_id or prior.get("relay_auto_edit") is not True
-            or prior.get("retracted") or prior.get("edit_hold")
-            or prior.get("relay_forced_refresh_at")):
-        logging.error("[%s] refresh refused: saved message is not eligible or was already refreshed.", key)
-        return None
-    if (str(prior.get("subreddit") or "").casefold() != subreddit.casefold()
-            or normalize_reddit_path(str(prior.get("path") or "")) != path):
-        logging.error("[%s] refresh refused: saved delivery identity does not match the relay record.", key)
-        return None
-    cached_ids = [main_id]
-    for raw_id in prior.get("message_ids") or []:
-        message_id = str(raw_id or "")
-        if message_id and message_id not in cached_ids:
-            cached_ids.append(message_id)
-    expected = tuple(str(item).strip() for item in (expected_message_ids or ()) if str(item).strip())
-    if (not expected or any(not re.fullmatch(r"\d{17,20}", item) for item in expected)
-            or expected != tuple(cached_ids)):
-        logging.error("[%s] refresh refused: supplied message IDs do not exactly match the saved delivery.", key)
-        return None
-    if not isinstance(entry, _IntakeEntry):
-        logging.error("[%s] refresh refused: relay candidate shape was invalid.", key)
-        return None
-    entry.message_id = main_id
-    entry.edit_existing = True
-    entry.force_refresh_once = True
-    return candidate
 
 
 # ---------------------------------------------------------------------------
@@ -9824,9 +10186,14 @@ async def main():
         combined_fetch_status = "unavailable"
         combined_entries_val = None
         subreddits_represented_val = None
+        # Bound once, here, because it is READ after the dispatch chain (the
+        # round-98 reclaim gate). Assigned in only some branches before, which
+        # made any early-exiting targeted mode die with UnboundLocalError
+        # instead of reporting its real outcome.
+        relay_primary = INTAKE_READER == "primary"
 
         async with aiohttp.ClientSession() as session:
-            if not DRY_RUN and not TEST_POST_ID and not RELAY_REFRESH_POST:
+            if not DRY_RUN and not TEST_POST_ID:
                 for resume_key, resume_record in list(posted_messages.items()):
                     if not isinstance(resume_record, dict) or not resume_record.get("continuations"):
                         continue
@@ -9864,31 +10231,8 @@ async def main():
             # feed entirely and still runs the delivery loop below.
             native_keys = set()
 
-            # ---- EDIT-ONLY relay refresh: never falls through to POST --------
-            if TEST_POST_ID and RELAY_REFRESH_POST:
-                logging.error("TEST_POST_ID and RELAY_REFRESH_POST cannot be combined; no delivery will occur.")
-                new_posts = []
-                combined_fetch_status = "invalid_targeted_request"
-                run_stats["combined_entries"] = 0
-                run_stats["subreddits_represented"] = 0
-            elif RELAY_REFRESH_POST:
-                refresh_intake = await fetch_intake_records(session, now)
-                run_stats["intake"] = _intake_summary(refresh_intake)
-                run_stats["settings_line"] = _settings_line(
-                    _effective_settings(), run_stats["intake"])
-                refresh_candidate = relay_refresh_intake_candidate(
-                    refresh_intake, RELAY_REFRESH_POST, posted_messages,
-                    RELAY_REFRESH_EXPECTED_MESSAGE_IDS, now)
-                new_posts = [refresh_candidate] if refresh_candidate else []
-                combined_fetch_status = "relay_refresh"
-                run_stats["combined_entries"] = len(refresh_intake.get("records") or [])
-                run_stats["subreddits_represented"] = 1 if refresh_candidate else 0
-                if refresh_candidate:
-                    logging.info("RELAY REFRESH mode: %s — EDIT ONLY after the saved delivery IDs "
-                                 "were verified; no new-card POST fallback is enabled.",
-                                 RELAY_REFRESH_POST)
             # ---- TEST POST mode: rebuild one specific post -------------------
-            elif TEST_POST_ID:
+            if TEST_POST_ID:
                 test_entries = test_post_entries(now)
                 new_posts = test_entries
                 if INTAKE_READER == "primary":
@@ -9937,7 +10281,6 @@ async def main():
                     run_stats["relay_removed_cards"] = await apply_relay_removal_updates(
                         session, posted_messages, now)
                 run_stats["intake"] = _intake_summary(intake)
-                relay_primary = INTAKE_READER == "primary"
                 relay_ready = relay_primary and intake["status"] == "ok"
                 if intake["status"] == "off":
                     logging.info("INTAKE: reader off (INTAKE_READER=off) — old chain.")
@@ -10257,6 +10600,9 @@ async def main():
             # removed -> `last_checked` refreshed and it stays held. Selection is
             # `_reclaim_due`; any archive error is a no-op (fail-open).
             reclaim_sources = {}
+            # No TARGETED run reclaims anything: it appends one record to
+            # `new_posts` and must never deliver a card it was not asked for
+            # (INTAKE_READER=shadow leaves relay_primary False).
             if not is_first_run and not TEST_POST_ID and not relay_primary:
                 _seen_keys = {p[2] for p in new_posts}
                 _reclaim_keys = _reclaim_due(pending, _seen_keys, now,
@@ -10547,6 +10893,7 @@ async def main():
             # Multiple proxy videos warm up concurrently; healthy posts never
             # wait behind a preceding card's repair delay.
             proxy_video_heal_queue = []
+            bilibili_heal_queue = []
             for subreddit, path, unique_key, published_ts, activity_ts, entry in new_posts:
                 main_post_connecting = False
                 # Round 34: double dedup (belt and braces) — collect() already
@@ -10904,8 +11251,6 @@ async def main():
                                 "relay_revision": max(1, int(entry.record.get("revision") or 1)),
                                 "edited_at": time.time(),
                             })
-                            if getattr(entry, "force_refresh_once", False):
-                                _edit_record["relay_forced_refresh_at"] = time.time()
                             run_stats["edited"] += 1
                             save_posted_messages(posted_messages)
                             logging.info("Reddit V3 Edited: %s (relay revision %s)",
@@ -11104,6 +11449,20 @@ async def main():
                                         current_run_stats["heal_queued"] = current_run_stats.get("heal_queued", 0) + 1
                                 except Exception:
                                     pass
+                            if data.get("bilibili_unresolved") and PROXY_VIDEO_HEAL \
+                                    and isinstance(message_json, dict) and message_json.get("id"):
+                                # A Bilibili video was detected but produced no
+                                # tile: the card is correct (the link stays as
+                                # authored), so deliver now and remember the miss
+                                # for one bounded repair against this message.
+                                bilibili_heal_queue.append(
+                                    (webhook_url, unique_key, str(message_json["id"]),
+                                     list(data["bilibili_unresolved"]), subreddit))
+                                _reddit_heal_stat("heal_bilibili_queued")
+                                logging.info(f"[{unique_key}] Bilibili media heal queued: "
+                                             f"{len(data['bilibili_unresolved'])} source(s) "
+                                             "resolved to no tile; the card was delivered with "
+                                             "its original link and the tile is retried.")
                             await asyncio.sleep(1.5)
                         else:
                             if continuations and 400 <= resp.status < 500:
@@ -11157,6 +11516,56 @@ async def main():
                             runs=0, next_edit_at=retry_at)
                         record["key"] = label
                         heal_leftovers.append(record)
+
+            # Bilibili tile repair: same idea, different evidence. There is no
+            # Discord "unresolved" marker to read — the tile was never resolved —
+            # so the repair re-resolves the source and inserts ONLY that tile
+            # into the live message. Bounded by BILIBILI_HEAL_MAX_PER_RUN.
+            if bilibili_heal_queue and not DRY_RUN:
+                _attempt = bilibili_heal_queue[:BILIBILI_HEAL_MAX_PER_RUN]
+                logging.info(f"MEDIA-HEAL: {len(bilibili_heal_queue)} card(s) with an unresolved "
+                             f"Bilibili video; retrying resolution for {len(_attempt)} of them "
+                             "and adding only the missing tile.")
+                if BILIBILI_HEAL_RETRY_DELAY > 0:
+                    await asyncio.sleep(BILIBILI_HEAL_RETRY_DELAY)
+                _now_epoch = int(time.time())
+                _bili_results = await asyncio.gather(*(
+                    heal_bilibili_message(session, _wh, _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                                          _sources, _label)
+                    for _wh, _label, _mid, _sources, _sub in _attempt), return_exceptions=True)
+                for (_wh, _label, _mid, _sources, _sub), _result in zip(_attempt, _bili_results):
+                    if isinstance(_result, BaseException):
+                        logging.warning(f"[{_label}] Bilibili media heal deferred after "
+                                        f"{type(_result).__name__}; retaining for a later run")
+                        _outcome, _retry_at, _tiles = "carry", None, []
+                    else:
+                        _outcome, _retry_at, _tiles = _result
+                    if _outcome != "carry":
+                        continue
+                    _record = {
+                        "kind": "bilibili", "subreddit": _sub, "message_id": str(_mid),
+                        "message_ids": _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                        "queued_urls": sorted({str(u).strip() for u in _sources if str(u).strip()}),
+                        "first_seen": _now_epoch, "last_checked": _now_epoch, "runs": 0,
+                        "next_edit_at": _retry_at or _now_epoch + _reddit_heal_backoff_seconds(1),
+                    }
+                    if _tiles:
+                        _record["tile_urls"] = list(_tiles)
+                    # Namespaced: one card can need BOTH repairs (a Reddit proxy
+                    # video and a Bilibili link), and the carry merge would
+                    # otherwise drop the second record with the same key.
+                    _record["key"] = f"bilibili:{_label}"
+                    heal_leftovers.append(_record)
+                # Cards past the per-run budget are carried WITHOUT being
+                # attempted, so nothing is silently forgotten.
+                for _wh, _label, _mid, _sources, _sub in bilibili_heal_queue[BILIBILI_HEAL_MAX_PER_RUN:]:
+                    heal_leftovers.append({
+                        "kind": "bilibili", "subreddit": _sub, "message_id": str(_mid),
+                        "message_ids": _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                        "queued_urls": sorted({str(u).strip() for u in _sources if str(u).strip()}),
+                        "first_seen": _now_epoch, "last_checked": _now_epoch, "runs": 0,
+                        "next_edit_at": _now_epoch, "key": f"bilibili:{_label}",
+                    })
 
             # Round 121: a Discord 2xx only acknowledges the PATCH. Keep any
             # still-unverified card in bounded, secret-free state so later runs

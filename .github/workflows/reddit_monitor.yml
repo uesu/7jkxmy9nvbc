@@ -36,16 +36,8 @@ on:
         description: 'Optional TEST POST: rebuild one specific post from the primary relay, e.g. WutheringWavesLeaks/1y2dxhl. Test posts bypass dedup; leave empty for a normal run.'
         required: false
         default: ''
-      refresh_post:
-        description: 'EDIT-ONLY one-time refresh from the primary relay, e.g. SomeSubreddit/abc1234. Requires exact cached IDs below; never posts a new main card.'
-        required: false
-        default: ''
-      expected_message_ids:
-        description: 'Comma-separated cached main + continuation Discord IDs in order; required with refresh_post (e.g. 123...,456...).'
-        required: false
-        default: ''
       dry_run:
-        description: 'auto = targeted test/refresh requests are dry-run; ordinary runs stay live. yes = always dry-run. no = explicitly allow delivery/edit.'
+        description: 'auto = a test_post request is dry-run; ordinary runs stay live. yes = always dry-run. no = explicitly allow delivery.'
         type: choice
         options: ['auto', 'yes', 'no']
         required: false
@@ -104,14 +96,10 @@ jobs:
           # instance just logs a bot-check miss and the chain moves on.
           NITTER_RSS_TOKEN: ${{ secrets.NITTER_RSS_TOKEN }}
           # Targeted test_post defaults to a safe dry-run and bypasses dedup;
-          # `dry_run: no` sends a NEW test card (not an edit). `refresh_post` is
-          # separate and edit-only: it requires exact cached IDs, defaults to
-          # dry-run, and has no POST fallback. Normal scheduled/external
+          # `dry_run: no` sends a NEW test card. Normal scheduled/external
           # dispatches with no targeted input remain live.
           TEST_POST_ID: ${{ github.event.inputs.test_post }}
-          RELAY_REFRESH_POST: ${{ github.event.inputs.refresh_post }}
-          RELAY_REFRESH_EXPECTED_MESSAGE_IDS: ${{ github.event.inputs.expected_message_ids }}
-          DRY_RUN: ${{ github.event.inputs.dry_run == 'yes' || ((github.event.inputs.test_post != '' || github.event.inputs.refresh_post != '') && github.event.inputs.dry_run != 'no') }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'yes' || (github.event.inputs.test_post != '' && github.event.inputs.dry_run != 'no') }}
           # OPTIONAL switches (repo Variables, all work with no Variable set).
           # Empty GitHub Variables are passed through as empty strings; each
           # Python module restores its documented default for empty values.

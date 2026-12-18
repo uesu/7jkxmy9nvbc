@@ -13222,14 +13222,16 @@ check("r116: primary-relay TEST_POST_ID never falls through to legacy JSON/RSS/R
       and "test_post_intake_candidate(" in _r116_main
       and "legacy Reddit/Redlib fallback is intentionally disabled" in _r116_main
       and "using legacy sources because INTAKE_READER=" in _r116_main)
-check("r116/r124: targeted tests and edit-only refresh default to dry-run; ordinary dispatch stays live",
+check("r116/r124c: a targeted test_post defaults to dry-run, ordinary dispatch stays live, and the "
+      "withdrawn edit-only refresh input is gone from the dispatch form",
       "options: ['auto', 'yes', 'no']" in _r101_wf
       and "default: 'auto'" in _r101_wf
-      and "github.event.inputs.dry_run == 'yes' || ((github.event.inputs.test_post != '' || github.event.inputs.refresh_post != '') && github.event.inputs.dry_run != 'no')" in _r101_wf
+      and "github.event.inputs.dry_run == 'yes' || (github.event.inputs.test_post != '' && github.event.inputs.dry_run != 'no')" in _r101_wf
       and "TEST_POST_ID: ${{ github.event.inputs.test_post }}" in _r101_wf
-      and "RELAY_REFRESH_POST: ${{ github.event.inputs.refresh_post }}" in _r101_wf
-      and "RELAY_REFRESH_EXPECTED_MESSAGE_IDS: ${{ github.event.inputs.expected_message_ids }}" in _r101_wf
-      and "EDIT ONLY" in _r101_main)
+      and "refresh_post:" not in _r101_wf
+      and "expected_message_ids:" not in _r101_wf
+      and "RELAY_REFRESH" not in _r101_wf
+      and "EDIT ONLY" not in _r101_main)
 check("r101b: markdown backslash escapes inside BARE URLs are resolved (live 1xlhem9 "
       "`x.com/minmyouk\\_xx`); prose escapes and [label](url) targets (round-99 approved card) "
       "untouched — the plain-body path (relay + archive)",
@@ -13985,41 +13987,442 @@ check("r123: malformed Bilibili authorities are rejected without aborting extrac
           "https://www.bilibili.com:notaport/video/BV1erCDzbEJU "
           "https://www.bilibili.com:65536/video/BV1erCDzbEJU") == [])
 
-_r124_post_path = "/r/SilverPalaceLeak/comments/1yn7m8f/silver_palace_gacha_soft_pity_start_at_80_for/"
-_r124_main_id = "111111111111111111"
-_r124_page_id = "222222222222222222"
-_r124_intake = {"status": "ok", "records": [{
-    "id": "1yn7m8f", "sub": "SilverPalaceLeak", "permalink": _r124_post_path,
-    "revision": 3, "created": 1797522738, "title": "Silver Palace gacha soft pity",
-}]}
-_r124_cache = {"SilverPalaceLeak_1yn7m8f": {
-    "subreddit": "SilverPalaceLeak", "path": _r124_post_path,
-    "message_id": _r124_main_id, "message_ids": [_r124_main_id, _r124_page_id],
-    "relay_revision": 3, "relay_auto_edit": True,
-}}
-with patch.object(v3, "_subreddit_by_name",
-                  lambda name: "SilverPalaceLeak" if name.lower() == "silverpalaceleak" else None):
-    _r124_candidate = v3.relay_refresh_intake_candidate(
-        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_cache,
-        (_r124_main_id, _r124_page_id), 1797526838)
-    _r124_wrong_ids = v3.relay_refresh_intake_candidate(
-        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_cache,
-        (_r124_main_id, "1583169557864910878"), 1797526838)
-check("r124: one-shot relay refresh only enables PATCH for exact cached main and continuation IDs",
-      _r124_candidate is not None
-      and _r124_candidate[5].edit_existing is True
-      and _r124_candidate[5].force_refresh_once is True
-      and _r124_candidate[5].message_id == _r124_main_id
-      and _r124_wrong_ids is None)
-_r124_consumed_cache = {"SilverPalaceLeak_1yn7m8f": {
-    **_r124_cache["SilverPalaceLeak_1yn7m8f"], "relay_forced_refresh_at": 1797520000}}
-with patch.object(v3, "_subreddit_by_name",
-                  lambda name: "SilverPalaceLeak" if name.lower() == "silverpalaceleak" else None):
-    _r124_consumed = v3.relay_refresh_intake_candidate(
-        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_consumed_cache,
-        (_r124_main_id, _r124_page_id), 1797526838)
-check("r124: completed one-shot refresh cannot be run again",
-      _r124_consumed is None)
+# ---- Round 124c (2026-12-18): the one-shot refresh is WITHDRAWN, not fixed --
+# r124 shipped an EDIT-ONLY `refresh_post` dispatch input. It never edited a
+# single card in production (run #18858): it scanned for a ~12 h-old relay
+# record inside a 5 h window, then died on an unbound name, then would have
+# exited 0 over an untouched card. The feature is removed outright — including
+# its dispatch inputs, env vars, docs and tests — so nothing can half-exist.
+# What is kept from that round is the two real bugs it exposed, both proven
+# below: relay record identity is (subreddit, post id), and `relay_primary` is
+# bound once before anything reads it.
+_r124c_src = inspect.getsource(v3)
+_r124c_wf = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
+                 encoding="utf-8").read()
+# Dev-only files: a production checkout has none of them, so absence must mean
+# "skip this assertion", never a red run (round 95d).
+_r124c_env = _r124c_readme = _r124c_docs = ""
+if os.path.isfile(os.path.join(ROOT, ".env.example")):
+    _r124c_env = open(os.path.join(ROOT, ".env.example"), encoding="utf-8").read()
+if os.path.isfile(os.path.join(ROOT, "README.md")):
+    _r124c_readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+for _r124c_doc in ("DEVVIT_SETUP.md", "REDDIT_BILIBILI_MEDIA.md", "REPOSITORY_TRACKING.md"):
+    _r124c_doc_path = os.path.join(ROOT, "docs", _r124c_doc)
+    if os.path.isfile(_r124c_doc_path):
+        _r124c_docs += open(_r124c_doc_path, encoding="utf-8").read()
+check("r124c: no edit-only refresh machinery survives anywhere (engine, workflow, docs, env)",
+      not hasattr(v3, "RELAY_REFRESH_POST")
+      and not hasattr(v3, "RELAY_REFRESH_EXPECTED_MESSAGE_IDS")
+      and not hasattr(v3, "INTAKE_REFRESH_MAX_PAGES")
+      and not hasattr(v3, "relay_refresh_intake_candidate")
+      and not hasattr(v3, "relay_refresh_parts")
+      and not hasattr(v3, "relay_refresh_abort")
+      and "RELAY_REFRESH" not in _r124c_src
+      and "relay_refresh" not in _r124c_src
+      and "refresh_post" not in _r124c_wf
+      and "expected_message_ids" not in _r124c_wf
+      and "RELAY_REFRESH" not in _r124c_env
+      and "RELAY_REFRESH" not in _r124c_readme
+      and "refresh_post" not in _r124c_readme
+      and "RELAY_REFRESH" not in _r124c_docs
+      and "INTAKE_REFRESH_MAX_PAGES" not in _r124c_docs
+      and "expected_message_ids" not in _r124c_docs
+      and "refresh_scan" not in _r124c_docs
+      and "refresh_missing" not in _r124c_docs
+      and "refresh scan:" not in _r124c_docs
+      and "refresh_scan" not in _r124c_readme)
+check("r124c: the reader is back to ONE scheduled path (5 h cutoff, 8 pages, no target scan)",
+      "refresh_target" not in inspect.getsource(v3.fetch_intake_records)
+      and "refresh_scan" not in inspect.getsource(v3.fetch_intake_records)
+      and v3.INTAKE_MAX_PAGES == 8
+      and "for _page in range(INTAKE_MAX_PAGES):" in inspect.getsource(v3.fetch_intake_records)
+      and v3.INTAKE_LOOKBACK_SECONDS == v3.INTAKE_LOOKBACK_HOURS * 3600
+      and 1 <= v3.INTAKE_LOOKBACK_HOURS <= 5)
+check("r124c: the run-result summary and settings line carry no refresh keys or labels",
+      set(v3._intake_summary({"status": "ok", "records": [], "seen": 0, "pages": 1})) ==
+      {"status", "mode", "records_in_window", "records_for_this_engine",
+       "newest_age_seconds", "pages", "detail", "update_msgs", "updates", "completed"}
+      and "refresh" not in v3._intake_line({"status": "ok", "mode": "primary",
+                                            "records_for_this_engine": 1}))
+_r124c_shared_id = "1yn7m8f"
+_r124c_msgs = [
+    {"id": str(v3._snowflake_from_epoch(_r101_now - 60)),
+     "content": _r101_fence(dict(_r101_rec, id=_r124c_shared_id, sub="honkaistarrail_leaks",
+                                 permalink=f"/r/HonkaiStarRail_leaks/comments/{_r124c_shared_id}/hsr/"))},
+    {"id": str(v3._snowflake_from_epoch(_r101_now - 120)),
+     "content": _r101_fence(dict(_r101_rec, id=_r124c_shared_id, sub="genshin_impact_leaks",
+                                 permalink=f"/r/Genshin_Impact_Leaks/comments/{_r124c_shared_id}/gi/"))},
+    {"id": str(v3._snowflake_from_epoch(_r101_now - 180)),
+     "content": _r101_fence(dict(_r101_rec, id=_r124c_shared_id, sub="honkaistarrail_leaks",
+                                 permalink=f"/r/HonkaiStarRail_leaks/comments/{_r124c_shared_id}/hsr/"))},
+]
+_r124c_read, _ = asyncio.run(_r101_reader(_r124c_msgs))
+_r124c_hsr = [r for r in _r124c_read["records"] if r["sub"] == "HonkaiStarRail_leaks"]
+_r124c_gi = [r for r in _r124c_read["records"] if r["sub"] == "Genshin_Impact_Leaks"]
+check("r124c: relay identity is (subreddit, post id) — a shared id keeps BOTH subreddits' records "
+      "and a repeat inside one subreddit still dedupes to the newest message",
+      len(_r124c_hsr) == 1 and len(_r124c_gi) == 1
+      and _r124c_hsr[0]["_message_id"] == _r124c_msgs[0]["id"]
+      and _r124c_gi[0]["_message_id"] == _r124c_msgs[1]["id"]
+      and sorted(r["sub"] for r in _r124c_read["records"]) ==
+          ["Genshin_Impact_Leaks", "HonkaiStarRail_leaks"])
+_r124c_candidate = v3.test_post_intake_candidate(
+    _r124c_read, "Genshin_Impact_Leaks", _r124c_shared_id, _r101_now)
+check("r124c: a TEST POST resolves the record owning that subreddit (never the other sub's copy)",
+      _r124c_candidate is not None
+      and _r124c_candidate[0] == "Genshin_Impact_Leaks"
+      and _r124c_candidate[1] == f"/r/Genshin_Impact_Leaks/comments/{_r124c_shared_id}/gi/"
+      and _r124c_candidate[2] == f"Genshin_Impact_Leaks_{_r124c_shared_id}"
+      and v3.test_post_intake_candidate(_r124c_read, "HonkaiStarRail_leaks",
+                                        _r124c_shared_id, _r101_now)[1]
+          == f"/r/HonkaiStarRail_leaks/comments/{_r124c_shared_id}/hsr/")
+_r124c_other_only = {"status": "ok", "records": [_r124c_gi[0]]}
+check("r124c: a record that only exists for another subreddit is not accepted as the TEST POST",
+      v3.test_post_intake_candidate(_r124c_other_only, "HonkaiStarRail_leaks",
+                                    _r124c_shared_id, _r101_now) is None)
+_r124c_main = inspect.getsource(v3.main)
+check("r124c: main() binds relay_primary once, before the dispatch chain and the reclaim gate read it",
+      _r124c_main.index('relay_primary = INTAKE_READER == "primary"')
+      < _r124c_main.index("if TEST_POST_ID:")
+      < _r124c_main.index("if not is_first_run and not TEST_POST_ID and not relay_primary:")
+      and _r124c_main.count('relay_primary = INTAKE_READER == "primary"') == 1
+      and "force_refresh_once" not in _r124c_src
+      and "relay_forced_refresh_at" not in _r124c_src)
+
+# ---- Round 125 (2026-12-18): a Bilibili tile that missed gets repaired ------
+# Delivery is fail-open: when EmbedEZ cannot resolve a detected Bilibili video
+# the card still ships with its original link, and the miss is remembered. The
+# repair resolves again and inserts ONLY the missing tile into the same message
+# — never a repost, never a rewrite of the rest of the card.
+_r125_tile = "https://proxy.embedez.com/advanced.mp4?url=healed"
+_r125_src = "https://b23.tv/9hgc9oA"
+
+
+def _r125_payload(body, media=None):
+    return v3.build_v3_payload("Sub", {
+        "title": "Bilibili repair", "author": "author", "crosspost": None,
+        "youtube_url": None, "body": body, "media": media or [],
+        "stats": {"comments": 1, "ups": 2}, "full_mode": False, "spoiler": False,
+    }, "https://www.reddit.com/r/Sub/comments/abc123/", 1797522738)
+
+
+class _R125Session:
+    """GET returns the live card; a 2xx PATCH updates it (so verification reads it)."""
+
+    def __init__(self, message, get_status=200, patch_status=200, get_raise=None):
+        self.message, self.get_status, self.patch_status = message, get_status, patch_status
+        self.get_raise = get_raise
+        self.gets, self.patches = [], []
+
+    def get(self, url, **kwargs):
+        self.gets.append(url)
+        if self.get_raise is not None:
+            return _R72Response(raise_exc=self.get_raise)
+        return _R72Response(self.get_status, self.message)
+
+    def patch(self, url, json=None, **kwargs):
+        self.patches.append((url, json))
+        if self.patch_status in (200, 204):
+            self.message = {"components": json["components"], "flags": json.get("flags")}
+        return _R72Response(self.patch_status, {})
+
+
+def _r125_components(payload, start=0):
+    return [(child.get("type"), (child.get("content") or "")[:40])
+            for container in payload["components"]
+            for child in container.get("components") or []][start:]
+
+
+_r125_body = "Intro line\n\n[Video Link](https://b23.tv/9hgc9oA)\n\n- bullet one"
+_r125_with_body = _r125_payload(_r125_body)
+_r125_inserted, _r125_outcome = v3.insert_bilibili_tile(_r125_with_body, [_r125_src], _r125_tile)
+_r125_order = _r125_components(_r125_inserted)
+check("r125: a repaired tile lands immediately after the paragraph carrying the source link",
+      _r125_outcome == "inserted"
+      and _r125_order[1][0] == 10 and "[Video Link]" in _r125_order[1][1]
+      and _r125_order[2][0] == 12
+      and _r125_order[3][1].startswith("-# 💬"),
+      _r125_order)
+_r125_destination_only = _r125_payload("Intro line with no link in the body")
+_r125_dest_inserted, _r125_dest_outcome = v3.insert_bilibili_tile(
+    _r125_destination_only, [_r125_src], _r125_tile)
+_r125_dest_order = _r125_components(_r125_dest_inserted)
+check("r125: a link that lived only in the destination gets the tile before the stats line "
+      "(where delivery appends unreferenced media)",
+      _r125_dest_outcome == "inserted"
+      and _r125_dest_order[2][0] == 12 and _r125_dest_order[3][1].startswith("-# 💬"),
+      _r125_dest_order)
+_r125_merge = _r125_payload(_r125_body,
+                            media=[{"kind": "image", "url": "https://i.redd.it/a.png"}])
+_r125_merge_container = _r125_merge["components"][0]
+_r125_merge_gallery = next(c for c in _r125_merge_container["components"] if c["type"] == 12)
+_r125_merge_container["components"] = ([{"type": 10, "content": f"filler {i}"} for i in range(9)]
+                                       + [_r125_merge_gallery])
+_r125_merged, _r125_merge_outcome = v3.insert_bilibili_tile(
+    _r125_merge, [_r125_src], _r125_tile, merge_only=True)
+check("r125: an existing tile is never duplicated, and merge_only folds the tile into a gallery "
+      "that still has room instead of over-filling the card",
+      v3.insert_bilibili_tile(_r125_inserted, [_r125_src], _r125_tile) == (None, "duplicate")
+      and _r125_merge_outcome == "inserted"
+      and len(_r125_merged["components"][0]["components"]) == 10
+      and len(_r125_merge_gallery["items"]) == 2)
+# A live page really does carry more than ten children in one container (a
+# production card renders with 17: five tiles, their paragraphs, the stats
+# line, buttons and the footer). The repair must place the tile right after
+# its own paragraph there too, exactly as a manual Discohook edit does — the
+# real limit is the 40-component message cap, not ten children.
+_r125_long = _r125_payload(_r125_body, media=[{"kind": "image", "url": "https://i.redd.it/a.png"}])
+_r125_long_children = _r125_long["components"][0]["components"]
+_r125_anchor_at = next(i for i, c in enumerate(_r125_long_children)
+                       if c["type"] == 10 and "Video Link" in c["content"])
+_r125_long_children[1:1] = [{"type": 10, "content": f"padding {i}"} for i in range(8)]
+_r125_long_placed, _r125_long_outcome = v3.insert_bilibili_tile(
+    _r125_long, [_r125_src], _r125_tile)
+_r125_long_anchor = next(i for i, c in enumerate(_r125_long_placed["components"][0]["components"])
+                         if c["type"] == 10 and "Video Link" in c["content"])
+check("r125: a card with more than ten children in one container still takes the tile directly "
+      "after its own paragraph (the real ceiling is the 40-component message cap)",
+      _r125_long_outcome == "inserted"
+      and len(_r125_long_placed["components"][0]["components"]) == 17
+      and _r125_long_placed["components"][0]["components"][_r125_long_anchor + 1]["type"] == 12
+      and _r125_long_placed["components"][0]["components"][_r125_long_anchor + 1]["items"][0]
+          ["media"]["url"] == _r125_tile
+      and v3._count_v2_components(_r125_long_placed["components"]) <= v3._V2_COMPONENT_CAP)
+_r125_cap = _r125_payload(_r125_body, media=[{"kind": "image", "url": "https://i.redd.it/a.png"}])
+_r125_cap_children = _r125_cap["components"][0]["components"]
+_r125_cap_children[1:] = ([{"type": 10, "content": f"filler {i}"} for i in range(33)]
+                          + [c for c in _r125_cap_children if c["type"] == 12]
+                          + [{"type": 1, "components": [{"type": 2, "style": 5, "label": "a"},
+                                                        {"type": 2, "style": 5, "label": "b"},
+                                                        {"type": 2, "style": 5, "label": "c"}]}])
+_r125_cap_gallery = next(c for c in _r125_cap_children if c["type"] == 12)
+_r125_cap_before = v3._count_v2_components(_r125_cap["components"])
+check("r125: a message already at the 40-component cap merges the tile into a gallery with room "
+      "instead of growing past what Discord accepts",
+      _r125_cap_before == v3._V2_COMPONENT_CAP
+      and v3.insert_bilibili_tile(_r125_cap, [_r125_src], _r125_tile)[1] == "inserted"
+      and v3._count_v2_components(_r125_cap["components"]) == _r125_cap_before
+      and len(_r125_cap_gallery["items"]) == 2)
+_r125_full = _r125_payload(_r125_body)
+_r125_full["components"][0]["components"] = ([{"type": 10, "content": f"filler {i}"} for i in range(37)]
+                                             + [{"type": 1, "components": [{"type": 2, "style": 5, "label": "a"}]}])
+check("r125: a card at the cap with no gallery room is left untouched (reported, never forced)",
+      v3._count_v2_components(_r125_full["components"]) == v3._V2_COMPONENT_CAP
+      and v3.insert_bilibili_tile(_r125_full, [_r125_src], _r125_tile) == (None, "no_room")
+      and len(_r125_full["components"][0]["components"]) == 38)
+_r125_spoiler = _r125_payload(_r125_body, media=[{"kind": "video", "url": "https://e/x.mp4"}])
+next(c for c in _r125_spoiler["components"][0]["components"]
+     if c["type"] == 12)["items"][0]["spoiler"] = True
+_r125_spoiler_payload, _ = v3.insert_bilibili_tile(_r125_spoiler, [_r125_src],
+                                                   _r125_tile + "&spoiler=1")
+_r125_spoiler_item = [c for c in _r125_spoiler_payload["components"][0]["components"]
+                      if c["type"] == 12][-1]["items"][0]
+check("r125: a repaired tile inherits the card's spoiler treatment (no unblurred leak)",
+      _r125_spoiler_item.get("spoiler") is True)
+
+_r125_resolve_calls = []
+
+
+async def _r125_resolve(session, sources, *, label=""):
+    _r125_resolve_calls.append(list(sources))
+    return [{"kind": "video", "url": _r125_tile, "bilibili_id": "bv1x",
+             "bilibili_sources": list(sources)}]
+
+
+async def _r125_no_resolve(session, sources, *, label=""):
+    _r125_resolve_calls.append(list(sources))
+    return []
+
+
+def _r125_heal(session, sources=None, message_ids=("m1",), known_tile_urls=(), heal=True,
+               resolver=None):
+    with patch.object(v3, "resolve_bilibili_video_media",
+                      resolver or (_r125_resolve if heal else _r125_no_resolve)), \
+         patch.object(v3, "PROXY_VIDEO_HEAL", True):
+        return asyncio.run(v3.heal_bilibili_message(
+            session, "https://discord.test/hooks/tok", list(message_ids),
+            sources if sources is not None else [_r125_src], "Sub_abc123",
+            known_tile_urls=list(known_tile_urls)))
+
+
+_r125_live = _R125Session(_r125_payload(_r125_body))
+_r125_heal_result = _r125_heal(_r125_live)
+check("r125: a repair resolves, PATCHes only components+flags, and confirms with one read",
+      _r125_heal_result[0] == "resolved"
+      and len(_r125_live.patches) == 1
+      and set(_r125_live.patches[0][1]) <= {"components", "flags"}
+      and _r125_live.patches[0][1].get("flags") == 32768
+      and _r125_live.gets[0].endswith("/messages/m1?with_components=true")
+      and v3._payload_has_media_url(_r125_live.message["components"], _r125_tile))
+_r125_multi_body = ("Intro line\n\n[First](https://b23.tv/aaa1111)\n\n- a\n\n"
+                    "[Second](https://b23.tv/bbb2222)\n\n- b\n\n"
+                    "[Third](https://b23.tv/ccc3333)\n\n- c")
+_r125_multi_sources = ["https://b23.tv/aaa1111", "https://b23.tv/bbb2222", "https://b23.tv/ccc3333"]
+_r125_multi_tiles = [f"https://proxy.embedez.com/advanced.mp4?url=multi{i}" for i in range(3)]
+
+
+async def _r125_resolve_multi(session, sources, *, label=""):
+    _r125_resolve_calls.append(list(sources))
+    return [{"kind": "video", "url": url, "bilibili_id": f"bv{i}",
+             "bilibili_sources": [src]}
+            for i, (url, src) in enumerate(zip(_r125_multi_tiles, sources))]
+
+
+_r125_multi_session = _R125Session(_r125_payload(_r125_multi_body))
+_r125_multi_result = _r125_heal(_r125_multi_session, sources=_r125_multi_sources,
+                               resolver=_r125_resolve_multi)
+_r125_multi_kids = _r125_multi_session.patches[0][1]["components"][0]["components"] if \
+    _r125_multi_session.patches else []
+
+
+def _r125_gallery_at(kids, tile):
+    return next((i for i, c in enumerate(kids)
+                 if c.get("type") == 12
+                 and any(it["media"]["url"] == tile for it in c["items"])), None)
+
+
+_r125_multi_at = [_r125_gallery_at(_r125_multi_kids, tile) for tile in _r125_multi_tiles]
+check("r125: a post with several Bilibili links gets EVERY resolved tile, in one PATCH, each in "
+      "source order right after the paragraph that carries them",
+      _r125_multi_result[0] == "resolved"
+      and len(_r125_multi_session.patches) == 1
+      and len(_r125_multi_result[2]) == 3
+      and None not in _r125_multi_at
+      and _r125_multi_at == sorted(_r125_multi_at)
+      and _r125_multi_at[2] - _r125_multi_at[0] == 2
+      and "aaa1111" in (_r125_multi_kids[_r125_multi_at[0] - 1].get("content") or "")
+      and len(_r125_multi_session.gets) == 2)
+_r125_miss = _R125Session(_r125_payload(_r125_body))
+check("r125: an unresolved source carries instead of editing, and reaches no Discord state",
+      _r125_heal(_r125_miss, heal=False)[0] == "carry"
+      and not _r125_miss.patches and not _r125_miss.gets)
+_r125_terminal = _R125Session(_r125_payload(_r125_body), patch_status=403)
+check("r125: a terminal edit refusal drops the repair (deleted message / changed webhook)",
+      _r125_heal(_r125_terminal)[0] == "drop" and len(_r125_terminal.patches) == 1)
+
+
+class _R125ShapeRejectingSession(_R125Session):
+    """The first PATCH is refused as an invalid form body (400); the retry is taken."""
+
+    def __init__(self, message):
+        super().__init__(message)
+        self.first = True
+
+    def patch(self, url, json=None, **kwargs):
+        self.patches.append((url, json))
+        if self.first:
+            self.first = False
+            return _R72Response(400, {})
+        self.message = {"components": json["components"], "flags": json.get("flags")}
+        return _R72Response(200, {})
+
+
+_r125_shape = _R125ShapeRejectingSession(
+    _r125_payload(_r125_body, media=[{"kind": "image", "url": "https://i.redd.it/a.png"}]))
+_r125_shape_result = _r125_heal(_r125_shape)
+check("r125: a 400 on the placement shape retries ONCE with the tile merged into an existing "
+      "gallery, then verifies the live card instead of losing the repair",
+      _r125_shape_result[0] == "resolved"
+      and len(_r125_shape.patches) == 2
+      and len(_r125_shape.patches[0][1]["components"][0]["components"])
+          == len(_r125_shape.patches[1][1]["components"][0]["components"]) + 1
+      and any(item["media"]["url"] == _r125_tile
+              for container in _r125_shape.message["components"]
+              for child in container["components"] if child.get("type") == 12
+              for item in child["items"]))
+_r125_known = _R125Session(_r125_inserted)
+_r125_resolve_calls.clear()
+check("r125: once the tile is live, a later check resolves it without spending a lookup",
+      _r125_heal(_r125_known, known_tile_urls=[_r125_tile])[0] == "resolved"
+      and _r125_resolve_calls == [] and not _r125_known.patches)
+_r125_unreadable = _R125Session(_r125_payload(_r125_body), get_status=500)
+check("r125: an unreadable card is carried, not dropped and never blindly patched",
+      _r125_heal(_r125_unreadable)[0] == "carry" and not _r125_unreadable.patches)
+
+# Later-run carry: same file, same five-hour window, its own bounded branch.
+def _r125_carry(records, session, now=10_000, hours=5, heal=True, resolver=None):
+    with patch.object(v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", hours), \
+         patch.object(v3, "PROXY_VIDEO_HEAL", True), \
+         patch.object(v3, "resolve_bilibili_video_media",
+                      resolver or (_r125_resolve if heal else _r125_no_resolve)), \
+         patch.object(v3, "get_webhook_for_subreddit",
+                      return_value="https://discord.test/hooks/tok"):
+        return asyncio.run(v3.carry_over_reddit_media_heals(session, records, [], now=now))
+
+
+def _r125_record(**extra):
+    record = {"kind": "bilibili", "subreddit": "Sub", "message_id": "m1",
+              "message_ids": ["m1"], "queued_urls": [_r125_src],
+              "first_seen": 9_000, "last_checked": 9_000, "runs": 0}
+    record.update(extra)
+    return record
+
+
+_r125_backoff_session = _R125Session(_r125_payload(_r125_body))
+_r125_resolve_calls.clear()
+check("r125 carry: a backoff that has not expired costs no request and spends no lookup",
+      list(_r125_carry({"Sub_a": _r125_record(next_edit_at=11_000)},
+                       _r125_backoff_session)) == ["Sub_a"]
+      and not _r125_backoff_session.gets and _r125_resolve_calls == [])
+_r125_kept = _r125_carry({"Sub_a": _r125_record()}, _R125Session(_r125_payload(_r125_body)),
+                         heal=False)
+check("r125 carry: still-unresolved stays kept with an advanced backoff and no edit",
+      list(_r125_kept) == ["Sub_a"] and _r125_kept["Sub_a"]["runs"] == 1
+      and _r125_kept["Sub_a"]["next_edit_at"] == 11_200
+      and _r125_kept["Sub_a"]["kind"] == "bilibili")
+_r125_carried_live = _R125Session(_r125_payload(_r125_body))
+check("r125 carry: a later run that resolves the video patches the card and retires the record",
+      _r125_carry({"Sub_a": _r125_record()}, _r125_carried_live) == {}
+      and len(_r125_carried_live.patches) == 1)
+check("r125 carry: the five-hour window still expires a hopeless repair (no requests)",
+      _r125_carry({"Sub_a": _r125_record(first_seen=0)}, _R125Session(_r125_payload(_r125_body)),
+                  now=5 * 3600 + 1) == {})
+_r125_budget_calls = []
+async def _r125_counted(session, sources, *, label=""):
+    _r125_budget_calls.append(list(sources))
+    return [{"kind": "video", "url": _r125_tile, "bilibili_id": "bv1x",
+             "bilibili_sources": list(sources)}]
+with patch.object(v3, "resolve_bilibili_video_media", _r125_counted), \
+     patch.object(v3, "PROXY_VIDEO_HEAL", True), \
+     patch.object(v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", 5), \
+     patch.object(v3, "get_webhook_for_subreddit", return_value="https://discord.test/hooks/tok"):
+    _r125_many = asyncio.run(v3.carry_over_reddit_media_heals(
+        _R125Session(_r125_payload(_r125_body)),
+        {f"Sub_{i}": _r125_record(message_id=f"m{i}", message_ids=[f"m{i}"]) for i in range(7)},
+        [], now=10_000))
+check("r125 carry: only BILIBILI_HEAL_MAX_PER_RUN resolutions happen per run; the rest wait",
+      len(_r125_budget_calls) == v3.BILIBILI_HEAL_MAX_PER_RUN == 5 and len(_r125_many) == 2)
+_r125_idle_session = _R125Session(_r72_bad_message)
+_r125_idle = _r125_carry({
+    "Sub_a": _r125_record(next_edit_at=11_000),
+    "Sub_b": v3.reddit_media_heal_record("m2", _r72_payload, "Sub_b", "Sub", [_r72_url],
+                                         9_000, next_edit_at=11_000),
+}, _r125_idle_session)
+check("r125: repair records stay secret-free, and both record kinds coexist in one carry pass",
+      v3._reddit_heal_record_is_sane(_r125_record())
+      and not v3._reddit_heal_record_is_sane(dict(_r125_record(), kind=None))
+      and "webhook" not in json.dumps(_r125_record()).lower()
+      and "discord.test" not in json.dumps(_r125_record())
+      and set(_r125_idle) == {"Sub_a", "Sub_b"}
+      # the Bilibili record is request-free in backoff; the Reddit record keeps
+      # its documented GET-only probe — neither may edit
+      and len(_r125_idle_session.gets) == 1 and not _r125_idle_session.patches)
+_r125_src_code = inspect.getsource(v3.resolve_post_media)
+_r125_main_code = inspect.getsource(v3.main)
+check("r125: a detected-but-unresolved Bilibili source is remembered, queued, and never reposted",
+      '"bilibili_unresolved": _bilibili_unresolved' in _r125_src_code
+      and "_bilibili_unresolved = list(_bilibili_sources)" in _r125_src_code
+      and 'if data.get("bilibili_unresolved")' in _r125_main_code
+      and "bilibili_heal_queue.append(" in _r125_main_code
+      and _r125_main_code.count("heal_bilibili_message(") == 1
+      and "BILIBILI_HEAL_MAX_PER_RUN" in _r125_main_code
+      and v3.BILIBILI_HEAL_MAX_PER_RUN == 5)
+check("r125: the repair is off with PROXY_VIDEO_HEAL=0 and its carry key cannot collide with "
+      "a Reddit repair for the same card",
+      'data.get("bilibili_unresolved") and PROXY_VIDEO_HEAL' in _r125_main_code
+      and 'f"bilibili:{_label}"' in _r125_main_code
+      and _r125_main_code.count('f"bilibili:{_label}"') == 2
+      and v3._reddit_heal_record_is_sane(_r125_record()))
 
 class _R123Response:
     def __init__(self, url, status=200, data=None, headers=None):
