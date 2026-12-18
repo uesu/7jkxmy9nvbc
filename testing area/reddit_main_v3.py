@@ -1435,6 +1435,12 @@ VIDEO_PROBE_BYTES = 64 * 1024
 #   TEST_POST_ID=<sub>/<post_id>  -> process exactly that post (bypasses feed)
 #   DRY_RUN=1                     -> build + log payloads, never touch Discord/cache
 TEST_POST_ID = os.getenv("TEST_POST_ID", "").strip()
+# Edit-only refresh: an explicit workflow_dispatch target plus the exact cached
+# Discord message IDs is required. This never falls back to a fresh POST.
+RELAY_REFRESH_POST = os.getenv("RELAY_REFRESH_POST", "").strip()
+RELAY_REFRESH_EXPECTED_MESSAGE_IDS = tuple(
+    item.strip() for item in os.getenv("RELAY_REFRESH_EXPECTED_MESSAGE_IDS", "").split(",")
+    if item.strip())
 DRY_RUN = os.getenv("DRY_RUN", "0").strip().lower() in ("1", "true", "yes", "on")
 
 # Discohook share-link preview (public API, no key — see the function).
@@ -1624,6 +1630,16 @@ REDDIT_VIDEO_LINE_URL_RE = re.compile(
     r"^https?://(?:(?:[\w-]+\.)?reddit\.com/link/[a-z0-9]+/video/([A-Za-z0-9]{5,20})(?:/player)?/?|v\.redd\.it/([A-Za-z0-9]{5,20})(?:/[^?\s]*)?)(?:\?[^\s]*)?$",
     re.IGNORECASE,
 )
+BILIBILI_URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
+BILIBILI_BVID_RE = re.compile(r"/(?:video/)?(BV[0-9A-Za-z]{8,16})(?:/|$)", re.IGNORECASE)
+BILIBILI_SEARCH_ENDPOINT = "https://embedez.com/api/v1/providers/search"
+BILIBILI_VIDEO_REDIRECT = "https://embedez.com/api/v2/redirect/{key}.mp4"
+BILIBILI_VIDEO_TIMEOUT_SECONDS = 12.0
+BILIBILI_TOTAL_BUDGET_SECONDS = 30.0
+BILIBILI_VIDEO_LINK_LIMIT = 10
+_BILIBILI_HOSTS = frozenset({"b23.tv", "bilibili.com", "www.bilibili.com",
+                             "m.bilibili.com", "bilibiliez.com",
+                             "www.bilibiliez.com"})
 REDGIFS_RE = re.compile(r"https?://(?:www\.)?redgifs\.com/(?:watch|gallery|redeyes?)/([A-Za-z0-9]+)")
 
 BROWSER_HEADERS = {
@@ -4044,13 +4060,15 @@ def _drop_gallery_media_lines(body: str, media: list) -> str:
 # ---------------------------------------------------------------------------
 _INLINE_IMG_TOKEN_CH = "\u2063"   # INVISIBLE SEPARATOR — never typed in prose
 _INLINE_IMG_TOKEN_RE = re.compile(r"\u2063IMG(\d+)\u2063")
+_INLINE_VIDEO_TOKEN_RE = re.compile(r"\u2063VID(\d+)\u2063")
+_INLINE_BODY_MEDIA_TOKEN_RE = re.compile(r"\u2063(IMG|VID)(\d+)\u2063")
 # Old-structure (HTML) route: clean_rss_body cannot know the gallery yet, so
 # it leaves a position marker carrying the picture's file identity instead
 # of the URL (`⁣MEDIA:<_reddit_media_key>⁣`); the card builder resolves it.
 _MEDIA_MARK_RE = re.compile(r"\u2063MEDIA:([^\u2063\n]+)\u2063")
 # a marker line inside a quote block carries the "> " prefix — swallow it too
 _MEDIA_MARK_LINE_RE = re.compile(r"(?m)^[ \t>]*\u2063MEDIA:([^\u2063\n]+)\u2063[ \t]*$")
-_INLINE_IMG_STRAY_RE = re.compile(r"\u2063(?:IMG\d*|MEDIA:[^\u2063\n]*)?\u2063?")
+_INLINE_IMG_STRAY_RE = re.compile(r"\u2063(?:IMG\d*|VID\d*|MEDIA:[^\u2063\n]*)?\u2063?")
 _INLINE_IMG_LINK_RE = re.compile(r"!?\[([^\]\n]*)\]\((https?://[^)\s]+)\)")
 _INLINE_REDDIT_GIF_REF_RE = re.compile(
     r"!\[\s*gif\s*\]\(\s*([A-Za-z0-9_-]{5,64})\s*\)", re.I)
@@ -4118,6 +4136,79 @@ def _hoist_media_markers(lines: list) -> list:
 
 def _inline_img_token(idx: int) -> str:
     return f"{_INLINE_IMG_TOKEN_CH}IMG{idx}{_INLINE_IMG_TOKEN_CH}"
+
+
+def _inline_video_token(idx: int) -> str:
+    return f"{_INLINE_IMG_TOKEN_CH}VID{idx}{_INLINE_IMG_TOKEN_CH}"
+
+
+def _mark_inline_bilibili_videos(body: str, video_media: list) -> str:
+    """Insert hidden position markers after the first body reference to each
+    resolved Bilibili video. The original Markdown/body remains unchanged.
+    """
+    if not body or not video_media:
+        return body or ""
+    identities: dict[str, int] = {}
+    for idx, item in enumerate(video_media):
+        if not isinstance(item, dict) or not item.get("bilibili_id"):
+            continue
+        for source in item.get("bilibili_sources") or []:
+            identity, _canonical = _bilibili_url_identity(source)
+            if identity:
+                identities.setdefault(identity, idx)
+    if not identities:
+        return body
+    used = set()
+    out = []
+    for line in body.splitlines():
+        out.append(line)
+        tokens = []
+        for match in BILIBILI_URL_RE.finditer(html_lib.unescape(line)):
+            identity, _canonical = _bilibili_url_identity(match.group(0))
+            idx = identities.get(identity or "")
+            if idx is not None and idx not in used:
+                used.add(idx)
+                tokens.append(_inline_video_token(idx))
+        out.extend(tokens)
+    return "\n".join(out)
+
+
+def _inline_body_media_segments(body_out: str) -> tuple[list, list]:
+    """Parse mixed IMG/VID position markers into ordered text/media segments."""
+    if not body_out or _INLINE_IMG_TOKEN_CH not in body_out:
+        return [], []
+    segments, text_lines, refs, order = [], [], [], []
+    seen = set()
+
+    def flush():
+        nonlocal text_lines, refs
+        text = _collapse_blanks([ln.rstrip() for ln in text_lines])
+        if text or refs:
+            segments.append((text, refs))
+        text_lines, refs = [], []
+
+    for line in body_out.splitlines():
+        match = _INLINE_BODY_MEDIA_TOKEN_RE.fullmatch(line.strip())
+        if match:
+            kind, idx = match.group(1), int(match.group(2))
+            ref = (kind, idx)
+            if ref in seen:
+                continue
+            if refs:
+                flush()
+            seen.add(ref)
+            order.append(ref)
+            refs.append(ref)
+            continue
+        if refs:
+            if not line.strip():
+                continue
+            flush()
+        text_lines.append(_INLINE_IMG_STRAY_RE.sub("", line))
+    flush()
+    if not order or not any(text and refs for text, refs in segments):
+        return [], []
+    return segments, order
 
 
 def _strip_inline_img_tokens(text: str) -> str:
@@ -4312,6 +4403,7 @@ def _count_v2_components(containers: list) -> int:
 _PROTECTED_SPAN_RES = (
     # Inline-media sentinels must remain intact when the body is paginated.
     _INLINE_IMG_TOKEN_RE,
+    _INLINE_VIDEO_TOKEN_RE,
     # markdown link [text](url) — the whole thing is one span
     re.compile(r"\[[^\[\]\n]*\]\(https?://[^)\s]*\)"),
     # bare URL (never extends past a ')' — that is punctuation in prose,
@@ -4739,7 +4831,7 @@ def _split_continuation_chunks(rest: str) -> list:
     # characters (34 body components + footer fit in four containers).
     paged = []
     for chunk in chunks:
-        tokens = list(_INLINE_IMG_TOKEN_RE.finditer(chunk))
+        tokens = list(_INLINE_BODY_MEDIA_TOKEN_RE.finditer(chunk))
         if not tokens:
             paged.append(chunk)
             continue
@@ -4772,11 +4864,12 @@ def build_continuation_payloads(rest: str, media: list | None = None,
     if not chunks:
         return []
     photos = [m for m in (media or []) if isinstance(m, dict) and m.get("kind") != "video"]
+    videos = [m for m in (media or []) if isinstance(m, dict) and m.get("kind") == "video"]
     total_pages = len(chunks) + 1
     payloads = []
     for idx, chunk in enumerate(chunks, start=2):
-        tokens = list(_INLINE_IMG_TOKEN_RE.finditer(chunk))
-        if not tokens or not photos:
+        tokens = list(_INLINE_BODY_MEDIA_TOKEN_RE.finditer(chunk))
+        if not tokens or (not photos and not videos):
             text_chunk = _spoilerize_body_text(chunk) if spoiler else chunk
             children = [
                 {"type": 10, "content": text_chunk},
@@ -4792,9 +4885,10 @@ def build_continuation_payloads(rest: str, media: list | None = None,
                     if spoiler:
                         before = _spoilerize_body_text(before)
                     units.append([{"type": 10, "content": before}])
-                photo_idx = int(token.group(1))
-                if 0 <= photo_idx < len(photos):
-                    item = {"media": {"url": photos[photo_idx]["url"]}}
+                media_kind, media_idx = token.group(1), int(token.group(2))
+                target = photos if media_kind == "IMG" else videos
+                if 0 <= media_idx < len(target):
+                    item = {"media": {"url": target[media_idx]["url"]}}
                     if spoiler:
                         item["spoiler"] = True
                     units.append([{"type": 12, "items": [item]}])
@@ -6081,6 +6175,185 @@ def select_youtube_url(outbound_url: str | None,
     if video_id:
         return destination
     return extract_youtube_url(*html_parts)
+
+
+def _bilibili_url_identity(url: str | None) -> tuple[str | None, str | None]:
+    """Return (dedup identity, canonical search URL) for supported Bilibili URLs.
+
+    BV video aliases (including ``/en`` and Bilibiliez pages) collapse to one
+    Bilibili video URL. Short b23 links keep a normalized fallback identity;
+    the resolver attempts a bounded, allowlisted redirect lookup first.
+    """
+    raw = html_lib.unescape(str(url or "").strip()).rstrip(".,;!?}")
+    if raw.endswith(")") and raw.count("(") < raw.count(")"):
+        raw = raw[:-1]
+    try:
+        parsed = urlparse(raw)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except (TypeError, ValueError):
+        # Malformed user-supplied authorities (e.g. a nonnumeric/out-of-range
+        # port or broken IPv6 literal) must be a rejected link, not abort a run.
+        return None, None
+    if parsed.scheme.lower() != "https" or host not in _BILIBILI_HOSTS:
+        return None, None
+    if parsed.username or parsed.password or port not in (None, 443):
+        return None, None
+    bvid = BILIBILI_BVID_RE.search(parsed.path or "")
+    if bvid:
+        video_id = bvid.group(1)
+        canonical = f"https://www.bilibili.com/video/{video_id}"
+        return video_id.lower(), canonical
+    if host == "b23.tv" and re.fullmatch(r"/[A-Za-z0-9_-]{4,32}/?", parsed.path or ""):
+        canonical = f"https://b23.tv{parsed.path.rstrip('/')}"
+        return canonical.lower(), canonical
+    return None, None
+
+
+def extract_bilibili_urls(*sources: str | None) -> list[str]:
+    """Extract unique supported Bilibili video links in first-seen order."""
+    out = []
+    seen = set()
+    for source in sources:
+        for match in BILIBILI_URL_RE.finditer(html_lib.unescape(str(source or ""))):
+            raw = match.group(0).rstrip(".,;!?}")
+            if raw.endswith(")") and raw.count("(") < raw.count(")"):
+                raw = raw[:-1]
+            identity, canonical = _bilibili_url_identity(raw)
+            if identity and identity not in seen:
+                seen.add(identity)
+                out.append(canonical or raw)
+                if len(out) >= BILIBILI_VIDEO_LINK_LIMIT:
+                    return out
+    return out
+
+
+async def _resolve_b23_video_url(session, url: str, label: str = "") -> str | None:
+    """Follow at most five b23 redirects, refusing any destination off-domain."""
+    current = url
+    for _ in range(5):
+        try:
+            async with session.get(
+                    current, allow_redirects=False,
+                    headers={"User-Agent": "Discordbot/2.0"},
+                    timeout=aiohttp.ClientTimeout(total=5)) as resp:
+                location = resp.headers.get("Location")
+                if resp.status in (301, 302, 303, 307, 308) and location:
+                    nxt = urllib.parse.urljoin(current, location)
+                    identity, canonical = _bilibili_url_identity(nxt)
+                    if canonical and not canonical.startswith("https://b23.tv/"):
+                        return canonical
+                    parsed = urlparse(nxt)
+                    if parsed.scheme != "https" or (parsed.hostname or "").lower() not in _BILIBILI_HOSTS:
+                        logging.info("[%s] Bilibili short link redirected outside the allowlist; skipped.", label or "bilibili")
+                        return None
+                    current = nxt
+                    continue
+                identity, canonical = _bilibili_url_identity(str(resp.url))
+                if canonical and not canonical.startswith("https://b23.tv/"):
+                    return canonical
+                return None
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logging.info("[%s] Bilibili short-link lookup unavailable (%s).",
+                         label or "bilibili", type(exc).__name__)
+            return None
+    return None
+
+
+async def resolve_bilibili_video_media(session, sources: list[str], *,
+                                       label: str = "") -> list[dict]:
+    """Resolve Bilibili links through EmbedEZ's observed keyless provider API.
+
+    API and redirect details are validated before constructing a Discord media
+    tile; each MP4 is range-probed by the shared video validator. Failures are
+    soft and leave the original Reddit body links intact.
+    """
+    resolved = []
+    seen = set()
+    tag = label or "bilibili"
+    deadline = time.monotonic() + BILIBILI_TOTAL_BUDGET_SECONDS
+    for input_url in (sources or [])[:BILIBILI_VIDEO_LINK_LIMIT]:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            logging.info("[%s] Bilibili resolution budget exhausted; remaining links stay as text.", tag)
+            break
+        identity, search_url = _bilibili_url_identity(input_url)
+        if not identity or not search_url:
+            continue
+        if search_url.startswith("https://b23.tv/"):
+            try:
+                redirected = await asyncio.wait_for(
+                    _resolve_b23_video_url(session, search_url, tag),
+                    timeout=min(6.0, max(1.0, remaining)))
+            except asyncio.TimeoutError:
+                redirected = None
+                logging.info("[%s] Bilibili short-link lookup timed out; using the short URL fallback.", tag)
+            if redirected:
+                _redirect_identity, _canonical = _bilibili_url_identity(redirected)
+                if _redirect_identity:
+                    identity, search_url = _redirect_identity, _canonical or redirected
+        if identity in seen:
+            continue
+        seen.add(identity)
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            logging.info("[%s] Bilibili resolution budget exhausted; remaining links stay as text.", tag)
+            break
+        try:
+            async with session.get(
+                    BILIBILI_SEARCH_ENDPOINT, params={"url": search_url},
+                    headers={"User-Agent": "Discordbot/2.0"},
+                    timeout=aiohttp.ClientTimeout(
+                        total=min(BILIBILI_VIDEO_TIMEOUT_SECONDS, max(1.0, remaining / 2)))) as resp:
+                if resp.status != 200:
+                    logging.info("[%s] EmbedEZ Bilibili lookup HTTP %s.", tag, resp.status)
+                    continue
+                data = await resp.json(content_type=None)
+            details = data.get("data") if isinstance(data, dict) else None
+            key = str((details or {}).get("key") or "")
+            if (not isinstance(details, dict) or data.get("success") is not True
+                    or str(details.get("site") or "").lower() != "bilibili"
+                    or not re.fullmatch(r"search_[A-Za-z0-9_-]{8,96}", key)):
+                logging.info("[%s] EmbedEZ returned no valid Bilibili media key.", tag)
+                continue
+            redirect = (BILIBILI_VIDEO_REDIRECT.format(key=key)
+                        + "?path=content.media.0.source&bypassCors=true")
+            advanced = "https://proxy.embedez.com/advanced.mp4?" + urlencode({
+                "url": redirect,
+                "headers": json.dumps({"Referer": "https://www.bilibili.com/"},
+                                      separators=(",", ":")),
+            })
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                logging.info("[%s] Bilibili resolution budget exhausted before MP4 validation.", tag)
+                break
+            facts = await video_candidate(
+                session, advanced,
+                timeout=min(VIDEO_CANDIDATE_TIMEOUT_SECONDS,
+                            BILIBILI_VIDEO_TIMEOUT_SECONDS, remaining),
+                label=f"{tag} EmbedEZ")
+            if not facts:
+                continue
+            bvid = BILIBILI_BVID_RE.search(urlparse(search_url).path or "")
+            source_urls = [input_url]
+            if bvid:
+                canonical = f"https://www.bilibili.com/video/{bvid.group(1)}"
+                if canonical not in source_urls:
+                    source_urls.append(canonical)
+            resolved.append({
+                "kind": "video", "url": facts["url"],
+                "bilibili_id": identity, "bilibili_sources": source_urls,
+            })
+            logging.info("[%s] Bilibili video validated via EmbedEZ (%s).",
+                         tag, _video_evidence(facts))
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logging.info("[%s] EmbedEZ Bilibili resolution failed (%s).",
+                         tag, type(exc).__name__)
+    return resolved
 
 
 def extract_youtube_id(url: str | None) -> tuple[str | None, bool]:
@@ -8353,6 +8626,22 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
                 _vp = _provider_for_url(_cv_url)
                 media_provider = _vp if (_vp and _vp != "unknown") else "native"
 
+    # Bilibili links may occur in the link-post destination or any body/revision.
+    # Resolve them independently of Reddit's own-video path, preserving every
+    # source link while deduplicating aliases by canonical BV identity.
+    _bilibili_sources = extract_bilibili_urls(
+        body, base.get("content_html"), base.get("url"),
+        str((post_json or {}).get("url") or ""),
+        str((post_json or {}).get("selftext") or ""),
+    )
+    if _bilibili_sources:
+        _bilibili_media = await resolve_bilibili_video_media(
+            session, _bilibili_sources, label=label or "bilibili")
+        if _bilibili_media:
+            media.extend(_bilibili_media)
+            has_video = True
+            media_provider = media_provider or "embedez"
+
     # Round 38a (2026-09-30): link posts carry the YouTube URL as the
     # DESTINATION (youtu.be/... as the post URL, a bare URL line in the
     # final body) — base-time extraction only saw the RSS content, which
@@ -8457,7 +8746,7 @@ def _spoilerize_body_text(body: str) -> str:
 
     parts = []
     cursor = 0
-    for token in _INLINE_IMG_TOKEN_RE.finditer(text):
+    for token in _INLINE_BODY_MEDIA_TOKEN_RE.finditer(text):
         parts.append(wrap_span(text[cursor:token.start()]))
         parts.append(token.group(0))
         cursor = token.end()
@@ -8561,6 +8850,9 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
     body_marked = _mark_inline_gallery_images(data["body"], _photo_media)
     body_src = _format_markdown_tables(_format_quote_blocks(
         _drop_gallery_media_lines(body_marked, media)))
+    # Bilibili videos are inserted after their first intact source-link line;
+    # no bullets or source prose are rewritten to make room for the media tile.
+    body_src = _mark_inline_bilibili_videos(body_src, _vid_media)
     # Split the plain rendered text first so each Discord message can have a
     # self-contained spoiler wrapper; a delimiter cannot span message pages.
     # The whole body in a single message gets exactly one wrapper across all
@@ -8604,40 +8896,47 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
         return {"type": 12, "items": out}
 
     # Keep inline sentinels on continuation pages; build_continuation_payloads
-    # resolves them into ordered, standalone media blocks. Only photos never
-    # referenced anywhere in the body belong in the main card's trailing gallery.
-    segments, inline_order = _inline_img_segments(body_out)
+    # resolves them into ordered, standalone media blocks. Media not referenced
+    # in the body remains in a trailing gallery.
+    _legacy_segments, _legacy_inline_order = _inline_img_segments(body_out)
+    segments, inline_order = _inline_body_media_segments(body_out)
     if segments:
         def _chunks(items: list) -> list:
             return [items[i:i + MEDIA_PER_GALLERY]
                     for i in range(0, len(items), MEDIA_PER_GALLERY)]
 
         _used_idx = {int(m.group(1)) for m in _INLINE_IMG_TOKEN_RE.finditer(body_src)}
+        _used_vid_idx = {int(m.group(1)) for m in _INLINE_VIDEO_TOKEN_RE.finditer(body_src)}
         _trailing_idx = [i for i in range(len(_photo_media)) if i not in _used_idx]
         _trailing = [_photo_media[i] for i in _trailing_idx]
+        _trailing_vids = [m for i, m in enumerate(_vid_media) if i not in _used_vid_idx]
         while True:
-            if body_rest and _trailing:
-                # Keep media that has no body marker behind all body-positioned
-                # media. Otherwise an unreferenced image on page one could jump
-                # ahead of a referenced image on a later continuation page.
-                body_rest += "\n\n" + "\n\n".join(
-                    _inline_img_token(i) for i in _trailing_idx)
+            if body_rest and (_trailing or _trailing_vids):
+                # Keep unreferenced media after body-positioned media even
+                # when its source link is on a later continuation page.
+                _tail_tokens = ([_inline_img_token(i) for i in _trailing_idx]
+                                + [_inline_video_token(i) for i in range(len(_vid_media))
+                                   if i not in _used_vid_idx])
+                body_rest += "\n\n" + "\n\n".join(_tail_tokens)
                 _trailing = []
                 _trailing_idx = []
+                _trailing_vids = []
             units = [[{"type": 10, "content": header}]]
-            for _text, _idxs in segments:
+            for _text, _refs in segments:
                 _unit = []
                 if _text:
                     _unit.append({"type": 10, "content": _text})
-                for _photo_idx in _idxs:
-                    if 0 <= _photo_idx < len(_photo_media):
-                        _unit.append(gallery([_photo_media[_photo_idx]]))
+                for _kind, _idx in _refs:
+                    if _kind == "IMG" and 0 <= _idx < len(_photo_media):
+                        _unit.append(gallery([_photo_media[_idx]]))
+                    elif _kind == "VID" and 0 <= _idx < len(_vid_media):
+                        _unit.append(gallery([_vid_media[_idx]]))
                 units.append(_unit)
             for _chunk in _chunks(_trailing):
                 units.append([gallery(_chunk)])
-            if _vid_media:
-                # round 38c: the video tile keeps its OWN media block
-                units.append([gallery(_vid_media)])
+            if _trailing_vids:
+                # Video tiles remain separate from photo galleries.
+                units.append([gallery(_trailing_vids)])
             units.append([{"type": 10, "content": stats_line},
                           {"type": 14, "divider": True, "spacing": 1},
                           row,
@@ -8648,9 +8947,11 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
             # A Discord message has a hard 40-component cap. Preserve every
             # image as a distinct block by moving whole trailing inline sections
             # to the continuation stream rather than pooling adjacent media.
-            moved_text, moved_idxs = segments.pop()
+            moved_text, moved_refs = segments.pop()
             moved_parts = ([moved_text] if moved_text else [])
-            moved_parts.extend(_inline_img_token(i) for i in moved_idxs)
+            moved_parts.extend(_inline_img_token(i) if kind == "IMG"
+                               else _inline_video_token(i)
+                               for kind, i in moved_refs)
             moved = "\n\n".join(moved_parts)
             body_rest = moved + (("\n\n" + body_rest) if body_rest else "")
         if body_rest:
@@ -9352,6 +9653,63 @@ def test_post_intake_candidate(intake: dict, subreddit: str, post_id: str,
     return None
 
 
+def relay_refresh_intake_candidate(intake: dict, target: str,
+                                   posted_messages: dict,
+                                   expected_message_ids: tuple | list,
+                                   now: float) -> tuple | None:
+    """Build one EDIT-ONLY relay candidate after matching its saved Discord IDs.
+
+    The explicit target is `<subreddit>/<post_id>`. A refresh is rejected unless
+    the latest relay record exists, the saved cache is auto-edit eligible, and
+    the operator-supplied ordered message IDs exactly match the cached main and
+    continuation IDs. A successful live edit is marked consumed in the cache.
+    """
+    parts = str(target or "").strip().split("/", 1)
+    if len(parts) != 2 or not parts[0] or not re.fullmatch(r"[A-Za-z0-9]{5,20}", parts[1]):
+        logging.error("RELAY_REFRESH_POST must be <subreddit>/<post_id>; no delivery will occur.")
+        return None
+    subreddit = _subreddit_by_name(parts[0])
+    if not subreddit:
+        logging.error("RELAY_REFRESH_POST subreddit is not configured; no delivery will occur.")
+        return None
+    candidate = test_post_intake_candidate(intake, subreddit, parts[1], now)
+    if not candidate:
+        logging.error("RELAY_REFRESH_POST not found in the current primary relay intake; no delivery will occur.")
+        return None
+    _sub, path, key, _published, _activity, entry = candidate
+    prior = posted_messages.get(key) if isinstance(posted_messages, dict) else None
+    if not isinstance(prior, dict):
+        logging.error("[%s] refresh refused: no saved delivery record.", key)
+        return None
+    main_id = str(prior.get("message_id") or "")
+    if (not main_id or prior.get("relay_auto_edit") is not True
+            or prior.get("retracted") or prior.get("edit_hold")
+            or prior.get("relay_forced_refresh_at")):
+        logging.error("[%s] refresh refused: saved message is not eligible or was already refreshed.", key)
+        return None
+    if (str(prior.get("subreddit") or "").casefold() != subreddit.casefold()
+            or normalize_reddit_path(str(prior.get("path") or "")) != path):
+        logging.error("[%s] refresh refused: saved delivery identity does not match the relay record.", key)
+        return None
+    cached_ids = [main_id]
+    for raw_id in prior.get("message_ids") or []:
+        message_id = str(raw_id or "")
+        if message_id and message_id not in cached_ids:
+            cached_ids.append(message_id)
+    expected = tuple(str(item).strip() for item in (expected_message_ids or ()) if str(item).strip())
+    if (not expected or any(not re.fullmatch(r"\d{17,20}", item) for item in expected)
+            or expected != tuple(cached_ids)):
+        logging.error("[%s] refresh refused: supplied message IDs do not exactly match the saved delivery.", key)
+        return None
+    if not isinstance(entry, _IntakeEntry):
+        logging.error("[%s] refresh refused: relay candidate shape was invalid.", key)
+        return None
+    entry.message_id = main_id
+    entry.edit_existing = True
+    entry.force_refresh_once = True
+    return candidate
+
+
 # ---------------------------------------------------------------------------
 # ■ MAIN
 # ---------------------------------------------------------------------------
@@ -9468,7 +9826,7 @@ async def main():
         subreddits_represented_val = None
 
         async with aiohttp.ClientSession() as session:
-            if not DRY_RUN and not TEST_POST_ID:
+            if not DRY_RUN and not TEST_POST_ID and not RELAY_REFRESH_POST:
                 for resume_key, resume_record in list(posted_messages.items()):
                     if not isinstance(resume_record, dict) or not resume_record.get("continuations"):
                         continue
@@ -9506,8 +9864,31 @@ async def main():
             # feed entirely and still runs the delivery loop below.
             native_keys = set()
 
+            # ---- EDIT-ONLY relay refresh: never falls through to POST --------
+            if TEST_POST_ID and RELAY_REFRESH_POST:
+                logging.error("TEST_POST_ID and RELAY_REFRESH_POST cannot be combined; no delivery will occur.")
+                new_posts = []
+                combined_fetch_status = "invalid_targeted_request"
+                run_stats["combined_entries"] = 0
+                run_stats["subreddits_represented"] = 0
+            elif RELAY_REFRESH_POST:
+                refresh_intake = await fetch_intake_records(session, now)
+                run_stats["intake"] = _intake_summary(refresh_intake)
+                run_stats["settings_line"] = _settings_line(
+                    _effective_settings(), run_stats["intake"])
+                refresh_candidate = relay_refresh_intake_candidate(
+                    refresh_intake, RELAY_REFRESH_POST, posted_messages,
+                    RELAY_REFRESH_EXPECTED_MESSAGE_IDS, now)
+                new_posts = [refresh_candidate] if refresh_candidate else []
+                combined_fetch_status = "relay_refresh"
+                run_stats["combined_entries"] = len(refresh_intake.get("records") or [])
+                run_stats["subreddits_represented"] = 1 if refresh_candidate else 0
+                if refresh_candidate:
+                    logging.info("RELAY REFRESH mode: %s — EDIT ONLY after the saved delivery IDs "
+                                 "were verified; no new-card POST fallback is enabled.",
+                                 RELAY_REFRESH_POST)
             # ---- TEST POST mode: rebuild one specific post -------------------
-            if TEST_POST_ID:
+            elif TEST_POST_ID:
                 test_entries = test_post_entries(now)
                 new_posts = test_entries
                 if INTAKE_READER == "primary":
@@ -10523,6 +10904,8 @@ async def main():
                                 "relay_revision": max(1, int(entry.record.get("revision") or 1)),
                                 "edited_at": time.time(),
                             })
+                            if getattr(entry, "force_refresh_once", False):
+                                _edit_record["relay_forced_refresh_at"] = time.time()
                             run_stats["edited"] += 1
                             save_posted_messages(posted_messages)
                             logging.info("Reddit V3 Edited: %s (relay revision %s)",

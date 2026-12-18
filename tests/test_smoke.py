@@ -6624,9 +6624,9 @@ with open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
           encoding="utf-8") as _r68_workflow_file:
     _r68_workflow = _r68_workflow_file.read()
 check("r68 updated: workflow summary uses stable local record (reddit_run_result.json) and provider diagnostics from monitor.log, no extra requests",
-      "reddit_run_result.json" in _r68_workflow
-      and "GITHUB_STEP_SUMMARY" in _r68_workflow
-      and "no additional network requests" in _r68_workflow)
+      "render_reddit_summary.py" in _r68_workflow
+      and "reddit_run_result.json" in open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read()
+      and "no additional network requests" in open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read())
 
 
 # ---- round 69: Arctic Shift search failure reasons (offline) ---------------
@@ -7978,11 +7978,11 @@ _app_tw_log = "\n".join(
       "carry_resolved_get=1 carry_resolved_patch=0 carry_deferred=0 carry_pending=0 carry_dropped=0 carry_expired=0\n"
 _app_tw_summary = _app_summary_shell("twitter", _app_tw_log)
 check("existing Twitter summary handles timestamp-prefixed five-account production format",
-      "accounts observed in feed logs: 5" in _app_tw_summary
-      and "entries read: 98" in _app_tw_summary
-      and "successful feeds: 5" in _app_tw_summary
-      and "new candidates: not separately measured by this log format" in _app_tw_summary
-      and "posts delivered: 1" in _app_tw_summary and "cache: success" in _app_tw_summary)
+      "| accounts observed in feed logs | 5 |" in _app_tw_summary
+      and "| entries read | 98 |" in _app_tw_summary
+      and "| successful feeds | 5 |" in _app_tw_summary
+      and "new candidates | unavailable (not separately measured)" in _app_tw_summary
+      and "posts delivered (log matches) | 1 |" in _app_tw_summary and "cache: success" in _app_tw_summary)
 check("Twitter step summary surfaces bounded engine healing counters and playback caveat",
       "### Media healing (engine counters)" in _app_tw_summary
       and "queued=1 in_run_patches=3" in _app_tw_summary
@@ -7991,12 +7991,12 @@ _app_fail_log = (_app_tw_log + "2026-10-17 04:00:46,000 [WARNING] [Offline] NO w
                  "2026-10-17 04:00:46,001 [INFO] [Offline] skipping — no feed / 0 entries.\n")
 _app_fail_summary = _app_summary_shell("twitter", _app_fail_log, status="failure")
 check("failed-feed and account observations handle logger prefixes without double-counting accounts",
-      "failed feeds: 1" in _app_fail_summary and "accounts observed in feed logs: 6" in _app_fail_summary
-      and "**Result:** failure" in _app_fail_summary)
+      "| failed feeds | 1 |" in _app_fail_summary and "| accounts observed in feed logs | 6 |" in _app_fail_summary
+      and "| **Result:** | failure |" in _app_fail_summary)
 _app_empty_summary = _app_summary_shell("twitter", None, epochs=False)
 check("missing Twitter output is unavailable, not a healthy no-op or fabricated runtime",
-      "**Runtime:** unavailable" in _app_empty_summary and "observation coverage: unavailable" in _app_empty_summary
-      and "new candidates: not separately measured" in _app_empty_summary
+      "| **Runtime:** | unavailable |" in _app_empty_summary and "Observation coverage: unavailable" in _app_empty_summary
+      and "new candidates | unavailable (not separately measured)" in _app_empty_summary
       and "MEDIA-HEAL SUMMARY line" in _app_empty_summary)
 # Summary diagnostics use fixed categories and never echo the source log (which may contain secrets).
 _diag_log = ("[ERROR] Discord error 429 for account: secret-token-123456\n"
@@ -8006,11 +8006,11 @@ _diag_log = ("[ERROR] Discord error 429 for account: secret-token-123456\n"
              "[ERROR] DEDUP GUARD: 1 key(s) missing\n")
 _diag_summary = _app_summary_shell("twitter", _diag_log)
 check("Twitter diagnostic summary is bounded and does not echo log contents",
-      all(x in _diag_summary for x in ("Discord delivery errors: 1", "FxTwitter fetch errors: 1",
-          "media-heal unresolved: 1", "media-heal edit errors: 1", "dedup guard errors: 1"))
+      all(x in _diag_summary for x in ("| Discord delivery errors | 1 |", "| FxTwitter fetch errors | 1 |",
+          "| media-heal unresolved | 1 |", "| media-heal edit errors | 1 |", "| dedup guard errors | 1 |"))
       and "secret-token-123456" not in _diag_summary)
 check("Twitter missing log does not imply healthy diagnostic coverage",
-      "diagnostic coverage: unavailable" in _app_empty_summary)
+      "| diagnostic coverage | unavailable" in _app_empty_summary)
 check("Twitter missing cache outcome is not reported as failed",
       "cache: not-reached" in _app_summary_shell("twitter", None, twitter_cache=""))
 # Updated for 2026-10-21 cleanup: summary now derives from reddit_run_result.json, not log scraping.
@@ -8082,35 +8082,40 @@ _fake = {
     "combined_fetch_status": "ok"
 }
 _app_rd_summary = _app_summary_shell_with_json("reddit", "2026-10-17 05:50:32,826 [INFO] Combined feed OK: 100 entries covering 5 subreddit(s).\n", fake_data=_fake)
-check("Reddit summary reports run-result presence", "**Run-result record:** read" in _app_rd_summary)
+check("Reddit summary reports run-result presence", "| Run-result record | read |" in _app_rd_summary)
 _missing_result = _app_summary_shell_with_json("reddit", None)
-check("Reddit summary reports missing run-result record", "**Run-result record:** missing" in _missing_result)
+check("Reddit summary reports missing run-result record", "| Run-result record | missing |" in _missing_result)
 _wrong_shape = _app_summary_shell_with_json("reddit", None, fake_data=["not a record"])
-check("Reddit summary reports wrong-shaped run-result record", "**Run-result record:** invalid shape" in _wrong_shape)
+check("Reddit summary reports wrong-shaped run-result record", "| Run-result record | invalid shape |" in _wrong_shape)
 # Malformed result files must not be confused with a clean empty run.
 import subprocess as _diag_subprocess, textwrap as _diag_textwrap
 _rd_wf = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"), encoding="utf-8").read()
 _rd_script = _diag_textwrap.dedent(_rd_wf.split("      - name: Write monitor run summary", 1)[1].split("        run: |\n", 1)[1].split("\n        env:\n", 1)[0]).replace("${{ job.status }}", "failure")
 with tempfile.TemporaryDirectory() as _diag_dir:
+    import shutil as _diag_shutil
+    _diag_scripts = os.path.join(_diag_dir, ".github/scripts")
+    os.makedirs(_diag_scripts, exist_ok=True)
+    _diag_shutil.copy(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"),
+                      os.path.join(_diag_scripts, "render_reddit_summary.py"))
     open(os.path.join(_diag_dir, "reddit_run_result.json"), "w", encoding="utf-8").write("{broken SECRET")
     _diag_dest = os.path.join(_diag_dir, "summary.md")
     _diag_proc = _diag_subprocess.run(["bash", "-e", "-o", "pipefail", "-c", _rd_script], cwd=_diag_dir,
         env={"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "GITHUB_STEP_SUMMARY": _diag_dest}, capture_output=True, text=True)
     _diag_text = open(_diag_dest, encoding="utf-8").read()
     check("Reddit malformed run-result has safe actionable status", _diag_proc.returncode == 0
-          and "**Run-result record:** unreadable or malformed" in _diag_text and "SECRET" not in _diag_text)
+          and "| Run-result record | unreadable or malformed |" in _diag_text and "SECRET" not in _diag_text)
 check("existing Reddit summary retains delivery and workflow persistence facts (json-derived)",
-      "Combined-feed entries: 100" in _app_rd_summary and "Unposted candidates considered: 42" in _app_rd_summary
-      and "Delivered posts: 1" in _app_rd_summary and "Repository persistence" in _app_rd_summary and "success" in _app_rd_summary
-      and "Subreddits represented: 5 of 6" in _app_rd_summary and "Local persistence" in _app_rd_summary)
+      "| Entries | 100 |" in _app_rd_summary and "| Unposted candidates considered | 42 |" in _app_rd_summary
+      and "| Delivered posts | 1 |" in _app_rd_summary and "Repository persistence" in _app_rd_summary and "success" in _app_rd_summary
+      and "| Subreddit coverage | 5 of 6 configured |" in _app_rd_summary and "Local persistence" in _app_rd_summary)
 _app_rd_empty = _app_summary_shell_with_json("reddit", None, epochs=False, fake_data=None)
 check("missing Reddit measurements stay unavailable (json missing)",
-      "Combined-feed entries: unavailable" in _app_rd_empty and "Unposted candidates considered: unavailable" in _app_rd_empty
-      and "**Monitor runtime:** unavailable" in _app_rd_empty)
+      "| Entries | unavailable |" in _app_rd_empty and "| Unposted candidates considered | unavailable |" in _app_rd_empty
+      and "| Monitor runtime | unavailable |" in _app_rd_empty)
 # No-new-candidates case: zero considered should be reported as 0, not unavailable
 _fake_zero = dict(_fake, unposted_candidates_considered=0, delivered=0, candidates_entering_processing=0)
 check("measured Reddit no-new-candidates remains a real zero",
-      "Unposted candidates considered: 0" in _app_summary_shell_with_json("reddit", "No new Reddit posts to post.\n", fake_data=_fake_zero))
+      "| Unposted candidates considered | 0 |" in _app_summary_shell_with_json("reddit", "No new Reddit posts to post.\n", fake_data=_fake_zero))
 
 # ---- 2026-10-21 cleanup extra: feed coverage, robust reporting, state, secret-safe ----
 # Feed coverage remains correct when all feed entries are already posted (deduped)
@@ -8237,7 +8242,10 @@ def _r21_summary_with_data(fake_data, log_text=None):
                 open(os.path.join(d,"reddit_run_result.json"),"w").write(fake_data)
             else:
                 import json as _j; open(os.path.join(d,"reddit_run_result.json"),"w").write(_j.dumps(fake_data))
-        # helper not needed; inline does it
+        helper_src=os.path.join(ROOT, ".github/scripts/render_reddit_summary.py")
+        helper_dir=os.path.join(d, ".github/scripts")
+        os.makedirs(helper_dir, exist_ok=True)
+        shutil.copy(helper_src, os.path.join(helper_dir, "render_reddit_summary.py"))
         dest=os.path.join(d,"summary.md")
         # Allow fake to specify repo persistence via _cache_result key (historical production push hashes: 8ace078, caa7421, 60fb8f7)
         _cr = fake_data.get("_cache_result", "success") if isinstance(fake_data, dict) else "success"
@@ -8248,13 +8256,13 @@ def _r21_summary_with_data(fake_data, log_text=None):
 
 # Missing
 _s_missing = _r21_summary_with_data(None)
-check("r21: missing result JSON handled (unavailable, not crash)", "Combined-feed entries: unavailable" in _s_missing and "**Monitor runtime:** 5s" in _s_missing)
+check("r21: missing result JSON handled (unavailable, not crash)", "| Entries | unavailable |" in _s_missing and "| Monitor runtime | 5s |" in _s_missing)
 # Malformed
 _s_malformed = _r21_summary_with_data("not json at all {{{")
-check("r21: malformed JSON handled without crash", "Combined-feed entries: unavailable" in _s_malformed or "malformed" in _s_malformed.lower() or "error" in _s_malformed.lower())
+check("r21: malformed JSON handled without crash", "| Entries | unavailable |" in _s_malformed or "malformed" in _s_malformed.lower() or "error" in _s_malformed.lower())
 # Wrong shape (list)
 _s_wrong = _r21_summary_with_data([1,2,3])
-check("r21: wrong-shaped JSON (list) handled without crash", "Combined-feed entries: unavailable" in _s_wrong or "wrong_shape" in _s_wrong)
+check("r21: wrong-shaped JSON (list) handled without crash", "| Entries | unavailable |" in _s_wrong or "wrong_shape" in _s_wrong)
 
 # Partial monitor failure: incomplete flag preserved, exception not masked
 async def _r21_partial_failure():
@@ -8361,7 +8369,7 @@ check("r21: secret-safe - default run_result has no webhook", "discord.com/api/w
 # Helper to run main with controlled mocks and capture run_result + summary
 async def _r21_run_and_capture(scenario, mocks):
     """Run v3.main with mocks[scenario] and return (data, summary_text, log_text)"""
-    import io, logging as _lg, json as _js, tempfile, os as _os, textwrap, subprocess
+    import io, logging as _lg, json as _js, tempfile, os as _os, textwrap, subprocess, shutil
     old_vals = {k: getattr(v3, k) for k in mocks.get("patch", [])}
     # Setup mocks
     for k, v in mocks.get("set", {}).items():
@@ -8402,6 +8410,10 @@ async def _r21_run_and_capture(scenario, mocks):
                 body=body.split("\n        env:\n",1)[0]
             body=textwrap.dedent(body).replace("${{ job.status }}", "success" if not exc else "failure")
             with tempfile.TemporaryDirectory() as d2:
+                helper_dir=_os.path.join(d2, ".github/scripts")
+                _os.makedirs(helper_dir, exist_ok=True)
+                shutil.copy(_os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"),
+                            _os.path.join(helper_dir, "render_reddit_summary.py"))
                 if data:
                     open(_os.path.join(d2,"reddit_run_result.json"),"w").write(_js.dumps(data))
                 dest=_os.path.join(d2,"summary.md")
@@ -8456,9 +8468,9 @@ async def _r21_test_normal_success():
     check("r21: normal success -> completed true", data.get("completed") is True, str(data))
     check("r21: normal success persistence saved/unchanged", data.get("persistence_status") in ("saved","unchanged"), str(data))
     check("r21: normal success not dry-run", data.get("dry_run") is False, str(data))
-    check("r21: normal success summary shows completed and local persistence", "**Run status:** completed" in summary and "Local persistence:" in summary and "Repository persistence:" in summary, summary[:500])
+    check("r21: normal success summary shows completed and local persistence", "| Run status | completed (live) |" in summary and "Local persistence" in summary and "Repository persistence" in summary, summary[:500])
     check("r21: summary wording matches report (local persistence) ", data.get("persistence_status") in summary, summary[:500])
-    check("r21: no claim of dry-run in live success", "Dry-run" not in summary or "Live execution" in summary, summary[:500])
+    check("r21: no claim of dry-run in live success", "no live delivery/persistence" not in summary and "(live)" in summary, summary[:500])
 asyncio.run(_r21_test_normal_success())
 
 # Test no candidates -> completed true, persistence unchanged
@@ -8480,7 +8492,7 @@ async def _r21_test_no_candidates():
     data, summary, logs, exc = await _r21_run_and_capture("no_candidates", mocks)
     check("r21: no candidates -> completed true", data.get("completed") is True, str(data))
     check("r21: no candidates persistence unchanged", data.get("persistence_status") == "unchanged", str(data))
-    check("r21: no candidates summary readable", "Run status:" in summary and "completed" in summary.lower(), summary[:500])
+    check("r21: no candidates summary readable", "Run status" in summary and "completed" in summary.lower(), summary[:500])
 asyncio.run(_r21_test_no_candidates())
 
 # Test dry-run -> completed true, persistence skipped_dry_run, dry_run true, no claim of saved
@@ -8669,7 +8681,7 @@ async def _r21_test_provider_diagnostics():
     check("r21: missing data not rendered as zero", "Fallback entries: 0" not in summary, summary[:500])
     # Ensure summary does not perform HTTP requests: check workflow file has no curl/http in summary step
     workflow_text = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"), encoding="utf-8").read()
-    summary_section = workflow_text.split("Write monitor run summary",1)[1].split("python3 - << 'PY'",1)[1].split("PY",1)[0]
+    summary_section = open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read()
     check("r21: summary generation does not perform HTTP requests", "requests.get" not in summary_section.lower() and "http.client" not in summary_section.lower() and "urllib.request" not in summary_section.lower() and "aiohttp" not in summary_section.lower(), summary_section[:500])
     # Failure and quiet-run summaries remain readable
     check("r21: provider summary readable", "Providers and media" in summary, summary[:500])
@@ -8765,8 +8777,8 @@ def _r21_test_new_diagnostics_summary():
     # Use explicit synthetic for #8982 that matches quality fallback without terminal
     fake_8982_explicit = dict(fake, **{"terminal_media_fallbacks": 0, "quality_fallbacks": 1, "quality_fallback_reasons": {"quality_candidate_unavailable": 1}, "validated_base_retained": 1, "optional_quality_candidate_result": {"fallback_unavailable": 1}})
     s_8982 = _r21_summary_with_data(fake_8982_explicit)
-    check("r21: baseline #8982 - delivered count", "Delivered posts: 1" in s_8982, s_8982[:1000])
-    check("r21: baseline #8982 - repo persistence saved", "Repository persistence:" in s_8982 and "saved" in s_8982, s_8982[:1000])
+    check("r21: baseline #8982 - delivered count", "| Delivered posts | 1 |" in s_8982, s_8982[:1000])
+    check("r21: baseline #8982 - repo persistence saved", "| Repository persistence | saved |" in s_8982, s_8982[:1000])
     check("r21: baseline #8982 - validated base retained", "Validated base retained: 1" in s_8982, s_8982[:1000])
     check("r21: baseline #8982 - quality fallback reason unavailable", "fallback_unavailable" in s_8982 or "quality_candidate_unavailable" in s_8982, s_8982[:1000])
     check("r21: baseline #8982 - no terminal fallback misattributed", ("Terminal media fallback" in s_8982) == expected_8982_has_terminal, s_8982[:1000])
@@ -10070,6 +10082,8 @@ if os.path.isfile(_readme_path):
         _readme_text = _readme_file.read()
     check("credits: README has no Arena AI contributor row",
           not re.search(r"^\|\s*\*\*Arena AI\*\*\s*\|", _readme_text, re.MULTILINE))
+    check("credits: README identifies EmbedEZ's Bilibili resolver use",
+          re.search(r"^\| \*\*EmbedEZ\*\* \|.*Bilibili link resolver", _readme_text, re.MULTILINE) is not None)
 
 # ---- Round 92 (2026-10-27): Redlib fleet, inline rich-text video, crossposts & savings ----
 test_r82_reddit_tiered_fleet_no_deletion()
@@ -10819,9 +10833,9 @@ asyncio.run(_r93_removed_spam_liveness_contracts())
 _r94_empty_log = _app_summary_shell("twitter", "", twitter_cache="")
 check("r94: an existing but EMPTY Twitter log reports diagnostic coverage as "
       "unavailable instead of five zero counts",
-      "diagnostic coverage: unavailable" in _r94_empty_log
-      and "Discord delivery errors:" not in _r94_empty_log
-      and "FxTwitter fetch errors:" not in _r94_empty_log,
+      "| diagnostic coverage | unavailable" in _r94_empty_log
+      and "| Discord delivery errors |" not in _r94_empty_log
+      and "| FxTwitter fetch errors |" not in _r94_empty_log,
       _r94_empty_log)
 
 # 2. Every diagnostic category must still match the engine's actual log line.
@@ -10865,7 +10879,7 @@ _r94_rd_valid = _app_summary_shell_with_json(
 # The status line is a CLOSED vocabulary: exactly one of four words, nothing
 # appended. Anything that pastes record content after the word fails here.
 _r94_status_re = re.compile(
-    r"^\*\*Run-result record:\*\* (read|missing|invalid shape|unreadable or malformed)$",
+    r"^\| Run-result record \| (read|missing|invalid shape|unreadable or malformed) \|$",
     re.MULTILINE)
 check("r94: a valid Reddit run-result is reported as `read` and its contents are "
       "never echoed into the summary",
@@ -11191,7 +11205,7 @@ _x95c_summary = _app_summary_shell("twitter", _x95c_log)
 check("r119: an old uncached tweet is reportable as delivered; summary has no stale refusals",
       "TYPEII_EN_2119676737907007696" in _x95c_summary
       and "### Deduplication state" in _x95c_summary
-      and "new candidates: 1 (engine counter)" in _x95c_summary
+      and "| new candidates (engine counter) | 1 |" in _x95c_summary
       and "cache near-cap warning: 476 key(s) (per-account quota 250, backstop 10000); hot: Wuthering=249" in _x95c_summary
       and "uncached entries are eligible regardless of tweet age" in _x95c_summary
       and "STALE-SKIP" not in _x95c_summary
@@ -11277,11 +11291,10 @@ check("r96: the summary names the subreddit the feed missed (no log needed)",
 check("r96: the summary states that the archive answered EMPTY for it (not silently skipped)",
       "Archive coverage: 5 subreddit(s) without RSS news tried" in _r96_summary
       and "4 with posts, 1 empty" in _r96_summary
-      and "HonkaiNexusAnimaLeaks=empty" in _r96_summary,
-      [ln for ln in _r96_summary.splitlines() if "Archive" in ln or "by subreddit" in ln][:2])
+      and "| HonkaiNexusAnimaLeaks | empty |" in _r96_summary,
+      [ln for ln in _r96_summary.splitlines() if "Archive" in ln or "HonkaiNexusAnimaLeaks" in ln][:3])
 check("r96: the summary lists the delivered post with its latency",
-      "Genshin_Impact_Leaks_1xj77do — video/native-dash, 1 item(s), LATENCY 2.8 min"
-      in _r96_summary,
+      "| Genshin_Impact_Leaks_1xj77do | video | native-dash | 1 | 2.8 min |" in _r96_summary,
       [ln for ln in _r96_summary.splitlines() if "1xj77do" in ln][:2])
 check("r96: the summary says cards were built in native mode when the JSON probe failed",
       "FULL MODE post-JSON probe: http_403: 1" in _r96_summary
@@ -11299,7 +11312,7 @@ _r96_old = {"combined_entries": 100, "subreddits_represented": 5,
             "subreddits_configured": 6, "completed": True, "delivered": 0}
 _r96_old_summary = _app_summary_shell_with_json("reddit", None, fake_data=_r96_old)
 check("r96: a round-95 or older run record still renders (new keys are optional)",
-      "Combined-feed entries: 100" in _r96_old_summary
+      "| Entries | 100 |" in _r96_old_summary
       and "Archive coverage:" not in _r96_old_summary)
 
 # ---- Round 96b (2026-10-30): the Twitter summary names accounts, posts and refuses ----
@@ -11319,16 +11332,16 @@ _t96b_log = "\n".join([
 ]) + "\n"
 _t96b_summary = _app_summary_shell("twitter", _t96b_log)
 check("r96b: the Twitter summary names each account and the instance that fed it",
-      "Ananta_EN: ok via nitter.cf — 17 entries" in _t96b_summary
-      and "HonkaiNA: ok via nitter.meowing.monster — 20 entries" in _t96b_summary,
-      [ln for ln in _t96b_summary.splitlines() if "ok via" in ln][:2])
+      "| Ananta_EN | ok | nitter.cf | 17 |" in _t96b_summary
+      and "| HonkaiNA | ok | nitter.meowing.monster | 20 |" in _t96b_summary,
+      [ln for ln in _t96b_summary.splitlines() if "Ananta_EN" in ln or "HonkaiNA" in ln][:2])
 check("r96b: a dark or empty account is named, not just counted",
-      "PomPom_HonkaiSR: FAILED — no working nitter instance this run" in _t96b_summary
-      and "Wuthering_Waves: empty feed (0 entries)" in _t96b_summary,
-      [ln for ln in _t96b_summary.splitlines() if "FAILED" in ln or "empty feed" in ln][:2])
+      "| PomPom_HonkaiSR | failed |" in _t96b_summary
+      and "| Wuthering_Waves | empty | — | 0 |" in _t96b_summary,
+      [ln for ln in _t96b_summary.splitlines() if "PomPom_HonkaiSR" in ln or "Wuthering_Waves" in ln][:2])
 check("r119: an older uncached feed item appears in delivered keys; no age-refusal list is emitted",
-      "delivered keys:" in _t96b_summary
-      and "TYPEII_EN_2119676737907007696" in _t96b_summary
+      "**Delivered keys (up to 10):**" in _t96b_summary
+      and "| TYPEII_EN_2119676737907007696 |" in _t96b_summary
       and "refused keys" not in _t96b_summary
       and "STALE-SKIP" not in _t96b_summary
       and "stale_skipped" not in _t96b_summary)
@@ -11338,11 +11351,11 @@ _t96b_many = "\n".join(
     f"2026-10-30 06:10:1{i % 10},00{i % 10} [INFO] V3 Posted: TYPEII_EN_2115{i:012d} (lang=en | source=fxtwitter)"
     for i in range(12)) + "\n"
 _t96b_many_summary = _app_summary_shell("twitter", _t96b_many)
-_t96b_bullets = [ln for ln in _t96b_many_summary.splitlines()
-                 if ln.startswith("  - TYPEII_EN_2115")]
+_t96b_key_rows = [ln for ln in _t96b_many_summary.splitlines()
+                  if ln.startswith("| TYPEII_EN_2115")]
 check("r96b: the delivered-key list is bounded (no unbounded summary growth)",
-      len(_t96b_bullets) == 10 and "… 2 more not shown" in _t96b_many_summary,
-      (len(_t96b_bullets),
+      len(_t96b_key_rows) == 10 and "… 2 more not shown" in _t96b_many_summary,
+      (len(_t96b_key_rows),
        [ln for ln in _t96b_many_summary.splitlines() if "more not shown" in ln][:2]))
 
 # ---- Round 96c (2026-10-30): the held/suppressed posts are NAMED in the summary ----
@@ -11669,14 +11682,16 @@ if _r98_ok:
           and "collect(arc_entries, sub)" in _r97_src)
     _r98_wf = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
                    encoding="utf-8").read()
+    _r98_summary_src = open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"),
+                            encoding="utf-8").read()
     check("r98b: the liveness evidence-source line is NOT nested under "
           "'Unverified (posted)' (run #11658 printed '0 unverified' above "
           "'evidence source: 8')",
-          'print("- Evidence source (all verdicts): "' in _r98_wf
-          and '  - evidence source: {dstr(' not in _r98_wf)
+          'print("- Evidence source (all verdicts): "' in _r98_summary_src
+          and '  - evidence source: {dstr(' not in _r98_summary_src)
     check("r98: the summary names both new decisions (no log digging)",
-          'line("Stale-snapshot overrides", "stale_snapshot_overrides")' in _r98_wf
-          and 'line("Held posts re-probed", "reclaim_checked")' in _r98_wf)
+          'line("Stale-snapshot overrides", "stale_snapshot_overrides")' in _r98_summary_src
+          and 'line("Held posts re-probed", "reclaim_checked")' in _r98_summary_src)
 
 # ---- Round 98: the delivery path itself (real main(), mocked network) -------
 # The pure functions above are necessary but not sufficient: the reclaim pass
@@ -12513,9 +12528,9 @@ check("r108: the four knobs are wired into the workflow env block and the summar
       "request health and archive restores (same restore line format as the relay)",
       all(f"{k}: ${{{{ vars.{k} }}}}" in _r108_wf for k in
           ("ARCTIC_MIN_SPACING", "ARCTIC_RETRY_BUDGET", "ARCTIC_RESTORE_MAX_PER_RUN", "ARCTIC_RESTORE_MIN_SECONDS"))
-      and 'line("Held posts the archive re-read clean (archive restore)", "arctic_restores")' in _r108_wf
-      and '(data.get("arctic_restore_keys") or [])' in _r108_wf
-      and "Archive requests: {v('arctic_requests')} (retried {v('arctic_retries')}, failed {v('arctic_failures')})" in _r108_wf)
+      and 'line("Held posts the archive re-read clean (archive restore)", "arctic_restores")' in open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read()
+      and '(data.get("arctic_restore_keys") or [])' in open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read()
+      and "Archive requests: {v('arctic_requests')} (retried {v('arctic_retries')}, failed {v('arctic_failures')})" in open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"), encoding="utf-8").read())
 _r108_doc_hits = []
 for _r108_doc in ("README.md", ".env.example"):
     _r108_doc_path = os.path.join(ROOT, _r108_doc)
@@ -13207,11 +13222,14 @@ check("r116: primary-relay TEST_POST_ID never falls through to legacy JSON/RSS/R
       and "test_post_intake_candidate(" in _r116_main
       and "legacy Reddit/Redlib fallback is intentionally disabled" in _r116_main
       and "using legacy sources because INTAKE_READER=" in _r116_main)
-check("r116: workflow defaults targeted tests to no-delivery/no-cache, while ordinary scheduled dispatch remains live",
+check("r116/r124: targeted tests and edit-only refresh default to dry-run; ordinary dispatch stays live",
       "options: ['auto', 'yes', 'no']" in _r101_wf
       and "default: 'auto'" in _r101_wf
-      and "github.event.inputs.dry_run == 'yes' || (github.event.inputs.test_post != '' && github.event.inputs.dry_run != 'no')" in _r101_wf
-      and "TEST_POST_ID: ${{ github.event.inputs.test_post }}" in _r101_wf)
+      and "github.event.inputs.dry_run == 'yes' || ((github.event.inputs.test_post != '' || github.event.inputs.refresh_post != '') && github.event.inputs.dry_run != 'no')" in _r101_wf
+      and "TEST_POST_ID: ${{ github.event.inputs.test_post }}" in _r101_wf
+      and "RELAY_REFRESH_POST: ${{ github.event.inputs.refresh_post }}" in _r101_wf
+      and "RELAY_REFRESH_EXPECTED_MESSAGE_IDS: ${{ github.event.inputs.expected_message_ids }}" in _r101_wf
+      and "EDIT ONLY" in _r101_main)
 check("r101b: markdown backslash escapes inside BARE URLs are resolved (live 1xlhem9 "
       "`x.com/minmyouk\\_xx`); prose escapes and [label](url) targets (round-99 approved card) "
       "untouched — the plain-body path (relay + archive)",
@@ -13241,7 +13259,7 @@ check("r105: a relay-served run is not described in old-chain words — quiet su
       and "(quiet, not missing; no archive attempt)" in _r105_summary
       and "archive attempt below" not in _r105_summary
       and "Feed fallback: not attempted (relay is the listing)" in _r105_summary
-      and "Relay records for this engine (intake lookback): 0" in _r105_summary
+      and "| Entries | 0 |" in _r105_summary
       and "Combined-feed entries" not in _r105_summary
       and "Subreddits missing from the combined feed: HonkaiNexusAnimaLeaks (archive attempt below)" in _r96_summary
       and "Feed fallback: not attempted (combined succeeded)" in _r96_summary,
@@ -13951,6 +13969,177 @@ check("r113: revision edit PATCHes main and continuation, removes stale overflow
       and "continuation_hold" not in _r113_messages["Sub_abc123"]
       and "continuation_retry_at" not in _r113_messages["Sub_abc123"])
 
+
+# ---- Bilibili link resolution and inline tile placement ---------------------
+_r123_bili_urls = v3.extract_bilibili_urls(
+    "[Video](https://www.bilibiliez.com/video/BV1erCDzbEJU/en) "
+    "https://www.bilibili.com/video/BV1erCDzbEJU/?p=1"
+)
+check("r123: Bilibili and Bilibiliez URL variants dedupe to a canonical video URL",
+      _r123_bili_urls == ["https://www.bilibili.com/video/BV1erCDzbEJU"])
+check("r123: unrelated domains and Bilibili profile links are not treated as video media",
+      v3.extract_bilibili_urls("https://evil.example/video/BV1erCDzbEJU "
+                               "https://space.bilibili.com/75480955") == [])
+check("r123: malformed Bilibili authorities are rejected without aborting extraction",
+      v3.extract_bilibili_urls(
+          "https://www.bilibili.com:notaport/video/BV1erCDzbEJU "
+          "https://www.bilibili.com:65536/video/BV1erCDzbEJU") == [])
+
+_r124_post_path = "/r/SilverPalaceLeak/comments/1yn7m8f/silver_palace_gacha_soft_pity_start_at_80_for/"
+_r124_main_id = "111111111111111111"
+_r124_page_id = "222222222222222222"
+_r124_intake = {"status": "ok", "records": [{
+    "id": "1yn7m8f", "sub": "SilverPalaceLeak", "permalink": _r124_post_path,
+    "revision": 3, "created": 1797522738, "title": "Silver Palace gacha soft pity",
+}]}
+_r124_cache = {"SilverPalaceLeak_1yn7m8f": {
+    "subreddit": "SilverPalaceLeak", "path": _r124_post_path,
+    "message_id": _r124_main_id, "message_ids": [_r124_main_id, _r124_page_id],
+    "relay_revision": 3, "relay_auto_edit": True,
+}}
+with patch.object(v3, "_subreddit_by_name",
+                  lambda name: "SilverPalaceLeak" if name.lower() == "silverpalaceleak" else None):
+    _r124_candidate = v3.relay_refresh_intake_candidate(
+        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_cache,
+        (_r124_main_id, _r124_page_id), 1797526838)
+    _r124_wrong_ids = v3.relay_refresh_intake_candidate(
+        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_cache,
+        (_r124_main_id, "1583169557864910878"), 1797526838)
+check("r124: one-shot relay refresh only enables PATCH for exact cached main and continuation IDs",
+      _r124_candidate is not None
+      and _r124_candidate[5].edit_existing is True
+      and _r124_candidate[5].force_refresh_once is True
+      and _r124_candidate[5].message_id == _r124_main_id
+      and _r124_wrong_ids is None)
+_r124_consumed_cache = {"SilverPalaceLeak_1yn7m8f": {
+    **_r124_cache["SilverPalaceLeak_1yn7m8f"], "relay_forced_refresh_at": 1797520000}}
+with patch.object(v3, "_subreddit_by_name",
+                  lambda name: "SilverPalaceLeak" if name.lower() == "silverpalaceleak" else None):
+    _r124_consumed = v3.relay_refresh_intake_candidate(
+        _r124_intake, "SilverPalaceLeak/1yn7m8f", _r124_consumed_cache,
+        (_r124_main_id, _r124_page_id), 1797526838)
+check("r124: completed one-shot refresh cannot be run again",
+      _r124_consumed is None)
+
+class _R123Response:
+    def __init__(self, url, status=200, data=None, headers=None):
+        self.url, self.status, self._data = url, status, data
+        self.headers = headers or {}
+    async def __aenter__(self): return self
+    async def __aexit__(self, *args): return False
+    async def json(self, **kwargs): return self._data
+
+class _R123Session:
+    def __init__(self): self.calls = []
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        return _R123Response(url, data={"success": True, "data": {
+            "key": "search_6b2460d9be1756b87dd6d8d0", "site": "bilibili",
+            "originalUrl": "https://www.bilibili.com/video/BV1erCDzbEJU"}})
+
+_r123_session = _R123Session()
+_r123_probes = []
+async def _r123_candidate(session, url, **kwargs):
+    _r123_probes.append((url, kwargs))
+    return {"url": url, "size": 123456, "width": 1280, "height": 720,
+            "has_video": True, "has_audio": True, "quality_hint": None,
+            "label": kwargs.get("label")}
+with patch.object(v3, "video_candidate", _r123_candidate):
+    _r123_media = asyncio.run(v3.resolve_bilibili_video_media(
+        _r123_session, ["https://www.bilibili.com/video/BV1erCDzbEJU",
+                        "https://www.bilibiliez.com/video/BV1erCDzbEJU/en"],
+        label="r123"))
+_r123_query = __import__("urllib.parse", fromlist=["parse_qs"]).parse_qs(
+    __import__("urllib.parse", fromlist=["urlparse"]).urlparse(
+        _r123_probes[0][0]).query)
+_r123_nested = __import__("urllib.parse", fromlist=["urlparse"]).urlparse(
+    _r123_query["url"][0]) if _r123_query else None
+check("r123: EmbedEZ API resolves one MP4 candidate for repeated Bilibili aliases",
+      len(_r123_session.calls) == 1 and len(_r123_probes) == 1
+      and len(_r123_media) == 1
+      and _r123_nested is not None
+      and "/api/v2/redirect/search_6b2460d9be1756b87dd6d8d0.mp4" in _r123_nested.path
+      and "content.media.0.source" in _r123_nested.query
+      and "bypassCors=true" in _r123_nested.query)
+
+_r123_tile = {"kind": "video", "url": "https://proxy.embedez.com/advanced.mp4?example=1",
+              "bilibili_id": "bv1ercdzbeju",
+              "bilibili_sources": ["https://b23.tv/CwFphNe"]}
+_r123_body = "Intro\n\n[Video Link](https://b23.tv/CwFphNe)\n\n- Original bullet"
+_r123_payload = v3.build_v3_payload("Sub", {
+    "title": "Bilibili inline test", "author": "author", "crosspost": None,
+    "youtube_url": None, "body": _r123_body, "media": [_r123_tile],
+    "stats": None, "spoiler": False,
+}, "https://www.reddit.com/r/Sub/comments/post/", 1797526823)
+_r123_children = [child for container in _r123_payload["components"]
+                  for child in container.get("components", [])]
+check("r123: Bilibili-card rebuild preserves Reddit author and subreddit attribution",
+      any("by author in r/Sub" in child.get("content", "")
+          for child in _r123_children if child.get("type") == 10))
+_r123_content_order = []
+for _child in _r123_children:
+    if _child.get("type") == 10:
+        _r123_content_order.append(_child.get("content", ""))
+    elif _child.get("type") == 12:
+        _r123_content_order.append("VIDEO")
+check("r123: Bilibili tile is inline after its source paragraph; original body and bullets stay intact",
+      any("[Video Link](https://b23.tv/CwFphNe)" in item for item in _r123_content_order)
+      and "VIDEO" in _r123_content_order
+      and any("- Original bullet" in item for item in _r123_content_order)
+      and _r123_content_order.index("VIDEO") < next(
+          i for i, item in enumerate(_r123_content_order) if "- Original bullet" in item)
+      and all("\u2063" not in item for item in _r123_content_order if isinstance(item, str)))
+
+class _R123RedirectSession(_R123Session):
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        if url.startswith("https://b23.tv/"):
+            return _R123Response(url, status=302, headers={
+                "Location": "https://www.bilibili.com/video/BV1erCDzbEJU"})
+        return _R123Response(url, data={"success": True, "data": {
+            "key": "search_6b2460d9be1756b87dd6d8d0", "site": "bilibili",
+            "originalUrl": "https://www.bilibili.com/video/BV1erCDzbEJU"}})
+
+_r123_redirect_session = _R123RedirectSession()
+_r123_redirect_probes = []
+async def _r123_redirect_candidate(session, url, **kwargs):
+    _r123_redirect_probes.append(url)
+    return {"url": url, "size": 123456, "width": 1280, "height": 720,
+            "has_video": True, "has_audio": True, "quality_hint": None}
+with patch.object(v3, "video_candidate", _r123_redirect_candidate):
+    _r123_redirect_media = asyncio.run(v3.resolve_bilibili_video_media(
+        _r123_redirect_session, ["https://b23.tv/CwFphNe",
+                                 "https://www.bilibili.com/video/BV1erCDzbEJU"],
+        label="r123 redirect"))
+check("r123: short b23.tv redirect and direct BV URL dedupe to one EmbedEZ request/tile",
+      len(_r123_redirect_session.calls) == 2
+      and len(_r123_redirect_probes) == 1 and len(_r123_redirect_media) == 1
+      and _r123_redirect_media[0]["bilibili_id"] == "bv1ercdzbeju")
+
+_r123_long_body = ("context line\n\n" * 330) + _r123_body
+_r123_long_data = {"title": "Long Bilibili post", "author": "author", "crosspost": None,
+                   "youtube_url": None, "body": _r123_long_body, "media": [_r123_tile],
+                   "stats": None, "spoiler": False}
+_r123_long_main, _r123_long_rest = v3.build_v3_payload(
+    "Sub", _r123_long_data, "https://www.reddit.com/r/Sub/comments/post/", 1797526823,
+    return_remainder=True)
+_r123_long_pages = [_r123_long_main] + v3.build_continuation_payloads(
+    _r123_long_rest, _r123_long_data["media"])
+_r123_long_order = []
+for _r123_page in _r123_long_pages:
+    for _r123_container in _r123_page["components"]:
+        for _r123_child in _r123_container.get("components", []):
+            if _r123_child.get("type") == 10:
+                _r123_long_order.append(_r123_child.get("content", ""))
+            elif _r123_child.get("type") == 12:
+                _r123_long_order.append("VIDEO")
+check("r123: a Bilibili link on a continuation page keeps its source text and inline video order",
+      len(_r123_long_pages) > 1
+      and any("[Video Link](https://b23.tv/CwFphNe)" in x for x in _r123_long_order)
+      and "VIDEO" in _r123_long_order
+      and _r123_long_order.index("VIDEO") < next(
+          i for i, item in enumerate(_r123_long_order) if "- Original bullet" in item)
+      and all("\u2063" not in item for item in _r123_long_order if isinstance(item, str)))
 
 if failures:
     print(f"SMOKE TEST FAILURES ({len(failures)}): {failures}")

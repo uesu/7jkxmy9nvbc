@@ -245,20 +245,25 @@ jobs:
           {
             echo "## Twitter Feed Monitor — run summary"
             echo
-            if [ "${{ job.status }}" = "success" ]; then echo "**Result:** success"; else echo "**Result:** failure"; fi
-            echo "**Runtime:** ${runtime}"
+            echo "| Run | Value |"
+            echo "| --- | --- |"
+            if [ "${{ job.status }}" = "success" ]; then echo "| **Result:** | success |"; else echo "| **Result:** | failure |"; fi
+            echo "| **Runtime:** | ${runtime} |"
+            echo "| **Log coverage:** | ${log_coverage} |"
             echo
             echo "### Feeds"
-            echo "- counts describe matching local log records, not an independent delivery/source-health audit"
+            echo "_Counts describe matching local log records, not an independent delivery or source-health audit._"
             if [ "$feeds_ok" -eq 0 ] && [ "$feeds_failed" -eq 0 ] && [ "$feeds_empty" -eq 0 ]; then
-              echo "- observation coverage: unavailable (no matching feed records)"
+              echo "_Observation coverage: unavailable (no matching feed records)._"
             fi
             accounts_checked=$(feed_lines | awk '/^\[[^]]+\] feed OK via/ || /^\[[^]]+\] NO working nitter instance this run/ || /^\[[^]]+\] skipping — no feed \/ 0 entries/ { account=$0; sub(/^\[/, "", account); sub(/\].*$/, "", account); print account }' 2>/dev/null | sort -u | wc -l | tr -d ' ' || true)
-            echo "- accounts observed in feed logs: ${accounts_checked}"
-            echo "- entries read: ${entries_read}"
-            echo "- successful feeds: ${feeds_ok}"
-            echo "- failed feeds: ${feeds_failed}"
-            echo "- empty feeds: ${feeds_empty}"
+            echo "| Measure | Count |"
+            echo "| --- | ---: |"
+            echo "| accounts observed in feed logs | ${accounts_checked} |"
+            echo "| entries read | ${entries_read} |"
+            echo "| successful feeds | ${feeds_ok} |"
+            echo "| failed feeds | ${feeds_failed} |"
+            echo "| empty feeds | ${feeds_empty} |"
             v3_summary=$(grep -o 'V3 SUMMARY:.*' twitter_monitor.log 2>/dev/null | tail -n 1 || true)
             media_heal_summary=$(grep -o 'MEDIA-HEAL SUMMARY:.*' twitter_monitor.log 2>/dev/null | tail -n 1 || true)
             engine_new_candidates=""
@@ -267,12 +272,16 @@ jobs:
             fi
             echo
             echo "### Posts"
+            echo "| Measure | Count |"
+            echo "| --- | ---: |"
             if [ -n "$engine_new_candidates" ]; then
-              echo "- new candidates: ${engine_new_candidates} (engine counter)"
+              echo "| new candidates (engine counter) | ${engine_new_candidates} |"
             else
-              echo "- new candidates: not separately measured by this log format"
+              echo "| new candidates | unavailable (not separately measured) |"
             fi
-            echo "- posts delivered: $(count_matches 'V3 Posted:')"
+            echo "| posts delivered (log matches) | $(count_matches 'V3 Posted:') |"
+            echo "| skip log lines | $(count_matches 'skipping') |"
+            echo "| retry/fallback log lines | $(count_matches 'trying next|retry') |"
             # Round 96b: name WHICH accounts fed and which instance answered, so a
             # "successful feeds: 4" count never leaves the reader guessing which
             # account was dark. Host only (no path/query), sorted, bounded.
@@ -282,38 +291,52 @@ jobs:
               -e 's/^\[([^]]+)\] skipping — no feed.*/- \1: empty feed (0 entries)/p' \
               2>/dev/null | sort -u || true)
             if [ -n "$per_account" ]; then
-              echo "- per account:"
-              printf '%s\n' "$per_account" | head -n 12 | sed 's/^/  /'
+              echo
+              echo "**Per-account feed status (up to 12):**"
+              echo "| Account | Status | Instance | Entries |"
+              echo "| --- | --- | --- | ---: |"
+              printf '%s\n' "$per_account" | head -n 12 | while IFS= read -r outcome; do
+                account=${outcome#- }; account=${account%%:*}
+                detail=${outcome#*: }; state=failed; instance="—"; entries="—"
+                case "$detail" in
+                  ok\ via\ *) state=ok; instance=${detail#ok via }; instance=${instance%% —*}; entries=${detail##*— }; entries=${entries%% entries*} ;;
+                  empty\ *) state=empty; entries=0 ;;
+                esac
+                printf '| %s | %s | %s | %s |\n' "$account" "$state" "$instance" "$entries"
+              done
               per_account_lines=$(printf '%s\n' "$per_account" | wc -l | tr -d ' ')
               if [ "$per_account_lines" -gt 12 ]; then
-                echo "  - … $((per_account_lines - 12)) more account(s) not shown"
+                echo "_… $((per_account_lines - 12)) more account(s) not shown._"
               fi
             else
-              echo "- per account: unavailable (no matching feed records)"
+              echo "_Per-account status: unavailable (no matching feed records)._"
             fi
             # Round 96b: list the delivered keys (bounded) instead of only a count.
             posted_keys=$(grep -o 'V3 Posted: [^ ]*' twitter_monitor.log 2>/dev/null \
               | sed 's/^V3 Posted: //' | head -n 10 | sed 's/^/- /' || true)
             if [ -n "$posted_keys" ]; then
-              echo "- delivered keys:"
-              printf '%s\n' "$posted_keys" | sed 's/^/  /'
+              echo
+              echo "**Delivered keys (up to 10):**"
+              echo "| Key |"
+              echo "| --- |"
+              printf '%s\n' "$posted_keys" | head -n 10 | sed 's/|/\\|/g; s/^- //; s/^/| /; s/$/ |/'
               posted_total=$(count_matches 'V3 Posted:')
               if [ "$posted_total" -gt 10 ]; then
-                echo "  - … $((posted_total - 10)) more not shown"
+                echo "_… $((posted_total - 10)) more not shown._"
               fi
             fi
-            echo "- skip log lines: $(count_matches 'skipping')"
-            echo "- retry/fallback log lines: $(count_matches 'trying next|retry')"
             echo
             echo "### Diagnostics (matching log lines, not unique posts)"
+            echo "| Signal | Count |"
+            echo "| --- | ---: |"
             if [ "$log_coverage" = available ]; then
-              echo "- Discord delivery errors: $(count_matches 'Discord error [0-9]')"
-              echo "- FxTwitter fetch errors: $(count_matches 'Error fetching FxTwitter data')"
-              echo "- media-heal unresolved: $(count_matches 'media still unresolved after')"
-              echo "- media-heal edit errors: $(count_matches 'MEDIA-HEAL .*: edit (HTTP|error)')"
-              echo "- dedup guard errors: $(count_matches 'DEDUP GUARD:')"
+              echo "| Discord delivery errors | $(count_matches 'Discord error [0-9]') |"
+              echo "| FxTwitter fetch errors | $(count_matches 'Error fetching FxTwitter data') |"
+              echo "| media-heal unresolved | $(count_matches 'media still unresolved after') |"
+              echo "| media-heal edit errors | $(count_matches 'MEDIA-HEAL .*: edit (HTTP|error)') |"
+              echo "| dedup guard errors | $(count_matches 'DEDUP GUARD:') |"
             else
-              echo "- diagnostic coverage: unavailable (empty or missing log)"
+              echo "| diagnostic coverage | unavailable (empty or missing log) |"
             fi
             echo
             echo "### Media healing (engine counters)"
