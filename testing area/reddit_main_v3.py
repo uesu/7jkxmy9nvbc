@@ -454,6 +454,11 @@ REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES = (20, 40, 60)
 # part, so a run only re-tries this many of them.
 BILIBILI_HEAL_MAX_PER_RUN = 5
 BILIBILI_HEAL_RETRY_DELAY = 2.0
+# A card's body is paginated at ~3 800 characters, so a long-form post really has
+# up to ~11 messages (a live one renders 8). The repair has to look at the page
+# that carries the link — reading only the first few would drop a page-6 tile
+# onto the last page it could read. Bounded, and only paid on an actual repair.
+BILIBILI_HEAL_MAX_PAGES = 12
 
 # ---------------------------------------------------------------------------
 # ■ ROUND 64 (Pristine Listing Protocol, 2026-10-05) — UPDATE 2026-10-21
@@ -9210,7 +9215,7 @@ def _unresolved_healable_video_items(message: dict | None, data: dict) -> list[s
 
 
 def _bilibili_heal_message_ids(label: str, message_id: str, posted_messages) -> list[str]:
-    """Every page of the delivered card, main first (max 3 reads per repair)."""
+    """Every page of the delivered card, main first (bounded by the page cap)."""
     ids = [str(message_id)] if message_id else []
     record = (posted_messages or {}).get(label) if isinstance(posted_messages, dict) else None
     if isinstance(record, dict):
@@ -9218,7 +9223,7 @@ def _bilibili_heal_message_ids(label: str, message_id: str, posted_messages) -> 
             mid = str(raw or "").strip()
             if mid and mid not in ids:
                 ids.append(mid)
-    return ids[:3]
+    return ids[:BILIBILI_HEAL_MAX_PAGES]
 
 
 def _reddit_heal_stat(name: str, amount: int = 1) -> None:
@@ -9434,6 +9439,18 @@ def insert_bilibili_tile(payload: dict, sources, tile_url: str,
     return None, "no_room"
 
 
+def _payload_mentions_sources(components, sources) -> bool:
+    """Does any text component on this page carry one of these source links?"""
+    for container in components or []:
+        if not isinstance(container, dict):
+            continue
+        for child in container.get("components") or []:
+            if (isinstance(child, dict) and child.get("type") == 10
+                    and _text_mentions_bilibili_source(child.get("content"), sources)):
+                return True
+    return False
+
+
 async def _bilibili_tile_present(session, webhook_url: str, message_ids,
                                  tile_urls) -> bool | None:
     """True when EVERY given tile is live on a readable page; None when none is.
@@ -9447,7 +9464,8 @@ async def _bilibili_tile_present(session, webhook_url: str, message_ids,
         return None
     missing = set(wanted)
     read_any = False
-    for message_id in [str(m).strip() for m in (message_ids or []) if str(m).strip()][:3]:
+    for message_id in ([str(m).strip() for m in (message_ids or []) if str(m).strip()]
+                       [:BILIBILI_HEAL_MAX_PAGES]):
         url = f"{webhook_url}/messages/{message_id}?with_components=true"
         try:
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
@@ -9482,7 +9500,7 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
     """
     if not webhook_url or not PROXY_VIDEO_HEAL:
         return "drop", None, []
-    ids = [str(m).strip() for m in (message_ids or []) if str(m).strip()][:3]
+    ids = [str(m).strip() for m in (message_ids or []) if str(m).strip()][:BILIBILI_HEAL_MAX_PAGES]
     if not ids:
         return "drop", None, []
     cleaned = [str(u).strip() for u in (sources or []) if str(u).strip()][:BILIBILI_VIDEO_LINK_LIMIT]
@@ -9518,8 +9536,11 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
         return "drop", None, known
     tiles = tiles[:BILIBILI_VIDEO_LINK_LIMIT]
     tile_urls = [tile_url for tile_url, _srcs in tiles]
-    read_any = False
-    outcome_seen = ""
+    pages = []
+    # Read pages lazily: stop as soon as every resolved link has found the page
+    # that mentions it. A link no page mentions still forces a full read, because
+    # that tile belongs on the last page.
+    unplaced = set(range(len(tiles)))
     for message_id in ids:
         url = f"{webhook_url}/messages/{message_id}?with_components=true"
         try:
@@ -9534,41 +9555,62 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
             continue
         if not isinstance(current, dict) or not isinstance(current.get("components"), list):
             continue
-        read_any = True
+        pages.append((message_id, current))
+        for _idx in list(unplaced):
+            if _payload_mentions_sources(current.get("components"), tiles[_idx][1]):
+                unplaced.discard(_idx)
+        if not unplaced:
+            break           # every tile found its page; later pages cannot matter
+    if not pages:
+        return "carry", None, tile_urls       # every read failed: transient
+    # Send each tile to the page that carries its own link. A card whose body
+    # spans pages must not get a page-2 video on page 1: when no page mentions
+    # the source (a link-post destination, or a source Discord kept out of the
+    # text) it goes on the LAST page — exactly where delivery appends
+    # unreferenced media.
+    by_page = {}
+    for tile_url, _sources in tiles:
+        target = pages[-1][0]
+        for message_id, current in pages:
+            if _payload_mentions_sources(current.get("components"), _sources):
+                target = message_id
+                break
+        by_page.setdefault(target, []).append((tile_url, _sources))
+    outcome_seen = ""
+    patched_any = False
+    already_all = True
+    for message_id, current in pages:
+        assigned = by_page.get(message_id) or []
+        if not assigned:
+            continue
+        url = f"{webhook_url}/messages/{message_id}?with_components=true"
         candidate = {"components": copy.deepcopy(current["components"])}
-        inserted_here, already_here = [], []
+        inserted_here = []
         # Reverse order: every tile lands immediately after its anchor paragraph,
         # so inserting the last reference first makes the finished card show the
         # tiles in body order — the order a normal delivery produces.
-        for tile_url, _sources in reversed(tiles):
+        for tile_url, _sources in reversed(assigned):
             if _payload_has_media_url(candidate["components"], tile_url):
-                if tile_url not in already_here:
-                    already_here.append(tile_url)
                 outcome_seen = "duplicate"
                 continue
+            already_all = False
             updated, outcome = insert_bilibili_tile(candidate, _sources, tile_url)
             outcome_seen = outcome
             if outcome == "inserted" and updated:
                 candidate = updated
                 inserted_here.append(tile_url)
         if not inserted_here:
-            if len(already_here) == len(tiles):
-                # Every tile is already live (an earlier PATCH landed): done.
-                logging.info(f"[{label}] Bilibili media heal resolved: the tile(s) are already "
-                             "on the card.")
-                _reddit_heal_stat("heal_bilibili_resolved")
-                return "resolved", None, tile_urls
             logging.info(f"[{label}] Bilibili media heal: page {message_id} cannot take the tile "
-                         f"({outcome_seen}); trying the next page.")
+                         f"({outcome_seen}); leaving it out of this pass.")
             continue
         body = {"components": candidate["components"]}
         if isinstance(current.get("flags"), int):
             body["flags"] = current["flags"]
 
-        async def _send(payload_body):
+        async def _send(payload_body, _url=url):
             """One PATCH; a transport error comes back as the exception itself."""
             try:
-                async with session.patch(url, json=payload_body,
+                async with session.patch(_url, json=payload_body,
                                          timeout=aiohttp.ClientTimeout(total=15)) as response:
                     return response.status, getattr(response, "headers", None)
             except Exception as exc:
@@ -9582,7 +9624,7 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
             # cannot half-apply anything.
             merged = {"components": copy.deepcopy(current["components"])}
             merged_any = False
-            for tile_url, _sources in tiles:
+            for tile_url, _sources in assigned:
                 updated, outcome = insert_bilibili_tile(merged, _sources, tile_url,
                                                        merge_only=True)
                 if outcome == "inserted" and updated:
@@ -9606,17 +9648,22 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
                             f"{status}.")
             retry_at = _reddit_heal_retry_after(headers or {}, int(time.time()))
             return "carry", retry_at, tile_urls
+        patched_any = True
         _reddit_heal_stat("heal_bilibili_patched")
         logging.info(f"[{label}] Bilibili media heal PATCH accepted on page {message_id} "
-                     f"({len(inserted_here)} tile(s)); verifying with one read.")
-        verified = await _bilibili_tile_present(session, webhook_url, ids, tile_urls)
-        if verified is True:
+                     f"({len(inserted_here)} tile(s)).")
+    if not patched_any:
+        if already_all:
+            logging.info(f"[{label}] Bilibili media heal resolved: the tile(s) are already "
+                         "on the card.")
             _reddit_heal_stat("heal_bilibili_resolved")
             return "resolved", None, tile_urls
-        return "carry", None, tile_urls
-    if not read_any:
-        return "carry", None, tile_urls          # every read failed: transient
-    return ("drop", None, tile_urls) if outcome_seen == "no_room" else ("carry", None, tile_urls)
+        return ("drop", None, tile_urls) if outcome_seen == "no_room" else ("carry", None, tile_urls)
+    verified = await _bilibili_tile_present(session, webhook_url, ids, tile_urls)
+    if verified is True:
+        _reddit_heal_stat("heal_bilibili_resolved")
+        return "resolved", None, tile_urls
+    return "carry", None, tile_urls
 
 
 def load_reddit_media_heal_carry(path: str | None = None) -> dict:

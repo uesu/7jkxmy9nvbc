@@ -14292,6 +14292,70 @@ check("r125: a post with several Bilibili links gets EVERY resolved tile, in one
       and _r125_multi_at[2] - _r125_multi_at[0] == 2
       and "aaa1111" in (_r125_multi_kids[_r125_multi_at[0] - 1].get("content") or "")
       and len(_r125_multi_session.gets) == 2)
+class _R125PagedSession:
+    """Every message id serves its own page; a PATCH updates that page only."""
+
+    def __init__(self, pages):
+        self.pages, self.gets, self.patches = pages, [], []
+
+    def get(self, url, **kwargs):
+        self.gets.append(url)
+        return _R72Response(200, self.pages[url.split("/messages/")[1].split("?")[0]])
+
+    def patch(self, url, json=None, **kwargs):
+        mid = url.split("/messages/")[1].split("?")[0]
+        self.patches.append((mid, json))
+        self.pages[mid] = {"components": json["components"], "flags": json.get("flags")}
+        return _R72Response(200, {})
+
+
+_r125_paged = _R125PagedSession({
+    "m1": _r125_payload("Page one body with no video link"),
+    "m2": _r125_payload(f"Page two body\n\n[Video Link]({_r125_src})"),
+})
+_r125_paged_result = _r125_heal(_r125_paged, message_ids=("m1", "m2"))
+check("r125: a card whose body spans pages is repaired on the page that carries the link — "
+      "page 1 is never given a page-2 video",
+      _r125_paged_result[0] == "resolved"
+      and [mid for mid, _payload in _r125_paged.patches] == ["m2"]
+      and not v3._payload_has_media_url(_r125_paged.pages["m1"]["components"], _r125_tile)
+      and v3._payload_has_media_url(_r125_paged.pages["m2"]["components"], _r125_tile))
+_r125_src_b = "https://b23.tv/bbb2222"
+_r125_tile_b = "https://proxy.embedez.com/advanced.mp4?url=page2tile"
+
+
+async def _r125_resolve_by_source(session, sources, *, label=""):
+    _r125_resolve_calls.append(list(sources))
+    return [{"kind": "video", "url": _r125_tile if _r125_src in src else _r125_tile_b,
+             "bilibili_id": f"bv{i}", "bilibili_sources": [src]}
+            for i, src in enumerate(sources)]
+
+
+_r125_split = _R125PagedSession({
+    "m1": _r125_payload(f"Page one body\n\n[Video Link]({_r125_src})"),
+    "m2": _r125_payload(f"Page two body\n\n[Video Link]({_r125_src_b})"),
+})
+_r125_split_result = _r125_heal(_r125_split, sources=[_r125_src, _r125_src_b],
+                               message_ids=("m1", "m2"), resolver=_r125_resolve_by_source)
+check("r125: two links on two pages get one tile each on their OWN page, in one pass",
+      _r125_split_result[0] == "resolved"
+      and [mid for mid, _payload in _r125_split.patches] == ["m1", "m2"]
+      and v3._payload_has_media_url(_r125_split.pages["m1"]["components"], _r125_tile)
+      and not v3._payload_has_media_url(_r125_split.pages["m1"]["components"], _r125_tile_b)
+      and v3._payload_has_media_url(_r125_split.pages["m2"]["components"], _r125_tile_b))
+_r125_eight = _R125PagedSession({
+    f"p{i}": _r125_payload(f"Page {i} body" + (f"\n\n[Video Link]({_r125_src})" if i == 6 else ""))
+    for i in range(1, 9)
+})
+_r125_eight_result = _r125_heal(_r125_eight, message_ids=[f"p{i}" for i in range(1, 9)])
+check("r125: a link on page 6 of an eight-page long-form body is repaired on page 6 — "
+      "pages 1-5 stay untouched and the reads stay bounded",
+      _r125_eight_result[0] == "resolved"
+      and [mid for mid, _payload in _r125_eight.patches] == ["p6"]
+      and not any(v3._payload_has_media_url(_r125_eight.pages[f"p{i}"]["components"], _r125_tile)
+                  for i in range(1, 6))
+      and v3._payload_has_media_url(_r125_eight.pages["p6"]["components"], _r125_tile)
+      and len(_r125_eight.gets) <= v3.BILIBILI_HEAL_MAX_PAGES)
 _r125_miss = _R125Session(_r125_payload(_r125_body))
 check("r125: an unresolved source carries instead of editing, and reaches no Discord state",
       _r125_heal(_r125_miss, heal=False)[0] == "carry"
