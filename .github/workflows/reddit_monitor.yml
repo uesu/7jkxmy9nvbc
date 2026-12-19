@@ -67,9 +67,32 @@ jobs:
         env:
           CACHE_BRANCH: ${{ github.ref_name }}
         run: |
-          git fetch origin "${CACHE_BRANCH:-main}"
-          git reset --hard FETCH_HEAD
-          echo "Now at $(git log -1 --format=%H) (live ${CACHE_BRANCH:-main} tip)."
+          set -uo pipefail
+          branch="${CACHE_BRANCH:-main}"
+          # Round 125d: a runner -> github.com connect stall used to spend
+          # libcurl's 300 s default and then fail the whole tick (production
+          # 2026-12-18 21:50Z and 2026-12-19 02:30Z, 5 min 15 s runs that never
+          # reached the engine). Cap each attempt at 60 s and retry twice, so a
+          # short blip still gets this run in; a real outage still fails loudly.
+          TO="timeout 60"
+          command -v timeout >/dev/null 2>&1 || TO=""
+          fetched=""
+          for attempt in 1 2 3; do
+            if $TO git fetch --no-tags origin "$branch"; then
+              fetched=1
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "sync attempt ${attempt}/3 failed (network); retrying in 5 s..."
+              sleep 5
+            fi
+          done
+          if [ -z "$fetched" ]; then
+            echo "::error::Could not fetch the live tip after 3 attempts - GitHub connectivity is down; this tick is skipped and the next scheduled run retries."
+            exit 1
+          fi
+          git reset --hard FETCH_HEAD || { echo "::error::Fetched the live tip but could not reset to it."; exit 1; }
+          echo "Now at $(git log -1 --format=%H) (live $branch tip)."
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0

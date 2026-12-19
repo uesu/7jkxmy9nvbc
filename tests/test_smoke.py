@@ -4957,6 +4957,102 @@ for _r61_wf in (".github/workflows/reddit_monitor.yml",
     check(f"r61: {_r61_base} — dispatch-time SHA pinning documented",
           "GITHUB_SHA" in _r61_src and "dispatch" in _r61_src.lower())
 
+# Round 125d: the live-tip sync must not spend libcurl's 300 s default before
+# failing the tick — two production ticks (2026-12-18 21:50Z, 2026-12-19 02:30Z)
+# ran 5 min 15 s and never reached the engine. Each attempt is capped at 60 s and
+# retried twice. Proven by running the REAL workflow shell against a fake `git`:
+# a stall that clears on the second attempt still completes the tick, and a
+# network that never returns fails loudly after exactly three attempts.
+def _r125d_sync_body(workflow_rel):
+    """The `Sync to the live branch tip` shell exactly as the workflow defines it."""
+    with open(os.path.join(ROOT, workflow_rel), encoding="utf-8") as fh:
+        src = fh.read()
+    marker = "- name: Sync to the live branch tip"
+    if marker not in src or "        run: |\n" not in src:
+        return ""
+    block = src.split(marker, 1)[1].split("        run: |\n", 1)[1]
+    lines = []
+    for line in block.splitlines():
+        if line.strip() and not line.startswith("          "):
+            break
+        lines.append(line[10:])
+    return "\n".join(lines)
+
+_R125D_GIT = """#!/usr/bin/env bash
+# One appended line per invocation, so the test can count real git calls.
+count_file="$(dirname "$0")/git_calls"
+echo "$1" >> "$count_file"
+n=$(wc -l < "$count_file")
+case "$1" in
+  fetch)
+    if [ "$n" -lt "${FAKE_OK_AT:-99}" ]; then
+      echo "fatal: unable to access 'https://github.com/uesu/wvkhabh2s22/': Connection timed out" >&2
+      exit 128
+    fi
+    echo "From github.com:uesu/wvkhabh2s22"; exit 0 ;;
+  reset) echo "HEAD is now at deadbee"; exit 0 ;;
+  log) echo "deadbeefcafe"; exit 0 ;;
+  *) exit 0 ;;
+esac
+"""
+_R125D_SLEEP = """#!/usr/bin/env bash
+echo x >> "$(dirname "$0")/sleep_calls"
+exit 0
+"""
+
+
+def _r125d_run(workflow_rel, ok_at):
+    """Run the workflow's real sync shell with fake git/sleep: (proc, git_calls, sleeps)."""
+    import subprocess
+    script = _r125d_sync_body(workflow_rel)
+    with tempfile.TemporaryDirectory() as td:
+        bindir = os.path.join(td, "bin")
+        os.makedirs(bindir)
+        for name, body in (("git", _R125D_GIT), ("sleep", _R125D_SLEEP)):
+            path = os.path.join(bindir, name)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(body)
+            os.chmod(path, 0o755)
+        env = {"PATH": bindir + ":" + os.environ.get("PATH", "/usr/bin:/bin"),
+               "CACHE_BRANCH": "main", "FAKE_OK_AT": str(ok_at), "HOME": td}
+        proc = subprocess.run(["bash", "-e"], input=script, capture_output=True,
+                              text=True, env=env, cwd=td)
+
+        def _count(name):
+            path = os.path.join(bindir, name)
+            if not os.path.exists(path):
+                return 0
+            with open(path, encoding="utf-8") as fh:
+                return len([line for line in fh.read().splitlines() if line.strip()])
+
+        return proc, _count("git_calls"), _count("sleep_calls")
+
+
+for _r125d_wf in (".github/workflows/reddit_monitor.yml",
+                  ".github/workflows/twitter_monitor.yml"):
+    _r125d_base = os.path.basename(_r125d_wf)
+    _sync_body = _r125d_sync_body(_r125d_wf)
+    check(f"r125d: {_r125d_base} — sync step is parseable and caps every attempt at 60 s",
+          _sync_body.strip() != "" and "timeout 60" in _sync_body)
+    _proc, _calls, _sleeps = _r125d_run(_r125d_wf, 2)
+    check(f"r125d: {_r125d_base} — a stall that clears on the 2nd attempt still completes the tick",
+          _proc.returncode == 0
+          and "Now at deadbeefcafe" in _proc.stdout
+          and _sleeps == 1
+          and _calls == 4,
+          f"rc={_proc.returncode} git_calls={_calls} sleeps={_sleeps}")
+    _proc, _calls, _sleeps = _r125d_run(_r125d_wf, 99)
+    check(f"r125d: {_r125d_base} — a network that never returns fails loudly after exactly 3 attempts",
+          _proc.returncode == 1
+          and _calls == 3
+          and _sleeps == 2
+          and "::error::Could not fetch the live tip after 3 attempts" in _proc.stdout
+          and "Now at" not in _proc.stdout,
+          # Sanitized on purpose: r89d fails the suite if a workflow command
+          # (::error::…) reaches this suite's own stdout.
+          f"rc={_proc.returncode} git_calls={_calls} sleeps={_sleeps} "
+          f"out={_proc.stdout[-200:].replace('::error::', 'error:')}")
+
 
 # ---- round 62 (2026-10-04): body/gallery duplicate media line scrub ----
 # Live 1wx9c77 (r/Zenlesszonezeroleaks_): a selftext whose only content is
