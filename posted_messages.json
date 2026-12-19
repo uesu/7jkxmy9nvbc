@@ -136,20 +136,18 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/xiukg2fq7k8i1.jpeg"
-                  },
-                  "spoiler": true
+                  }
                 },
                 {
                   "media": {
                     "url": "https://i.redd.it/46ou2ljq7k8i1.jpeg"
-                  },
-                  "spoiler": true
+                  }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 50 \ud83d\udc4d 118   \u2022   \ud83d\udd50 <t:1797704934:f>"
+              "content": "-# \ud83d\udcac 183 \ud83d\udc4d 711   \u2022   \ud83d\udd50 <t:1797704934:f>"
             },
             {
               "type": 14,
@@ -203,7 +201,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1583916982556827759"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797712836.656265,
+    "last_checked": 1797712836.6562662,
+    "edited_at": 1797712836.874487
   },
   "Genshin_Impact_Leaks_1youmiy": {
     "subreddit": "Genshin_Impact_Leaks",
