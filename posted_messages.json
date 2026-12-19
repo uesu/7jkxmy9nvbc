@@ -1485,7 +1485,7 @@
             },
             {
               "type": 10,
-              "content": "Only these two are added, using the IDs that once belonged to Koleda and Soldier 11's Bagel Prisms (RIP).\n\nHugie:\nRestore 60 Adrenaline when using a healing item\n50% Ice Res\nAfter using either of her adrenaline consuming Exs, the next three HP consuming Exs won't consume HP\n\nCecilia:\nWhen using an Etheric Phantom, all Attack agents recover 500 decibels\nWhen using her ult, all Attack agents recover an additional 300 decibels (so 800 total)\nCecilia's Block points are increased by 4, fully restored after 360 seconds, and can be used by teammates to block enemy attacks\nEx inflicts 15% All Res shred\n\nThey also have their Lost Void Affinity Resonia (both get their M1s) and Prisms, but waiting on Nanoka to update for the alpha/beta upgrades which GB doesn't show."
+              "content": "Only these two are added, using the IDs that once belonged to Koleda and Soldier 11's Bagel Prisms (RIP).\n\nHugie:\n\n> Restore 60 Adrenaline when using a healing item\n50% Ice Res\nAfter using either of her adrenaline consuming Exs, the next three HP consuming Exs won't consume HP\n\nCecilia:\n\n> When using an Etheric Phantom, all Attack agents recover 500 decibels\nWhen using her ult, all Attack agents recover an additional 300 decibels (so 800 total)\nCecilia's Block points are increased by 4, fully restored after 360 seconds, and can be used by teammates to block enemy attacks\nEx inflicts 15% All Res shred\n\nThey also have their Lost Void Affinity Resonia (both get their M1s) and Prisms, but waiting on Nanoka to update for the alpha/beta upgrades which GB doesn't show."
             },
             {
               "type": 14,
@@ -1573,6 +1573,14 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1583708098126811292"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797657632.7484882,
+    "last_checked": 1797657632.7484894,
+    "edited_at": 1797657632.7519953
   }
 }
