@@ -1715,6 +1715,22 @@
     "message_id": "1584299583335301331",
     "delivered_at": 1797796852,
     "published_ts": 1797796534,
+    "relay_auto_edit": true,
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1584299594681028771"
+    ],
+    "youtube_message_id": "1584299594681028771",
+    "retracted": true,
+    "retracted_at": 1797798641,
+    "retracted_reason": "deleted by author or Reddit"
+  },
+  "Zenlesszonezeroleaks__1ypo6ra": {
+    "subreddit": "Zenlesszonezeroleaks_",
+    "path": "/r/Zenlesszonezeroleaks_/comments/1ypo6ra/should_you_get_cecilia_for_severian_sunna_vs/",
+    "message_id": "1584307104074834032",
+    "delivered_at": 1797798641,
+    "published_ts": 1797798361,
     "payload": {
       "flags": 32768,
       "components": [
@@ -1724,11 +1740,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Does Severian NEED CECILIA? | Sunna VS Cecilia (+ Norma) | ZZZ 3.5.3 Beta | Notorious Pompey](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ypnhfx/does_severian_need_cecilia_sunna_vs_cecilia_norma/)\n*by leifuro in r/Zenlesszonezeroleaks_*"
+              "content": "### [Should you get Cecilia for Severian? | Sunna VS Cecilia (+ Norma) | ZZZ 3.5.3 Beta](https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ypo6ra/should_you_get_cecilia_for_severian_sunna_vs/)\n*by leifuro in r/Zenlesszonezeroleaks_*"
             },
             {
               "type": 10,
-              "content": "\u203c\ufe0fDISCLAMER: Take this video with a grain of salt. Runs aren't 100% optimized. The results might be different for others. Content is subject to change.\u203c\ufe0f\n\nAll characters are M0W1\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\\[Fight Info\\]\nNotorious - Pompey (223M HP) | ZZZ 3.5.3 Beta Deadly Assault\n\n\\* Zone Buff \\*\nWhen an Agent triggers a \\[Defensive Assist\\] or \\[Chain Attack\\] that hits the Boss enemy, it applies 1 stack of \\[Weakening\\] to them for 20s, with each stack's duration calculated separately. When an Agent's attack hits an enemy, for every stack of \\[Weakening\\] the target has, the Agent's CRIT DMG increases by 15% and Sharp CRIT DMG increases by 10%.\n\nWhen the Boss enemy has 4 stacks of \\[Weakening\\], a \\[Defensive Assist\\] will deflect the Boss's attack and cause a Stagger effect.\n\nAttribute Anomaly DMG taken by the Boss enemy is reduced by 30%.\n\nSuccessfully triggering a \\[Perfect Assist\\] grants 600 Performance Points, up to a maximum of 5,000 Performance Points.\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n\\* Combat Buff \\*\nWhen an Agent with the \\[Support\\] specialty hits an enemy with an attack, the enemy's DEF is reduced by 20% for 20s. Repeated triggers reset the duration.\n\nAfter an Agent with the \\[Attack\\] specialty uses an \\[EX Special Attack\\] or \\[Ultimate\\], their own ATK is increased by 25% and CRIT DMG is increased by 40% for 30s. Repeated triggers reset the duration.\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\nCredits to http://zzz.analytics.moe for the beta server\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\nMusic used:\nNorma EP - \"chaos.exe\"\nReDreaming Angel - Angels of Delusion EP\nSeverian EP - \"Gambit\""
+              "content": "\u203c\ufe0fDISCLAMER: Take this video with a grain of salt. Runs aren't 100% optimized. The results might be different for others. Content is subject to change.\u203c\ufe0f\n\nAll characters are M0W1\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\\[Fight Info\\]\nNotorious - Pompey (223M HP) | ZZZ 3.5.3 Beta Deadly Assault\n\n\\* Zone Buff \\*\nWhen an Agent triggers a \\[Defensive Assist\\] or \\[Chain Attack\\] that hits the Boss enemy, it applies 1 stack of \\[Weakening\\] to them for 20s, with each stack's duration calculated separately. When an Agent's attack hits an enemy, for every stack of \\[Weakening\\] the target has, the Agent's CRIT DMG increases by 15% and Sharp CRIT DMG increases by 10%.\n\nWhen the Boss enemy has 4 stacks of \\[Weakening\\], a \\[Defensive Assist\\] will deflect the Boss's attack and cause a Stagger effect.\n\nAttribute Anomaly DMG taken by the Boss enemy is reduced by 30%.\n\nSuccessfully triggering a \\[Perfect Assist\\] grants 600 Performance Points, up to a maximum of 5,000 Performance Points.\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\n\n\\* Combat Buff \\*\nWhen an Agent with the \\[Support\\] specialty hits an enemy with an attack, the enemy's DEF is reduced by 20% for 20s. Repeated triggers reset the duration.\n\nAfter an Agent with the \\[Attack\\] specialty uses an \\[EX Special Attack\\] or \\[Ultimate\\], their own ATK is increased by 25% and CRIT DMG is increased by 40% for 30s. Repeated triggers reset the duration.\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\nCredits to http://zzz.analytics.moe for the beta server\n\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\nMusic used:\nNorma EP - \"chaos.exe\"\nReDreaming Angel - Angels of Delusion EP\nSeverian EP - \"Gambit\"\n\n0:00 Sunna\n4:14 Cecilia\n8:19 Combat Data"
             },
             {
               "type": 14,
@@ -1740,14 +1756,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.ytimg.com/vi/nrk01KFif8o/maxresdefault.jpg"
+                    "url": "https://i.ytimg.com/vi/sJPBDhaAhj0/maxresdefault.jpg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1797796534:f>"
+              "content": "-# \ud83d\udcac 8 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1797798361:f>"
             },
             {
               "type": 14,
@@ -1761,7 +1777,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ypnhfx/does_severian_need_cecilia_sunna_vs_cecilia_norma/",
+                  "url": "https://www.reddit.com/r/Zenlesszonezeroleaks_/comments/1ypo6ra/should_you_get_cecilia_for_severian_sunna_vs/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -1772,7 +1788,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "YouTube",
-                  "url": "https://youtu.be/nrk01KFif8o",
+                  "url": "https://youtu.be/sJPBDhaAhj0",
                   "emoji": {
                     "id": "1483083423290490891",
                     "name": "starwardspark3",
@@ -1814,8 +1830,8 @@
     "relay_auto_edit": true,
     "relay_revision": 1,
     "extra_message_ids": [
-      "1584299594681028771"
+      "1584307115487666327"
     ],
-    "youtube_message_id": "1584299594681028771"
+    "youtube_message_id": "1584307115487666327"
   }
 }
