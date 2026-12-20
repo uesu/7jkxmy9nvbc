@@ -421,6 +421,10 @@
               "content": "### [\u201cLusia\u201d - 2023 Unreleased Development Build](https://www.reddit.com/r/SilverPalaceLeak/comments/1ypa0ct/lusia_2023_unreleased_development_build/)\n*by flowersneedwater2 in r/SilverPalaceLeak*"
             },
             {
+              "type": 10,
+              "content": "\\*\\*Please note that the build source has not been said, please take this leak with a grain of salt!\n\nI got the build from @lishi1aaa11 on telegram."
+            },
+            {
               "type": 14,
               "divider": true,
               "spacing": 1
@@ -457,7 +461,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1797755188:f>"
+              "content": "-# \ud83d\udcac 21 \ud83d\udc4d 29   \u2022   \ud83d\udd50 <t:1797755188:f>"
             },
             {
               "type": 14,
@@ -511,7 +515,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1584125909307236415"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797762653.386461,
+    "last_checked": 1797762653.3864622,
+    "edited_at": 1797762653.3905244
   },
   "SilverPalaceLeak_1ypajrx": {
     "subreddit": "SilverPalaceLeak",
