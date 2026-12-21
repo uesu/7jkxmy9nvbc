@@ -190,18 +190,10 @@
 #       round-15 cascade repair also outputs the bare URL now.
 #       Descriptive links ('[text](URL)', text != URL), prose and
 #       lines with mangle residue stay byte-identical.
-#   20. (round 24, 2026-09-18) MININGTCUP REDLIB: redlib.miningtcup.me
-#       joins REDDIT_RSS_INSTANCES (RSS + post pages everywhere the
-#       redlib instances already run). It sits behind the operator's
-#       DogWAF anti-bot, so the miningtcup token (repo secret
-#       NITTER_RSS_TOKEN — same value the Twitter monitor uses) is
-#       appended as ?token= on this host via _with_miningtcup_token
-#       (both chokepoints: _fetch_feed + _fetch_redlib_post_page). If
-#       the WAF doesn't accept it the instance logs a bot-check miss
-#       and the chain moves on — no behavior change. inv.miningtcup
-#       .me (Invidious) was checked the same day: up (v2026.09.13) but
-#       video fetch broken (Invidious error page on /watch) — NOT
-#       wired in; revisit once playback is fixed.
+#   20. (round 24, 2026-09-18) MININGTCUP REDLIB — retired in round 126: the
+#       host and its DogWAF ?token= helper were removed with the whole dead
+#       fleet (see REDDIT_RSS_INSTANCES). The secret itself stays: the X engine
+#       still sends NITTER_RSS_TOKEN to nitter.miningtcup.me.
 #   21. (round 25, 2026-09-18) MOST-COMPLETE-MEDIA-WINS (1wj0p83):
 #       proxy chain keeps the largest media list, ties keep priority,
 #       and the returned list is capped at 20 (card capacity). The chain
@@ -308,22 +300,11 @@ def _redact_url_queries(msg: object) -> str:
     return re.sub(r"\?[^\s)'\"]+", "", str(msg))
 
 
-# round 24 (2026-09-18): miningtcup's DogWAF token — the SAME value as the
-# Twitter repo's NITTER_RSS_TOKEN (their nitter RSS token is a DogWAF
-# "pass" and the operator says passes from one instance are valid on the
-# others — unverified on redlib, so if it doesn't pass the WAF the instance
-# just logs a bot-check miss and the chain moves on). Appended as ?token=
-# on redlib.miningtcup.me requests only.
-MININGTCUP_TOKEN = os.getenv("NITTER_RSS_TOKEN", "").strip()
-
-# round 15 (2026-09-20): eddrit.com — public Reddit frontend with basic
-# RSS (github.com/corenting/eddrit). Token-free: no REDDIT_FEED_TOKEN, no
-# bot check — plain client verified live 2026-09-20 on ALL 6 tracked subs.
-# Feed URL: /r/<sub>/.rss (per-post: /r/<sub>/comments/<id>/.rss).
-# Media URLs are the originals (preview.redd.it / i.redd.it / v.redd.it);
-# only post permalinks are rewritten to eddrit.com — the post id still
-# comes from the same /comments/<id>/ path every other frontend uses.
-EDDRIT_BASE = "https://eddrit.com"
+# Round 126 (2026-12-21): no Reddit host is token-gated or eddrit-hosted any
+# more (the fleet was rebuilt from runner evidence — see REDDIT_RSS_INSTANCES),
+# so the DogWAF token helper (`NITTER_RSS_TOKEN`) and the eddrit.com fallback
+# were removed with it. The X engine still uses that same secret for
+# nitter.miningtcup.me; nothing here reads it.
 
 # OPTIONAL (FULL MODE, path a): Reddit script app credentials.
 # reddit.com/prefs/apps -> create another app -> type "script" ->
@@ -1160,7 +1141,7 @@ async def _fetch_new_listing(session, subreddit):
 
     async def _html_listing(instance):
         try:
-            url = _with_miningtcup_token(f"{instance}/r/{subreddit}/new?limit=100")
+            url = f"{instance}/r/{subreddit}/new?limit=100"
             async with session.get(url, headers=BROWSER_HEADERS, timeout=_timeout,
                                    allow_redirects=True) as resp:
                 if resp.status != 200 or "html" not in (resp.headers.get("Content-Type") or "").lower():
@@ -1230,12 +1211,10 @@ async def _fetch_new_listing(session, subreddit):
 # ■ RSS SOURCES
 #
 # PRIMARY: one combined native Reddit RSS request covers all subreddits.
-# FALLBACK: native Reddit/old Reddit are followed by the token-gated miningtcup
-# Redlib host, then the current official registry's token-free, non-Cloudflare
-# candidates (catsarch US, nadeko CL, privadency DE), then retained legacy
-# mirrors. Round 39 (2026-09-30) deliberately excludes r4fo because the
-# registry marks it Cloudflare-fronted. Every response is validated for Reddit
-# permalinks before it is accepted, so a challenge or HTML shell fails closed.
+# FALLBACK: the small, runner-verified fleet in REDDIT_RSS_INSTANCES (round 126:
+# two hosts, each kept for the half it proved). Every response is validated for
+# Reddit permalinks before it is accepted, so a challenge or HTML shell fails
+# closed.
 # ---------------------------------------------------------------------------
 # Round 59 (2026-10-03): body-audit record. The exact /r/<sub>/new.rss
 # response was read for each public Redlib candidate. Current responses are
@@ -1267,76 +1246,45 @@ async def _fetch_new_listing(session, subreddit):
 # dual first, listing-only/partial next, timeout-but-still-works at tail. Trap
 # hosts (rl.blitzw.in honeypot, red.arancia.click parked, redlib.jaydenha.uk
 # fake, l.opnxng.com alias) never added; kareem excluded (Azure ASN caveat).
-# Round 82 (2026-10-23): Game-Express PR #63 live-verified 2026-10-23 — adds
-# 4 new Redlib hosts (redlib.mint.lgbt 0.36.0 Shreddit build 0baefabf,
-# reddit.idevicehacked.com 0.40.0 inline gallery, reddit.jeremyh.xyz 0.31.0,
-# redlib.jeikobu.net 0.36.0, redlib.vanillax.me mitchross/redlib v2.3.6
-# abd6ba24) and demotes redlib.privacyredirect.com to Tier 3 after 403
-# \"Reddit blocked ... at least 20 commits old\" on both /new and /comments/.
-# News-Express: 0 deletions (keep redlib.nohost.network + redlib.kylrth.com
-# which Game-Express excludes), arrange into 3-tier ranking (Tier 1 dual-path
-# + Tier 2 listing-only + Tier 3 token/legacy tail). 19 -> 23 entries.
-# Round 83b (2026-10-23 17:00 UTC): restore pre-#76 arrangement for media:
-# PR #76 moved www/old/miningtcup from front to Tier3 and mint.lgbt to #0,
-# breaking gallery enrichment (REDLIB-REACH 11/23 but catsarch/snoo/miningtcup/
-# nohost/idevicehacked 0/1 → redlib gallery enrichment failed (all instances)
-# → every post archived counts, no photo/video, observed #9560 #9561 #9563
-# HonkaiStarRail_leaks 1xd8ofn/1xd8vra + ZZZ 1xd8ppc). Keep original 19 order
-# intact, append new hosts at tail so they don't affect prior priority.
+# ---------------------------------------------------------------------------
+# Round 126 (2026-12-21): the Reddit mirror fleet is REBUILT FROM EVIDENCE.
+#
+# A GitHub-Actions runner probe (the only vantage point AGENTS.md trusts) of all
+# 90 clearnet hosts in redlib-org/redlib-instances/instances.txt, the five open
+# PR/issue candidates (redlib.dunkelheit.org, redlib.sudobaka.dev, redlib.ruf.st,
+# redlib.privacy2026.st, redlib.privacy.deals), the two "might work soon" hosts
+# (redlib.kareem.one, redlib.mie.foundation) and the four legacy embed services
+# (eddrit.com, embeddit.deltandy.me, vxreddit.com, redditez.com) found **zero**
+# hosts that answer BOTH halves the engine needs:
+#   85 of 87 failed outright (403 / 429 / 5xx, Cloudflare walls, connection
+#   errors); two answer one half each.
+#
+# Only those two survive, and the survival reason is the half they proved:
+#   * redlib.zanity.net      — POST PAGES: 200, 50 KB, the real post title in
+#                             <title>, 11 post blocks, 169 comment blocks
+#                             (its .rss listing answers 404)
+#   * redlib.dunkelheit.org  — RSS LISTING: 200 with 24 entries (its post pages
+#                             are a Cloudflare "verify you are not a bot" wall)
+#
+# The 28 hosts this list used to hold are gone — reddit.com and old.reddit.com
+# (404/429 and a wall), redlib.miningtcup.me and the other 25 mirrors. Every one
+# failed the runner probe, and the legacy chain is disabled in production anyway
+# (`INTAKE_READER=primary`: the relay is the only intake), so carrying them only
+# cost requests and lied to future readers.
+#
+# Revival rule (do not weaken it): a host joins this list only with a runner
+# probe showing the half it is meant to serve, and the comment above must cite
+# that result. A plausible hostname is not evidence.
 REDDIT_RSS_INSTANCES = [
-    # Restored R78 19-member order exactly (pre-#76) + 4 new appended at tail
-    # so new hosts never affect prior 19 priority. Fixes #9560/#9563 archived
-    # counts (mint.lgbt head + www/old Tier3 demotion caused catsarch/snoo/
-    # miningtcup 0/1 → gallery enrichment failed (all instances) → text|native|0).
-    "https://www.reddit.com",              # [0] Primary w/ REDDIT_FEED_TOKEN
-    "https://old.reddit.com",              # [1] Auth alt origin (same token)
-    "https://redlib.miningtcup.me",        # [2] Private token-gated
-    "https://redlib.catsarch.com",         # [3] Existing healthy dual #1
-    "https://redlib.privacyredirect.com",  # [4] Restored R78 pos — 403 \"20 commits old\" but kept for order; tail appended hosts provide cover
-    "https://snoo.habedieeh.re",           # [5] Up-to-date #592, inline CMAF MP4 (v3.0.0)
-    "https://redlib.tiekoetter.com",       # [6] DE dedicated, fast
-    "https://redlib.nohost.network",       # [7] Existing dual — inline CMAF + full comments (kept)
-    "https://redlib-1.privadency.com",     # [8] Direct backend bypassing 2s splash
-    "https://redlib-2.privadency.com",     # [9] Direct backend #2
-    "https://reddit.idevicehacked.com",    # [10] Existing dual — US, inline gallery on /new (preserved pos)
-    "https://red.artemislena.eu",          # [11] Existing /new pass (pre-#592)
-    "https://rl.awy.one",                  # [12] NEW /new pass — zero challenge
-    "https://redlib.kylrth.com",           # [13] NEW /new pass — CF, 301 from libreddit.kylrth.com (kept)
-    "https://redlib.freedit.eu",           # [14] NEW /new pass — DE direct
-    "https://redlib.utilibre.org",         # [15] NEW /new pass — FR collective
-    "https://redlib.privadency.com",       # [16] Restored tail — privadency.com root 1/1 in #9283
-    "https://safereddit.com",              # [17] Restored tail — safereddit 1/1 in #9283 (rate-limit transient)
-    "https://redlib.nadeko.net",           # [18] Restored tail — nadeko GoAway timeout but partial works on retry
-    # Appended new (4) at tail — do not affect prior 19 priority
-    "https://redlib.mint.lgbt",            # [19] NEW — Redlib 0.36.0 0baefabf Shreddit (appended, not front)
-    "https://reddit.jeremyh.xyz",          # [20] NEW — Redlib 0.31.0 redlib-instances#118 (appended)
-    "https://redlib.jeikobu.net",          # [21] NEW — Redlib 0.36.0 fca8b45c (appended)
-    "https://redlib.vanillax.me",          # [22] NEW — mitchross/redlib v2.3.6 abd6ba24 (appended)
-    # Round 86 (2026-10-24): 2 newly verified live Redlib instances from redlib-org/redlib-instances
-    # (0 deletions; prior 23 order preserved intact at indices 0..22)
-    "https://redlib.reallyaweso.me",       # [23] NEW — full dual-path (/new + /user/ + /comments/ 200 OK)
-    "https://redlib.ducks.party",          # [24] NEW — Redlib 0.40.0 (/new 200 OK w/ inline gallery carousel)
-    # Round 92 (2026-10-27): 3 additional Redlib instances (sibling-reported findings; liveness not verified here)
-    # (0 deletions; prior 25 order preserved intact at indices 0..24)
-    "https://r.naa.gg",                    # [25] NEW — Nachtalb/redlib primary GraphQL instance (/new + /comments/ 200 OK)
-    "https://redlib.thepixora.com",        # [26] NEW — mv12star/redlib w/ PR #603 GraphQL comments patch (/new + /comments/ 200 OK)
-    "https://redlib.r4fo.com",             # [27] NEW — redlib-instances#121 / redlib#604 verified working instance
+    "https://redlib.zanity.net",        # post pages — gallery enrichment
+    "https://redlib.dunkelheit.org",    # RSS listing — discovery fallback
 ]
 
-# Fast post-page wave for enrich_gallery_redlib (token-gated + GraphQL / PR-#603 / Shreddit post-page answerers).
-# Probed first to save ~16 dead/403 requests and ~4-8s latency when a live post-page mirror answers;
-# if Wave 1 yields nothing, Wave 2 probes all remaining REDDIT_RSS_INSTANCES in exact order (0 coverage loss).
+# Fast post-page wave for enrich_gallery_redlib: the host that demonstrably
+# answers post pages. Wave 2 then walks the remaining instances in order, so a
+# single-entry fast wave never loses coverage.
 _REDLIB_POST_FAST_HOSTS = frozenset({
-    "https://redlib.miningtcup.me",
-    "https://redlib.catsarch.com",
-    "https://snoo.habedieeh.re",
-    "https://redlib.freedit.eu",
-    "https://redlib.utilibre.org",
-    "https://redlib.mint.lgbt",
-    "https://redlib.reallyaweso.me",
-    "https://r.naa.gg",
-    "https://redlib.thepixora.com",
-    "https://redlib.r4fo.com",
+    "https://redlib.zanity.net",
 })
 
 RATE_LIMIT_RETRY_DELAY_1 = 6
@@ -6035,23 +5983,12 @@ def clean_rss_body(value: str | None) -> str:
 # ---------------------------------------------------------------------------
 # ■ RSS FEED FETCHING (identical logic to V1/V2 — combined feed primary)
 # ---------------------------------------------------------------------------
-def _with_miningtcup_token(url: str) -> str:
-    """round 24: append the DogWAF token for miningtcup hosts — their WAF
-    reads ?token= (same convention the operator confirmed for nitter).
-    No-op for other hosts or when the token is empty."""
-    if MININGTCUP_TOKEN and "miningtcup.me" in url:
-        sep = "&" if "?" in url else "?"
-        return f"{url}{sep}token={MININGTCUP_TOKEN}"
-    return url
-
-
 async def _fetch_feed(session: aiohttp.ClientSession, feed_url: str, label: str):
     """
     GETs one feed URL with two 429 retries (6s, then 45s). A response is only
     accepted if it is HTTP 200, contains real feedparser entries, and those
     entries carry reddit /comments/ permalinks. Every rejection is logged.
     """
-    feed_url = _with_miningtcup_token(feed_url)   # round 24: DogWAF token
     headers = {
         **BROWSER_HEADERS,
         "Accept": "application/rss+xml, application/xml, text/xml, */*",
@@ -6129,27 +6066,6 @@ async def fetch_working_reddit_feed(session: aiohttp.ClientSession, subreddit: s
             logging.info(f"Successfully fetched r/{subreddit} from {instance}")
             FEED_SOURCE_BY_SUB[subreddit] = instance
             return feed
-        # round 15 (2026-09-20): eddrit.com — token-free RSS fallback.
-        # Sits AFTER redlib.miningtcup.me (token-gated, tried first) and
-        # BEFORE the Arctic Shift search backup (archive, laggier).
-        # Same session/headers/timeout/success handoff as the redlib
-        # branch: _fetch_feed is that path (BROWSER_HEADERS + RSS Accept,
-        # ClientTimeout(total=15), 429 retries, /comments/ validation).
-        if instance == "https://redlib.miningtcup.me":
-            try:
-                eddrit_url = f"{EDDRIT_BASE}/r/{subreddit}/.rss"
-                logging.info(f"trying eddrit feed: {eddrit_url}")
-                eddrit_feed = await _fetch_feed(session, eddrit_url, EDDRIT_BASE)
-                if eddrit_feed:
-                    logging.info(
-                        f"eddrit feed OK: r/{subreddit} -> "
-                        f"{len(eddrit_feed.entries)} entries")
-                    logging.info(f"Successfully fetched r/{subreddit} from {EDDRIT_BASE}")
-                    FEED_SOURCE_BY_SUB[subreddit] = EDDRIT_BASE
-                    return eddrit_feed
-            except Exception as e:
-                logging.error(
-                    f"eddrit feed failed for r/{subreddit}: {e} — falling through")
     logging.warning(f"Could not fetch valid RSS feed for r/{subreddit} from any instance.")
     return None
 
@@ -7690,7 +7606,7 @@ async def _fetch_redlib_post_page(session: aiohttp.ClientSession, instance: str,
         return _redlib_post_page_cache[key]
     _redlib_reach.setdefault(str(instance or ""), [0, 0])[1] += 1
     try:
-        async with session.get(_with_miningtcup_token(f"{instance}{path}"),
+        async with session.get(f"{instance}{path}",
                                headers=BROWSER_HEADERS,
                                timeout=aiohttp.ClientTimeout(total=timeout),
                                allow_redirects=True) as resp:

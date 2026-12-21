@@ -14,6 +14,24 @@ import types
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# ---------------------------------------------------------------------------
+# Round 126 CI speed: this suite is OFFLINE. Every wait the engine performs to
+# space real network/Discord traffic (Arctic min-spacing, retry backoff, feed
+# stagger, proxy wave-2 delay, post-delivery pacing) would only burn CI minutes
+# here, so the two sleep primitives are collapsed to a bare yield. Nothing else
+# changes: the same code paths run in the same order, `asyncio.wait_for` still
+# uses the loop clock (so timeout tests are unaffected), and the yield keeps
+# co-operative scheduling identical to `sleep(0)`.
+# ---------------------------------------------------------------------------
+_REAL_ASLEEP = asyncio.sleep
+
+
+async def _no_wait_asleep(_seconds, *args, **kwargs):
+    return await _REAL_ASLEEP(0)
+
+
+asyncio.sleep = _no_wait_asleep
+
 # Match the smoke test: these tests never open a connection, so lightweight
 # stubs keep the suite runnable in offline/minimal sandboxes.
 # `__import__` registers the module in sys.modules without binding an unused

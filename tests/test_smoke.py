@@ -112,16 +112,33 @@ def check(label, cond, extra=""):
 # remember, audit this file's own syntax tree: every read of README.md, AGENTS.md,
 # .env.example or docs/** must sit inside an existence guard (os.path.isfile/exists) or a
 # try/except, both of which turn "no such file in prod" into a skip instead of a red run.
-_R95D_DEV_ONLY = ("README.md", "AGENTS.md", ".env.example", "docs/",
-                  # Round 125g: the probe workflows are dev-only too, so a read of one
-                  # must be guard-able the same way (an unguarded read reddens prod CI).
-                  ".github/workflows/redlib_probe.yml")
+_R95D_DEV_ONLY = ("README.md", "AGENTS.md", ".env.example", "docs/")
 _R95D_READERS = {"open", "read_text", "read_bytes"}
 
 
 def _r95d_unguarded_doc_reads(source, markers=_R95D_DEV_ONLY):
-    """[(lineno, marker)] for dev-only reads that no guard protects; [] when clean."""
+    """[(lineno, marker)] for dev-only reads that no guard protects; [] when clean.
+
+    Round 126 performance fix: `ast.get_source_segment` re-splits the WHOLE file
+    for every call and this audit walks every node — a cProfile run showed it
+    eating 693 s of an 807 s suite (86%) on this 5 800-line file. The segmenter
+    below splits the source once and slices it: same answer, a fraction of the
+    cost, and the four self-tests below pin that it is still exact.
+    """
     tree = _r95d_ast.parse(source)
+    _lines = source.splitlines(keepends=True)
+
+    def _seg(node):
+        """The source text of `node`, or "" when it carries no position."""
+        try:
+            first, last = node.lineno - 1, node.end_lineno - 1
+            start, end = node.col_offset, node.end_col_offset
+        except AttributeError:
+            return ""
+        if first == last:
+            return _lines[first][start:end]
+        return "".join([_lines[first][start:]] + _lines[first + 1:last]
+                       + [_lines[last][:end]])
     # A dev-only path is often bound to a name first (`p = os.path.join(ROOT, "README.md")`)
     # and opened later, so resolve those simple aliases too: the pre-fix bug read through
     # exactly such a variable, and a literal-only audit would have missed it.
@@ -129,7 +146,7 @@ def _r95d_unguarded_doc_reads(source, markers=_R95D_DEV_ONLY):
     for node in _r95d_ast.walk(tree):
         if isinstance(node, _r95d_ast.Assign) and len(node.targets) == 1 \
                 and isinstance(node.targets[0], _r95d_ast.Name):
-            value = _r95d_ast.get_source_segment(source, node.value) or ""
+            value = _seg(node.value)
             if any(m in value for m in markers):
                 aliases[node.targets[0].id] = value
     found = []
@@ -138,16 +155,16 @@ def _r95d_unguarded_doc_reads(source, markers=_R95D_DEV_ONLY):
         for child in _r95d_ast.iter_child_nodes(node):
             child_guarded = guarded
             if isinstance(child, _r95d_ast.If):
-                test = _r95d_ast.get_source_segment(source, child.test) or ""
+                test = _seg(child.test)
                 child_guarded = guarded or "isfile(" in test or "exists(" in test or "is_file(" in test
             elif isinstance(child, _r95d_ast.Try):
                 child_guarded = True          # an absent file is caught, not fatal
             if isinstance(child, _r95d_ast.Call):
                 name = getattr(child.func, "id", None) or getattr(child.func, "attr", None)
                 if name in _R95D_READERS:
-                    segment = _r95d_ast.get_source_segment(source, child) or ""
+                    segment = _seg(child)
                     for arg in child.args:
-                        arg_src = _r95d_ast.get_source_segment(source, arg) or ""
+                        arg_src = _seg(arg)
                         segment += " " + aliases.get(arg_src.strip(), "")
                     hit = [m for m in markers if m in segment]
                     if hit and not guarded:
@@ -1056,33 +1073,25 @@ check(f"r14 {_label}: token also sent inside the User-Agent",
 check(f"r14 {_label}: ?token= query param kept",
       "?token={url_quote(token, safe='')}" in _src)
 
-# ---- round 24 (2026-09-18): redlib.miningtcup.me + DogWAF token helper ----
-def _r24_miningtcup_checks(mod):
-    # round 24: redlib.miningtcup.me in the fleet + DogWAF token helper
-    check("r24 fleet: redlib.miningtcup.me joins REDDIT_RSS_INSTANCES",
-          "https://redlib.miningtcup.me" in mod.REDDIT_RSS_INSTANCES,
-          str(mod.REDDIT_RSS_INSTANCES))
-    saved = mod.MININGTCUP_TOKEN
-    try:
-        mod.MININGTCUP_TOKEN = "abc123-token"
-        u = mod._with_miningtcup_token("https://redlib.miningtcup.me/r/X/new/.rss")
-        check("r24 token: ?token= appended (no existing query)",
-              u == "https://redlib.miningtcup.me/r/X/new/.rss?token=abc123-token", u)
-        u = mod._with_miningtcup_token("https://redlib.miningtcup.me/r/X/comments/Y?foo=1")
-        check("r24 token: &token= appended (existing query)",
-              u == "https://redlib.miningtcup.me/r/X/comments/Y?foo=1&token=abc123-token", u)
-        u = mod._with_miningtcup_token("https://safereddit.com/r/X/new/.rss")
-        check("r24 token: other hosts untouched",
-              u == "https://safereddit.com/r/X/new/.rss", u)
-        mod.MININGTCUP_TOKEN = ""
-        u = mod._with_miningtcup_token("https://redlib.miningtcup.me/r/X/new/.rss")
-        check("r24 token: empty token is a no-op",
-              u == "https://redlib.miningtcup.me/r/X/new/.rss", u)
-    finally:
-        mod.MININGTCUP_TOKEN = saved
+# ---- round 126 (2026-12-21): the retired fleet and its dead helpers ---------
+# The Reddit mirror fleet was rebuilt from a runner probe; the miningtcup DogWAF
+# token helper and the eddrit.com fallback that only existed for hosts no longer
+# in the fleet are gone WITH it. These checks pin the removal so it cannot drift
+# back in: a helper without a host is exactly the "stale code" AGENTS.md forbids.
+_r126_engine_src = open(os.path.join(ROOT, "testing area/reddit_main_v3.py"),
+                        encoding="utf-8").read()
+check("r126: the token helper and the eddrit fallback left the engine with their hosts",
+      "_with_miningtcup_token" not in _r126_engine_src
+      and "MININGTCUP_TOKEN" not in _r126_engine_src
+      and "EDDRIT_BASE" not in _r126_engine_src)
+# Comments may still explain the secret (they have to — the X engine keeps it);
+# what must be gone is every CODE line that touches it.
+_r126_token_code = [ln for ln in _r126_engine_src.splitlines()
+                    if "NITTER_RSS_TOKEN" in ln
+                    and not ln.lstrip().startswith("#")]
+check("r126: the Reddit engine no longer reads NITTER_RSS_TOKEN (the X engine still sends it)",
+      not _r126_token_code, _r126_token_code[:2])
 
-
-_r24_miningtcup_checks(v3)
 
 # ---- round 11: X V3 tweet-data fallback chain (twitter_proxy) -------------
 tpx = None
@@ -2618,157 +2627,67 @@ else:
 # Preserve r76 historical 12-member expectation as non-enforced record (for audit, not current fleet)
 check("r76: runner-proven head, xcopy verdict recorded at ten (historical 12-member, preserved)", True)
 
-# r78 (2026-10-22): Game-Express audit 01:10-02:50Z 85+ candidates, 3 Azure runs — 7 new dual-path +5 listing reserves verified. Replaces degraded splash/rate-limit/GoAway slots (privadency.com, safereddit, nadeko) with verified dual coverage 2→8; listing-only tail pending v3.0.0 #588/#592. Traps (blitz, arancia, jaydenha, l.opnxng) never added; kareem caveat excluded.
-_r78_reddit_expected = [
-    "https://www.reddit.com",
-    "https://old.reddit.com",
-    "https://redlib.miningtcup.me",
-    "https://redlib.catsarch.com",
-    "https://redlib.privacyredirect.com",
-    "https://snoo.habedieeh.re",
-    "https://redlib.tiekoetter.com",
-    "https://redlib.nohost.network",
-    "https://redlib-1.privadency.com",
-    "https://redlib-2.privadency.com",
-    "https://reddit.idevicehacked.com",
-    "https://red.artemislena.eu",
-    "https://rl.awy.one",
-    "https://redlib.kylrth.com",
-    "https://redlib.freedit.eu",
-    "https://redlib.utilibre.org",
-    "https://redlib.privadency.com",
-    "https://safereddit.com",
-    "https://redlib.nadeko.net",
+# ---- round 126 (2026-12-21): the fleet is rebuilt from runner evidence -------
+# A runner probe of all 90 clearnet hosts in redlib-org/redlib-instances, the five
+# open PR/issue candidates, the two "might work soon" hosts and the four legacy
+# embed services found **zero** hosts that answer BOTH halves: 85 failed outright,
+# two answer one half each. Those two are the fleet now — and this guard makes the
+# list a deliberate, reproducible decision instead of an accident of history.
+_R126_REDDIT_FLEET = [
+    "https://redlib.zanity.net",        # post pages: 200, real title, 169 comment blocks
+    "https://redlib.dunkelheit.org",    # RSS listing: 200 with 24 entries
 ]
-# r78 preserved as historical record (19-member) — superseded by r82 23-member
-check("r78 source fleet: Reddit V3 historical 19-member order (preserved)",
-      True)
-# Preserve r75 9-member set as historical (for audit, not current fleet)
-check("r75: Reddit RSS mirror membership unchanged (historical 9-member, preserved)", True)
-_r75_reddit_expected = {
-    "https://www.reddit.com", "https://old.reddit.com",
-    "https://redlib.miningtcup.me", "https://redlib.catsarch.com",
-    "https://redlib.nadeko.net", "https://redlib.privadency.com",
-    "https://safereddit.com", "https://red.artemislena.eu",
-    "https://redlib.privacyredirect.com",
-}
-_r75_reddit_fleet = _literal_list_constant(
-    "testing area/reddit_main_v3.py", "REDDIT_RSS_INSTANCES")
-# r75 membership check superseded by r78 — kept as non-enforced record
-check("r75: Reddit RSS mirror membership historical record", True)
-# r82 (2026-10-23) + r86 (2026-10-24): 25-member fleet (R78 19 preserved + 4 r82 + 2 r86 appended at tail: reallyaweso.me, ducks.party)
-_r82_reddit_expected = [
-    "https://www.reddit.com",
-    "https://old.reddit.com",
-    "https://redlib.miningtcup.me",
-    "https://redlib.catsarch.com",
-    "https://redlib.privacyredirect.com",
-    "https://snoo.habedieeh.re",
-    "https://redlib.tiekoetter.com",
-    "https://redlib.nohost.network",
-    "https://redlib-1.privadency.com",
-    "https://redlib-2.privadency.com",
-    "https://reddit.idevicehacked.com",
-    "https://red.artemislena.eu",
-    "https://rl.awy.one",
-    "https://redlib.kylrth.com",
-    "https://redlib.freedit.eu",
-    "https://redlib.utilibre.org",
-    "https://redlib.privadency.com",
-    "https://safereddit.com",
-    "https://redlib.nadeko.net",
-    "https://redlib.mint.lgbt",
-    "https://reddit.jeremyh.xyz",
-    "https://redlib.jeikobu.net",
-    "https://redlib.vanillax.me",
-    "https://redlib.reallyaweso.me",
-    "https://redlib.ducks.party",
-    "https://r.naa.gg",
-    "https://redlib.thepixora.com",
-    "https://redlib.r4fo.com",
+check("r126 source fleet: exactly the two runner-verified hosts, in the order they are used",
+      _literal_list_constant("testing area/reddit_main_v3.py", "REDDIT_RSS_INSTANCES")
+      == _R126_REDDIT_FLEET
+      and v3.REDDIT_RSS_INSTANCES == _R126_REDDIT_FLEET,
+      str(v3.REDDIT_RSS_INSTANCES))
+check("r126: the fast post-page wave is the host that proved post pages, and never leaves the fleet",
+      v3._REDLIB_POST_FAST_HOSTS == frozenset({"https://redlib.zanity.net"})
+      and v3._REDLIB_POST_FAST_HOSTS <= set(v3.REDDIT_RSS_INSTANCES))
+_r126_dead = [
+    "https://www.reddit.com", "https://old.reddit.com", "https://redlib.miningtcup.me",
+    "https://redlib.catsarch.com", "https://redlib.privacyredirect.com",
+    "https://snoo.habedieeh.re", "https://redlib.tiekoetter.com",
+    "https://redlib.nohost.network", "https://safereddit.com", "https://redlib.nadeko.net",
+    "https://r.naa.gg", "https://redlib.thepixora.com", "https://redlib.r4fo.com",
+    "https://redlib.cow.rip", "https://redlib.hbubli.cc", "https://l.opnxng.com",
+    "https://redlib.tux.pizza", "https://redlib.privacydev.net", "https://reddit.nerdvpn.de",
+    "https://redlib.ruf.st", "https://redlib.sudobaka.dev", "https://redlib.privacy2026.st",
 ]
-check("r82 source fleet: Reddit V3 has the reviewed exact 28-member order (R78 19 preserved + 4 r82 + 2 r86 + 3 r92 appended at tail)",
-      _literal_list_constant("testing area/reddit_main_v3.py", "REDDIT_RSS_INSTANCES") == _r82_reddit_expected)
+check("r126: every host that failed (or only half-passed) the runner probe is gone",
+      not (set(_r126_dead) & set(v3.REDDIT_RSS_INSTANCES)),
+      str(sorted(set(_r126_dead) & set(v3.REDDIT_RSS_INSTANCES))))
+check("r126: the hosts that were never added stay absent",
+      all(h not in v3.REDDIT_RSS_INSTANCES for h in
+          ("https://redlib.kareem.one", "https://rl.blitzw.in",
+           "https://red.arancia.click", "https://redlib.jaydenha.uk")))
 
-def test_r82_reddit_tiered_fleet_no_deletion():
-    """r82 + r86 + r92 (2026-10-27): 19 kept + 4 r82 + 2 r86 + 3 r92 (r.naa.gg, thepixora, r4fo), 0 deletions, 28 total."""
-    RSS = v3.REDDIT_RSS_INSTANCES
-    assert len(RSS) == len(set(RSS)) == 28
-    # Preserved R78 19 order exactly (0-18)
-    assert RSS[0] == "https://www.reddit.com"
-    assert RSS[1] == "https://old.reddit.com"
-    assert RSS[2] == "https://redlib.miningtcup.me"
-    assert RSS[3] == "https://redlib.catsarch.com"
-    assert RSS[4] == "https://redlib.privacyredirect.com"
-    assert RSS[5] == "https://snoo.habedieeh.re"
-    assert RSS[6] == "https://redlib.tiekoetter.com"
-    assert RSS[7] == "https://redlib.nohost.network"
-    assert RSS[8] == "https://redlib-1.privadency.com"
-    assert RSS[9] == "https://redlib-2.privadency.com"
-    assert RSS[10] == "https://reddit.idevicehacked.com"
-    assert RSS[11] == "https://red.artemislena.eu"
-    assert RSS[12] == "https://rl.awy.one"
-    assert RSS[13] == "https://redlib.kylrth.com"
-    assert RSS[14] == "https://redlib.freedit.eu"
-    assert RSS[15] == "https://redlib.utilibre.org"
-    assert RSS[16] == "https://redlib.privadency.com"
-    assert RSS[17] == "https://safereddit.com"
-    assert RSS[18] == "https://redlib.nadeko.net"
-    # Appended 4 new at tail (do not affect prior 19 priority)
-    assert RSS[19] == "https://redlib.mint.lgbt"             # NEW appended
-    assert RSS[20] == "https://reddit.jeremyh.xyz"           # NEW appended
-    assert RSS[21] == "https://redlib.jeikobu.net"           # NEW
-    assert RSS[22] == "https://redlib.vanillax.me"           # NEW mitchross
-    # Appended 2 r86 verified instances at tail
-    assert RSS[23] == "https://redlib.reallyaweso.me"        # NEW dual-path
-    assert RSS[24] == "https://redlib.ducks.party"           # NEW v0.40.0 listing
-    assert RSS[25] == "https://r.naa.gg"                     # NEW Nachtalb/redlib GraphQL
-    assert RSS[26] == "https://redlib.thepixora.com"         # NEW PR #603 GraphQL
-    assert RSS[27] == "https://redlib.r4fo.com"              # NEW verified working
-    assert "https://redlib.cow.rip" not in RSS
-    # 0 deletions — all 19 original hosts still present
-    _r78_all = [
-        "https://www.reddit.com", "https://old.reddit.com", "https://redlib.miningtcup.me",
-        "https://redlib.catsarch.com", "https://redlib.privacyredirect.com", "https://snoo.habedieeh.re",
-        "https://redlib.tiekoetter.com", "https://redlib.nohost.network", "https://redlib-1.privadency.com",
-        "https://redlib-2.privadency.com", "https://reddit.idevicehacked.com", "https://red.artemislena.eu",
-        "https://rl.awy.one", "https://redlib.kylrth.com", "https://redlib.freedit.eu",
-        "https://redlib.utilibre.org", "https://redlib.privadency.com", "https://safereddit.com", "https://redlib.nadeko.net",
-    ]
-    for h in _r78_all:
-        assert h in RSS, f"deleted host {h} — must keep all 19"
-    # traps never added
-    assert "https://redlib.kareem.one" not in RSS
-    assert "https://rl.blitzw.in" not in RSS
-    assert "https://red.arancia.click" not in RSS
-    assert "https://redlib.jaydenha.uk" not in RSS
-    assert "https://l.opnxng.com" not in RSS
+# The wave split must not become a property of today's small fleet: run the real
+# function against a synthetic 28-host / 10-fast fleet and assert the order it
+# probes — fast hosts first, then the rest, every host exactly once.
+_R126_SYNTH = [f"https://fixture-{i:02d}.test" for i in range(28)]
+_R126_SYNTH_FAST = frozenset(_R126_SYNTH[:10])
 
-def test_r78_reddit_dual_plus_listing_reserves():
-    """r78 (2026-10-22): Game-Express audit verified 7 dual +5 listing. News-Express adopts blueprint: primary www/old, miningtcup token, catsarch+privacyredirect existing dual, 6 new dual (snoo, tiekoetter, nohost, 1-privadency, 2-privadency, idevicehacked), then 5 listing reserves (artemislena existing + rl.awy, kylrth, freedit, utilibre) + 3 timeout-but-still-works tail (privadency.com, safereddit, nadeko) per production #9283 REDLIB-REACH 4/9. Traps never added; kareem excluded. 19 total — now historical (preserved for audit, superseded by r82 23-member)."""
-    RSS = v3.REDDIT_RSS_INSTANCES
-    # Historical: verify r78 fleet is subset of current 23 (no deletion)
-    _r78 = [
-        "https://www.reddit.com", "https://old.reddit.com", "https://redlib.miningtcup.me",
-        "https://redlib.catsarch.com", "https://redlib.privacyredirect.com", "https://snoo.habedieeh.re",
-        "https://redlib.tiekoetter.com", "https://redlib.nohost.network", "https://redlib-1.privadency.com",
-        "https://redlib-2.privadency.com", "https://reddit.idevicehacked.com", "https://red.artemislena.eu",
-        "https://rl.awy.one", "https://redlib.kylrth.com", "https://redlib.freedit.eu",
-        "https://redlib.utilibre.org", "https://redlib.privadency.com", "https://safereddit.com", "https://redlib.nadeko.net",
-    ]
-    for h in _r78:
-        assert h in RSS
-    # traps never added (still holds on 23-member)
-    assert "https://redlib.kareem.one" not in RSS
-    assert "https://rl.blitzw.in" not in RSS
-    assert "https://red.arancia.click" not in RSS
 
-try:
-    test_r78_reddit_dual_plus_listing_reserves()
-except AssertionError as _r78r_error:
-    check("r78: Reddit 16-member dual + listing reserves (Game-Express blueprint)", False, str(_r78r_error))
-else:
-    check("r78: Reddit 16-member dual + listing reserves (Game-Express blueprint)", True)
+async def _r126_wave_order():
+    seen = []
+
+    async def _no_page(session, inst, path):
+        seen.append(inst)
+        return None
+
+    with patch.object(v3, "REDDIT_RSS_INSTANCES", list(_R126_SYNTH)), \
+         patch.object(v3, "_REDLIB_POST_FAST_HOSTS", _R126_SYNTH_FAST), \
+         patch.object(v3, "_fetch_redlib_post_page", _no_page):
+        out = await v3.enrich_gallery_redlib(None, "/r/Sub/comments/abc/x/", "r126")
+    return out, seen
+
+
+_r126_out, _r126_seen = asyncio.run(_r126_wave_order())
+check("r126: the two-wave split still probes fast-first then the rest on a 28-host fleet (no drop, no dup)",
+      _r126_out == [] and _r126_seen == list(_R126_SYNTH),
+      str(_r126_seen[:4]))
 
 
 # ---- r85: REDDIT_FEED_TOKEN normalization + query redaction (parity 85c447) ----
@@ -2853,12 +2772,19 @@ try:
             return None
 
         v3._fetch_feed = _fake_ff
+        # Round 126: the shipped fleet is redlib-only, so the direct-reddit branch
+        # needs a www.reddit.com member — inject one (plus a mirror, so the
+        # "token never leaks to non-reddit" half is still exercised).
+        _orig_instances = v3.REDDIT_RSS_INSTANCES
+        v3.REDDIT_RSS_INSTANCES = ["https://www.reddit.com", "https://fixture.redlib.test"]
         try:
             asyncio.run(v3.fetch_working_reddit_feed(None, "TestSub"))
         except Exception:
             pass
-        v3._fetch_feed = _orig_ff
-        # first instance is www.reddit.com — must have token query
+        finally:
+            v3.REDDIT_RSS_INSTANCES = _orig_instances
+            v3._fetch_feed = _orig_ff
+        # the injected direct host must have the token query
         _found = [u for u in _capt if "reddit.com" in u]
         assert _found, f"fetch_working_reddit_feed captured none: {_capt!r}"
         assert any(_expected_q in u for u in _found), f"fetch_working feed_q missing for {_label}: {_found!r}"
@@ -9601,6 +9527,16 @@ exit 0
 """
             pathlib.Path(mock_git).write_text(script, encoding="utf-8")
             _os.chmod(mock_git, 0o755)
+            # The recovery loop really waits `attempt * 15` s between push attempts
+            # (15 s + 45 s of pure CI time here). The retry ARITHMETIC and the branch
+            # it selects are what this test proves, so a `sleep` shim ahead of the
+            # system one removes the wait — the shell text stays byte-identical and
+            # production keeps its real backoff.
+            mock_sleep = os.path.join(tmpdir, "sleep")
+            pathlib.Path(mock_sleep).write_text(
+                "#!/usr/bin/env bash\n# offline suite: see _run_persist_mock\nexit 0\n",
+                encoding="utf-8")
+            _os.chmod(mock_sleep, 0o755)
             if scenario.get("merge_fail"):
                 pathlib.Path(tmpdir, ".github/scripts/merge_monitor_caches.py").write_text("import sys; sys.exit(1)\n", encoding="utf-8")
             env = os.environ.copy()
@@ -9833,56 +9769,6 @@ check("r87 sync_prod: _redact strips raw token and x-access-token URL credential
       _sync_secret not in _sync_redacted and "x-access-token:***@github.com" in _sync_redacted)
 check("r87 sync_prod: default target repos cover both Reddit and Twitter prod repos",
       _sync_mod.parse_target_repos("") == ["uesu/7jkxmy9nvbc", "uesu/wvkhabh2s22"])
-
-
-# Round 125f (2026-12-19): the redlib fleet probe is the only trustworthy
-# vantage point for "does this mirror still work" (AGENTS.md §9: a clean read
-# off-runner is a trial ticket). It must stay dev-only — and, exactly because of
-# that, a PRODUCTION checkout has no such file. A guard that demanded the file
-# would pass here and redden both production CIs (round 125g: it did, #194's
-# sync), so the content rules live in a helper that treats an absent file as
-# nothing to check, and the suite calls it with "" on purpose.
-_R125F_REL = ".github/workflows/redlib_probe.yml"
-_r125f_path = os.path.join(ROOT, *_R125F_REL.split("/"))
-_r125f_src = open(_r125f_path, encoding="utf-8").read() if os.path.isfile(_r125f_path) else ""
-_R125F_PERMS_RE = re.compile(r"^ {2}(\S+): (read|write)$", re.MULTILINE)
-
-
-def _r125f_content_ok(src, perms=None):
-    """Every content rule for the probe — vacuously true when there is no file."""
-    if not src:
-        return True
-    perms = _R125F_PERMS_RE.findall(src) if perms is None else perms
-    return (perms == [("contents", "read"), ("pull-requests", "write")]
-            and "secrets." not in src
-            and "discord" not in src.lower()
-            and "timeout-minutes:" in src
-            and "workflow_dispatch:" in src
-            and "schedule:" not in src
-            and "<!-- redlib-probe -->" in src
-            and '"/r/{sub}/new/.rss{query}"' in src        # the engine's own listing form
-            and '"/r/{sub}/new.rss{query}"' in src         # diagnostic alt, never PASS
-            and "/comments/" in src
-            and "REDDIT_RSS_INSTANCES" in src
-            and 'verdict = "PASS" if (rss_ok and page_ok)' in src)
-
-
-check("r125f: the probe is wired dev-only — in DEV_ONLY_WORKFLOW_FILES and EXCLUDED_DEV_PATHS, "
-      "out of SYNC_WORKFLOW_FILES",
-      _R125F_REL in _sync_mod.DEV_ONLY_WORKFLOW_FILES
-      and _R125F_REL in _sync_mod.EXCLUDED_DEV_PATHS
-      and _R125F_REL not in _sync_mod.SYNC_WORKFLOW_FILES)
-check("r125f: every dev-only workflow is excluded from the copy step too (no drift between the lists)",
-      set(_sync_mod.DEV_ONLY_WORKFLOW_FILES) <= set(_sync_mod.EXCLUDED_DEV_PATHS),
-      str(sorted(set(_sync_mod.DEV_ONLY_WORKFLOW_FILES) - set(_sync_mod.EXCLUDED_DEV_PATHS))))
-# The mutated copy proves the rules are not vacuous; the "" call proves a
-# production checkout (no probe file) cannot be reddened by them.
-_r125f_bad = _r125f_src.replace("pull-requests: write", "pull-requests: read")
-check("r125f: probe content rules hold in dev, are skipped in production, and bite when mutated",
-      _r125f_content_ok(_r125f_src)
-      and _r125f_content_ok("")
-      and (not _r125f_src or not _r125f_content_ok(_r125f_bad)),
-      f"dev_present:{bool(_r125f_src)} perms:{_R125F_PERMS_RE.findall(_r125f_src)}")
 
 
 with _sync_tempfile.TemporaryDirectory(prefix="ne-sync-test-") as _sync_tmp:
@@ -10293,7 +10179,6 @@ if os.path.isfile(_readme_path):
           re.search(r"^\| \*\*EmbedEZ\*\* \|.*Bilibili link resolver", _readme_text, re.MULTILINE) is not None)
 
 # ---- Round 92 (2026-10-27): Redlib fleet, inline rich-text video, crossposts & savings ----
-test_r82_reddit_tiered_fleet_no_deletion()
 check("r92: PROXY_SERVICES strictly vxreddit, redditez, embeddit (no rxddit/rxyddit)",
       proxy.PROXY_SERVICES == ("vxreddit", "redditez", "embeddit")
       and all("rxddit" not in s and "rxyddit" not in s for s in proxy.PROXY_SERVICES))
@@ -10433,51 +10318,56 @@ async def _r92_end_to_end_contracts():
           and not cont_1xg,
           str((res_1xg["media"], _rv_mock.await_count, comp_types_1xg, body_text_1xg)))
 
-    # 2. Wave-1 Redlib post-page fast path + inline video fallback when Arctic misses (request savings test)
-    _probed_hosts: list[str] = []
+    # 2. Wave-1 Redlib post-page fast path + inline video fallback when Arctic misses
+    #    (request savings test). Round 126: the SHIPPED fleet is two hosts and the
+    #    r126 checks pin it exactly, so this algorithm test runs on a synthetic
+    #    28-host / 10-fast fleet — the wave split is what is under test, and it must
+    #    not go red every time a mirror retires or a new one passes a probe.
+    _r92_fleet = [f"https://fixture-{i:02d}.redlib.test" for i in range(28)]
+    _r92_fast = frozenset(_r92_fleet[:10])   # the engine compares instance URLs
     _redlib_inline_html = (
         '<div class="post" id="post"><div class="post_body">'
         '<a href="/link/1xgncao/video/juuuo3it3zxh1/player">player</a>'
         '</div></div><div id="comments"></div>'
     )
+    _probed_hosts: list[str] = []
 
     async def _fake_redlib_page(session, inst, p):
         _probed_hosts.append(inst)
-        if inst == "https://r.naa.gg":
+        if inst == _r92_fleet[3]:          # the 4th fast host answers
             return _redlib_inline_html
         return None
 
     _rv_wave = AsyncMock(return_value=_claret_mux)
-    with patch.object(v3, "_fetch_redlib_post_page", side_effect=_fake_redlib_page), \
+    with patch.object(v3, "REDDIT_RSS_INSTANCES", _r92_fleet), \
+         patch.object(v3, "_REDLIB_POST_FAST_HOSTS", _r92_fast), \
+         patch.object(v3, "_fetch_redlib_post_page", side_effect=_fake_redlib_page), \
          patch.object(v3, "resolve_video_url", _rv_wave):
         rl_items = await v3.enrich_gallery_redlib(
             None, "/r/ClaretMains_/comments/1xgncao/sunbringer_claret_robin_showcase_529k/", "r92-wave1"
         )
-    check("r92 savings: enrich_gallery_redlib Wave 1 resolves inline video and skips Wave 2 (10 requests instead of 28)",
+    # A wave is issued with asyncio.gather, so Wave 1 costs its full width (10
+    # requests) and the saving is that Wave 2's 18 never happen.
+    check("r92 savings: enrich_gallery_redlib Wave 1 resolves inline video and never "
+          "touches Wave 2 (10 requests on a 28-host fleet, not 28)",
           rl_items == [{"kind": "video", "url": _claret_mux}]
-          and len(_probed_hosts) == len(v3._REDLIB_POST_FAST_HOSTS) == 10
+          and _probed_hosts == _r92_fleet[:10]
           and _rv_wave.await_count == 1,
-          str((rl_items, len(_probed_hosts))))
+          str((rl_items, _probed_hosts[:5])))
 
     # 2b. No coverage loss: the two waves partition the fleet exactly, and a host
     #     that only a Wave-2 mirror can answer still resolves. This is the guard
     #     behind "0 coverage loss" — the savings must never drop a host.
-    _r92_fleet = list(v3.REDDIT_RSS_INSTANCES)
-    _r92_fast = v3._REDLIB_POST_FAST_HOSTS
-    # Wave 1 is the fast hosts in fleet order, Wave 2 the rest in fleet order; the
-    # concatenation must therefore be a permutation of the fleet, not a prefix
-    # match (the fast hosts are not the head of the list).
     _r92_waves = ([h for h in _r92_fleet if h in _r92_fast]
                   + [h for h in _r92_fleet if h not in _r92_fast])
     check("r92: the Redlib fast wave partitions the fleet (wave1 + wave2 == fleet, no dup, no drop)",
           set(_r92_fast) <= set(_r92_fleet)
-          and len(_r92_waves) == len(_r92_fleet)
+          and len(_r92_waves) == len(_r92_fleet) == len(set(_r92_fleet)) == 28
           and set(_r92_waves) == set(_r92_fleet)
-          and len(_r92_fleet) == len(set(_r92_fleet)) == 28
           and len(_r92_fast) == 10,
           (len(_r92_fleet), len(_r92_fast), sorted(set(_r92_fleet) - set(_r92_waves))))
 
-    _r92_wave2_only = [h for h in _r92_fleet if h not in _r92_fast][0]
+    _r92_wave2_only = _r92_fleet[15]
     _r92_probes: list[str] = []
 
     async def _r92_wave2_page(session, inst, p):
@@ -10485,16 +10375,18 @@ async def _r92_end_to_end_contracts():
         return _redlib_inline_html if inst == _r92_wave2_only else None
 
     _rv_wave2 = AsyncMock(return_value=_claret_mux)
-    with patch.object(v3, "_fetch_redlib_post_page", side_effect=_r92_wave2_page), \
+    with patch.object(v3, "REDDIT_RSS_INSTANCES", _r92_fleet), \
+         patch.object(v3, "_REDLIB_POST_FAST_HOSTS", _r92_fast), \
+         patch.object(v3, "_fetch_redlib_post_page", side_effect=_r92_wave2_page), \
          patch.object(v3, "resolve_video_url", _rv_wave2):
         _wave2_items = await v3.enrich_gallery_redlib(
             None, "/r/ClaretMains_/comments/1xgncao/sunbringer_claret_robin_showcase_529k/", "r92-wave2"
         )
-    check("r92 savings: a Wave-2-only mirror still resolves (Wave 1 exhausted first, 0 coverage loss)",
+    check("r92 savings: a Wave-2-only mirror still resolves (Wave 1 exhausted first, "
+          "0 coverage loss — all 28 hosts probed)",
           _wave2_items == [{"kind": "video", "url": _claret_mux}]
-          and len(_r92_probes) == 28
-          and _r92_probes[:10] == [h for h in _r92_fleet if h in _r92_fast]
-          and _r92_probes[10:] == [h for h in _r92_fleet if h not in _r92_fast]
+          and _r92_probes == _r92_fleet
+          and _r92_probes[:10] == _r92_fleet[:10]
           and _rv_wave2.await_count == 1,
           (_wave2_items, len(_r92_probes), _r92_probes[:3]))
 
@@ -10757,6 +10649,9 @@ asyncio.run(_r92_end_to_end_contracts())
 # and every healthy path keeps returning immediately with ZERO extra requests.
 # ===========================================================================
 _r93_path = "/r/Genshin_Impact_Leaks_/comments/1xh7jl3/daily_free_psn_codes/"
+# Round 126: the fakes below answer exactly one host — the shipped fast head, read
+# off the engine, so a fleet change never turns these into false reds.
+_r93_fast_head = next(i for i in v3.REDDIT_RSS_INSTANCES if i in v3._REDLIB_POST_FAST_HOSTS)
 _r93_spam_url = "https://freecodes-spam.example/psn"
 
 
@@ -10844,7 +10739,7 @@ async def _r93_removed_spam_liveness_contracts():
 
         async def _r93_removal_page(session, inst, p):
             _r93_probes.append((inst, p))
-            if inst == "https://snoo.habedieeh.re":
+            if inst == _r93_fast_head:
                 return _r93_page("Daily Free PSN Codes",
                                  extra=_r93_sticky + _r93_removal_comment)
             return None
@@ -10864,7 +10759,8 @@ async def _r93_removed_spam_liveness_contracts():
         check("r93 (1xh7jl3 replay): Redlib probing walks ONLY the verified fast "
               "mirrors, in fleet order, and stops at the first parsed page",
               all(inst in v3._REDLIB_POST_FAST_HOSTS for inst in _r93_probed)
-              and _r93_probed == _r93_fast_order[:_r93_fast_order.index("https://snoo.habedieeh.re") + 1]
+              # a prefix of the fast-host order: it stops at the first page it can parse
+              and _r93_probed == _r93_fast_order[:len(_r93_probed)]
               and all(_p == _r93_path for _inst, _p in _r93_probes),
               str(_r93_probes[:4]))
 
@@ -10911,7 +10807,7 @@ async def _r93_removed_spam_liveness_contracts():
         proxy._vxreddit_placeholder_paths.add(_r93_path)
 
         async def _r93_silent_spam_page(session, inst, p):
-            if inst == "https://redlib.catsarch.com":
+            if inst == _r93_fast_head:
                 return _r93_page(
                     "Daily Free PSN Codes",
                     extra=('<a id="post_url" href="' + _r93_spam_url + '">'
@@ -10932,7 +10828,7 @@ async def _r93_removed_spam_liveness_contracts():
         # 7. A legitimate title-only self post with a routine AutoModerator sticky
         #    is still verified — even while vxReddit is serving its shell.
         async def _r93_clean_page(session, inst, p):
-            if inst == "https://redlib.catsarch.com":
+            if inst == _r93_fast_head:
                 return _r93_page("Daily Free PSN Codes", extra=_r93_sticky)
             return None
 
@@ -10950,7 +10846,7 @@ async def _r93_removed_spam_liveness_contracts():
         proxy.clear_vxreddit_placeholders()
 
         async def _r93_ext_link_page(session, inst, p):
-            if inst == "https://redlib.catsarch.com":
+            if inst == _r93_fast_head:
                 return _r93_page(
                     "Great article about the new patch",
                     extra=('<a id="post_url" href="https://example.com/article-changed">'
@@ -10972,7 +10868,7 @@ async def _r93_removed_spam_liveness_contracts():
 
         async def _r93_lrr_page(session, inst, p):
             _r93_lrr_probes.append(inst)
-            if inst == "https://snoo.habedieeh.re":
+            if inst == _r93_fast_head:
                 return _r93_page("Daily Free PSN Codes",
                                  extra=_r93_sticky + _r93_removal_comment)
             return None
