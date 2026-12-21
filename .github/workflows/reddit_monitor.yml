@@ -111,13 +111,9 @@ jobs:
           SUBREDDITS: ${{ secrets.SUBREDDITS }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           REDDIT_FEED_TOKEN: ${{ secrets.REDDIT_FEED_TOKEN }}   # personal Reddit feed token (recommended); authenticates RSS; .json only when REDDIT_JSON_PROBE opts in
-          # round 24 (2026-09-18): miningtcup's DogWAF token — the SAME
-          # value the Twitter monitor uses (NITTER_RSS_TOKEN), stored as a
-          # repo SECRET in both repos (GitHub masks secrets in all logs);
-          # V3 appends it as ?token= on redlib.miningtcup.me requests;
-          # if the operator scoped the token to nitter only, that
-          # instance just logs a bot-check miss and the chain moves on.
-          NITTER_RSS_TOKEN: ${{ secrets.NITTER_RSS_TOKEN }}
+          # Round 126: `redlib.miningtcup.me` left the fleet and the DogWAF token
+          # helper went with it, so this workflow maps NO token secret any more —
+          # `NITTER_RSS_TOKEN` belongs to the Twitter monitor alone.
           # Targeted test_post defaults to a safe dry-run and bypasses dedup;
           # `dry_run: no` sends a NEW test card. Normal scheduled/external
           # dispatches with no targeted input remain live.

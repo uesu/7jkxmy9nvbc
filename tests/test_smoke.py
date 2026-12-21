@@ -1091,6 +1091,18 @@ _r126_token_code = [ln for ln in _r126_engine_src.splitlines()
                     and not ln.lstrip().startswith("#")]
 check("r126: the Reddit engine no longer reads NITTER_RSS_TOKEN (the X engine still sends it)",
       not _r126_token_code, _r126_token_code[:2])
+# ...and neither does the Reddit WORKFLOW: its round-24 mapping existed only so
+# the engine could append that token to redlib.miningtcup.me, so the dead secret
+# reference went out with the host (the Twitter monitor keeps the real one).
+_r126_reddit_wf = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
+                       encoding="utf-8").read()
+_r126_x_wf = open(os.path.join(ROOT, ".github/workflows/twitter_monitor.yml"),
+                  encoding="utf-8").read()
+check("r126: the Reddit monitor maps no token secret any more; the X monitor still maps "
+      "NITTER_RSS_TOKEN",
+      "NITTER_RSS_TOKEN: ${{" not in _r126_reddit_wf
+      and "NITTER_RSS_TOKEN: ${{ secrets.NITTER_RSS_TOKEN }}" in _r126_x_wf,
+      [ln.strip() for ln in _r126_reddit_wf.splitlines() if "NITTER_RSS_TOKEN" in ln][:3])
 
 
 # ---- round 11: X V3 tweet-data fallback chain (twitter_proxy) -------------
