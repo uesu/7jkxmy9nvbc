@@ -1,10 +1,10 @@
 {
-  "Genshin_Impact_Leaks_1yq5lj8": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yq5lj8/73_launcher_bg_video_ver/",
-    "message_id": "1584548674531360879",
-    "delivered_at": 1797856240,
-    "published_ts": 1797855751,
+  "AnantaLeaks_1yq7cg9": {
+    "subreddit": "AnantaLeaks",
+    "path": "/r/AnantaLeaks/comments/1yq7cg9/ananta_directpurchase_outfit_pricing/",
+    "message_id": "1584631754155622582",
+    "delivered_at": 1797876047,
+    "published_ts": 1797861109,
     "payload": {
       "flags": 32768,
       "components": [
@@ -14,7 +14,11 @@
           "components": [
             {
               "type": 10,
-              "content": "### [7.3 Launcher BG (video ver.)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5lj8/73_launcher_bg_video_ver/)\n*by PriscentSnow in r/Genshin_Impact_Leaks*"
+              "content": "### [Ananta: Direct-Purchase Outfit Pricing](https://www.reddit.com/r/AnantaLeaks/comments/1yq7cg9/ananta_directpurchase_outfit_pricing/)\n*by Ruthless-Ride-2333 in r/AnantaLeaks*"
+            },
+            {
+              "type": 10,
+              "content": "\"Credit to \\[drakth\\] on \\[bilibili\\]\"\n\nI'll just call the two currencies Gold and Skin Vouchers for short.\n\nGold can only be bought with real money, while Skin Vouchers can be earned through gameplay. (For how to get them, ask Where Winds Meet players. It should work pretty much the same way.)\n\n\u2022 $5 = 300 Gold\n\n\u2022 $10 = 680 Gold\n\n\u2022 $20 = 1,280 Gold\n\n\u2022 $50 = 3,280 Gold\n\nOne last thing, and this one's on me: I played a NetEase MOBA called Onmyoji Arena for five or six years and spent \u20ac5,000 on it. Now the game is basically a ghost town. I really regret it. Can't NetEase just launch Ananta sooner? \ud83d\ude21\ud83d\ude21\ud83d\ude21\ud83d\ude21\ud83d\ude21"
             },
             {
               "type": 14,
@@ -26,86 +30,62 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://v.redd.it/drnhybq1ow8i1/CMAF_1080.mp4?source=fallback"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 34   \u2022   \ud83d\udd50 <t:1797855751:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5lj8/73_launcher_bg_video_ver/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
+                    "url": "https://i.redd.it/bzdarpz14x8i1.png"
                   }
                 },
                 {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
+                  "media": {
+                    "url": "https://i.redd.it/jly5ogg24x8i1.png"
                   }
                 },
                 {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
+                  "media": {
+                    "url": "https://i.redd.it/oq852xl24x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/qlfmimq24x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/3v61wgu24x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/eh35xty24x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/d914v1334x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/j561fu634x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/5d1tp8b34x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/bwdeypf34x8i1.png"
                   }
                 }
               ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
             }
           ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yq5mmb": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yq5mmb/73_launcher_bg_2_video_ver/",
-    "message_id": "1584548696505327778",
-    "delivered_at": 1797856240,
-    "published_ts": 1797855847,
-    "payload": {
-      "flags": 32768,
-      "components": [
+        },
         {
           "type": 17,
           "accent_color": 16729344,
           "components": [
-            {
-              "type": 10,
-              "content": "### [7.3 Launcher BG 2 (video ver.)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5mmb/73_launcher_bg_2_video_ver/)\n*by PriscentSnow in r/Genshin_Impact_Leaks*"
-            },
             {
               "type": 14,
               "divider": true,
@@ -116,14 +96,59 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://v.redd.it/ivlnmfe4ow8i1/CMAF_1080.mp4?source=fallback"
+                    "url": "https://i.redd.it/h2uze6k34x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/kk35ego34x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/i4ldkns34x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/sngan1x34x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/899c2y044x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/kkildo444x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/x5t172844x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/7sziisa44x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/g877god44x8i1.png"
+                  }
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/44vot4i44x8i1.png"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 16   \u2022   \ud83d\udd50 <t:1797855847:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 5   \u2022   \ud83d\udd50 <t:1797861109:f>"
             },
             {
               "type": 14,
@@ -137,97 +162,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5mmb/73_launcher_bg_2_video_ver/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
-    "relay_auto_edit": true,
-    "relay_revision": 1
-  },
-  "Genshin_Impact_Leaks_1yq5n69": {
-    "subreddit": "Genshin_Impact_Leaks",
-    "path": "/r/Genshin_Impact_Leaks/comments/1yq5n69/73_launcher_bg_3_video_ver/",
-    "message_id": "1584548723885740035",
-    "delivered_at": 1797856240,
-    "published_ts": 1797855894,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [7.3 Launcher BG 3 (video ver.)](https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5n69/73_launcher_bg_3_video_ver/)\n*by PriscentSnow in r/Genshin_Impact_Leaks*"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fft7arpl5ow8i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fft7arpl5ow8i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 36   \u2022   \ud83d\udd50 <t:1797855894:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/Genshin_Impact_Leaks/comments/1yq5n69/73_launcher_bg_3_video_ver/",
+                  "url": "https://www.reddit.com/r/AnantaLeaks/comments/1yq7cg9/ananta_directpurchase_outfit_pricing/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
