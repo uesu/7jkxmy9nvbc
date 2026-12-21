@@ -112,7 +112,10 @@ def check(label, cond, extra=""):
 # remember, audit this file's own syntax tree: every read of README.md, AGENTS.md,
 # .env.example or docs/** must sit inside an existence guard (os.path.isfile/exists) or a
 # try/except, both of which turn "no such file in prod" into a skip instead of a red run.
-_R95D_DEV_ONLY = ("README.md", "AGENTS.md", ".env.example", "docs/")
+_R95D_DEV_ONLY = ("README.md", "AGENTS.md", ".env.example", "docs/",
+                  # Round 125g: the probe workflows are dev-only too, so a read of one
+                  # must be guard-able the same way (an unguarded read reddens prod CI).
+                  ".github/workflows/redlib_probe.yml")
 _R95D_READERS = {"open", "read_text", "read_bytes"}
 
 
@@ -9834,31 +9837,53 @@ check("r87 sync_prod: default target repos cover both Reddit and Twitter prod re
 
 # Round 125f (2026-12-19): the redlib fleet probe is the only trustworthy
 # vantage point for "does this mirror still work" (AGENTS.md §9: a clean read
-# off-runner is a trial ticket). It must stay dev-only, read-only and stdlib.
-_r125f_path = os.path.join(ROOT, ".github", "workflows", "redlib_probe.yml")
+# off-runner is a trial ticket). It must stay dev-only — and, exactly because of
+# that, a PRODUCTION checkout has no such file. A guard that demanded the file
+# would pass here and redden both production CIs (round 125g: it did, #194's
+# sync), so the content rules live in a helper that treats an absent file as
+# nothing to check, and the suite calls it with "" on purpose.
+_R125F_REL = ".github/workflows/redlib_probe.yml"
+_r125f_path = os.path.join(ROOT, *_R125F_REL.split("/"))
 _r125f_src = open(_r125f_path, encoding="utf-8").read() if os.path.isfile(_r125f_path) else ""
-check("r125f: redlib probe exists and is dev-only (never synced to production)",
-      bool(_r125f_src)
-      and ".github/workflows/redlib_probe.yml" in _sync_mod.DEV_ONLY_WORKFLOW_FILES
-      and ".github/workflows/redlib_probe.yml" not in _sync_mod.SYNC_WORKFLOW_FILES)
-_r125f_perms = re.findall(r"^ {2}(\S+): (read|write)$", _r125f_src, re.MULTILINE)
-check("r125f: redlib probe writes nothing but its own PR comment — no secrets, no webhook, capped",
-      _r125f_perms == [("contents", "read"), ("pull-requests", "write")]
-      and "secrets." not in _r125f_src
-      and "discord" not in _r125f_src.lower()
-      and "timeout-minutes:" in _r125f_src
-      and "workflow_dispatch:" in _r125f_src
-      and "schedule:" not in _r125f_src
-      and "<!-- redlib-probe -->" in _r125f_src,
-      f"perms:{_r125f_perms}")
-check("r125f: redlib probe tests the same two requests the engine makes",
-      '"/r/{sub}/new/.rss{query}"' in _r125f_src          # the engine's own listing form
-      and '"/r/{sub}/new.rss{query}"' in _r125f_src       # diagnostic alt only, never PASS
-      and "/comments/" in _r125f_src
-      and "REDDIT_RSS_INSTANCES" in _r125f_src)
-check("r125f: an instance counts as working only when BOTH halves answer",
-      "rss_ok and page_ok" in _r125f_src
-      and 'verdict = "PASS" if (rss_ok and page_ok)' in _r125f_src)
+_R125F_PERMS_RE = re.compile(r"^ {2}(\S+): (read|write)$", re.MULTILINE)
+
+
+def _r125f_content_ok(src, perms=None):
+    """Every content rule for the probe — vacuously true when there is no file."""
+    if not src:
+        return True
+    perms = _R125F_PERMS_RE.findall(src) if perms is None else perms
+    return (perms == [("contents", "read"), ("pull-requests", "write")]
+            and "secrets." not in src
+            and "discord" not in src.lower()
+            and "timeout-minutes:" in src
+            and "workflow_dispatch:" in src
+            and "schedule:" not in src
+            and "<!-- redlib-probe -->" in src
+            and '"/r/{sub}/new/.rss{query}"' in src        # the engine's own listing form
+            and '"/r/{sub}/new.rss{query}"' in src         # diagnostic alt, never PASS
+            and "/comments/" in src
+            and "REDDIT_RSS_INSTANCES" in src
+            and 'verdict = "PASS" if (rss_ok and page_ok)' in src)
+
+
+check("r125f: the probe is wired dev-only — in DEV_ONLY_WORKFLOW_FILES and EXCLUDED_DEV_PATHS, "
+      "out of SYNC_WORKFLOW_FILES",
+      _R125F_REL in _sync_mod.DEV_ONLY_WORKFLOW_FILES
+      and _R125F_REL in _sync_mod.EXCLUDED_DEV_PATHS
+      and _R125F_REL not in _sync_mod.SYNC_WORKFLOW_FILES)
+check("r125f: every dev-only workflow is excluded from the copy step too (no drift between the lists)",
+      set(_sync_mod.DEV_ONLY_WORKFLOW_FILES) <= set(_sync_mod.EXCLUDED_DEV_PATHS),
+      str(sorted(set(_sync_mod.DEV_ONLY_WORKFLOW_FILES) - set(_sync_mod.EXCLUDED_DEV_PATHS))))
+# The mutated copy proves the rules are not vacuous; the "" call proves a
+# production checkout (no probe file) cannot be reddened by them.
+_r125f_bad = _r125f_src.replace("pull-requests: write", "pull-requests: read")
+check("r125f: probe content rules hold in dev, are skipped in production, and bite when mutated",
+      _r125f_content_ok(_r125f_src)
+      and _r125f_content_ok("")
+      and (not _r125f_src or not _r125f_content_ok(_r125f_bad)),
+      f"dev_present:{bool(_r125f_src)} perms:{_R125F_PERMS_RE.findall(_r125f_src)}")
+
 
 with _sync_tempfile.TemporaryDirectory(prefix="ne-sync-test-") as _sync_tmp:
     _prod_dir = _SyncPath(_sync_tmp) / "prod"

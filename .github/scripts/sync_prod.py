@@ -96,6 +96,7 @@ EXCLUDED_DEV_PATHS = (
     ".github/workflows/fleet_probe.yml",
     ".github/workflows/wiki_probe.yml",
     ".github/workflows/kuro_probe.yml",
+    ".github/workflows/redlib_probe.yml",
 )
 
 DEPENDABOT_CONFIG = ".github/dependabot.yml"
