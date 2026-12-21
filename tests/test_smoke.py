@@ -1911,6 +1911,59 @@ _r51_pl = v3.build_v3_payload(
                                "path": "/user/aphotide/comments/1wuv4j8/title/"}),
     "https://www.reddit.com/r/AnantaLeaks/comments/1abc/t/", 1789749533)
 _r51_row = next(c for c in _r51_pl["components"][0]["components"] if c.get("type") == 1)
+# ---------------------------------------------------------------------------
+# Round 125e (2026-12-18, live 1yptno9): a Reddit TITLE that carries `||` as a
+# separator must never be rendered as a Discord spoiler — the delivered card
+# blurred "ZZZ 3.5.3 Beta | Wandering Hunter (218M HP) | 47,830 Score" because
+# Discord paired the title's own pipes. A title is never a spoiler surface:
+# SPOILER_MEDIA_AND_BODY and Reddit's spoiler flag cover the body and the media
+# tiles only, which is asserted below so the fix cannot silently disable them.
+# ---------------------------------------------------------------------------
+_R125E_TITLE = ("M0W1 Hugie | M0W1 JuFufu | M0W1 Lucia || ZZZ 3.5.3 Beta || Deadly Assault "
+                "|| Wandering Hunter (218M HP) || 47,830 Score || 778k DPS (Combat data at the end)")
+
+
+def _r125e_payload(title, **over):
+    return v3.build_v3_payload("Sub", dict(_R29_BASE, title=title, crosspost=None, **over),
+                               "https://www.reddit.com/r/Sub/comments/x/", 1789749533)
+
+
+def _r125e_header(payload):
+    return payload["components"][0]["components"][0]["content"]
+
+
+_r125e_plain = _r125e_header(_r125e_payload(_R125E_TITLE))
+_r125e_emoji = _r125e_header(_r125e_payload(_R125E_TITLE + " \U0001f602"))
+check("r125e: a title's `||` can no longer form a Discord spoiler span",
+      "||" not in _r125e_plain and "||" not in _r125e_emoji)
+check("r125e: every title word survives and single `|` separators stay untouched",
+      all(word in _r125e_plain for word in
+          ("M0W1 Hugie | M0W1 JuFufu", "ZZZ 3.5.3 Beta", "Wandering Hunter (218M HP)",
+           "47,830 Score", "778k DPS (Combat data at the end)"))
+      and _r125e_plain.count("|") == _R125E_TITLE.count("|"))
+check("r125e: title neutralisation is invisible — `|\u200b|` reads exactly like `||`",
+      v3._title_without_spoiler_pairs("a || b") == "a |\u200b| b"
+      and v3._title_without_spoiler_pairs("a |||| b") == "a |\u200b|\u200b|\u200b| b"
+      and v3._title_without_spoiler_pairs("plain | title") == "plain | title"
+      and v3._title_without_spoiler_pairs(None) == "")
+_r125e_spoil = _r125e_payload(_R125E_TITLE, spoiler=True)
+_r125e_spoil_header = _r125e_header(_r125e_spoil)
+_r125e_spoil_texts = [c.get("content", "") for c in _r125e_spoil["components"][0]["components"]
+                      if c.get("type") == 10]
+check("r125e: post-level spoiler still wraps the BODY — and never the title",
+      _r125e_spoil_header == _r125e_plain
+      and any(t.startswith("-\u200b||") or t.startswith("||") for t in _r125e_spoil_texts),
+      str(_r125e_spoil_texts[:3]))
+check("r125e: trailing-emoji branch stays outside the link and spoiler-free",
+      _r125e_emoji.splitlines()[0].rstrip().endswith("\U0001f602")
+      and "](" in _r125e_emoji and "||" not in _r125e_emoji)
+_r125e_src = inspect.getsource(v3)
+check("r125e parity: one shared builder — the relay and the legacy chain cannot diverge",
+      _r125e_src.count("build_v3_payload(") == 2
+      and "build_v3_payload(subreddit, data, reddit_url" in _r125e_src
+      and "_title_without_spoiler_pairs(_clean80)" in inspect.getsource(v3.build_v3_payload))
+
+
 check("r51: Read Post destination unchanged on profile crosspost cards",
       _r51_row["components"][0]["label"] == "Read Post"
       and _r51_row["components"][0]["url"]
@@ -9777,6 +9830,35 @@ check("r87 sync_prod: _redact strips raw token and x-access-token URL credential
       _sync_secret not in _sync_redacted and "x-access-token:***@github.com" in _sync_redacted)
 check("r87 sync_prod: default target repos cover both Reddit and Twitter prod repos",
       _sync_mod.parse_target_repos("") == ["uesu/7jkxmy9nvbc", "uesu/wvkhabh2s22"])
+
+
+# Round 125f (2026-12-19): the redlib fleet probe is the only trustworthy
+# vantage point for "does this mirror still work" (AGENTS.md §9: a clean read
+# off-runner is a trial ticket). It must stay dev-only, read-only and stdlib.
+_r125f_path = os.path.join(ROOT, ".github", "workflows", "redlib_probe.yml")
+_r125f_src = open(_r125f_path, encoding="utf-8").read() if os.path.isfile(_r125f_path) else ""
+check("r125f: redlib probe exists and is dev-only (never synced to production)",
+      bool(_r125f_src)
+      and ".github/workflows/redlib_probe.yml" in _sync_mod.DEV_ONLY_WORKFLOW_FILES
+      and ".github/workflows/redlib_probe.yml" not in _sync_mod.SYNC_WORKFLOW_FILES)
+_r125f_perms = re.findall(r"^ {2}(\S+): (read|write)$", _r125f_src, re.MULTILINE)
+check("r125f: redlib probe writes nothing but its own PR comment — no secrets, no webhook, capped",
+      _r125f_perms == [("contents", "read"), ("pull-requests", "write")]
+      and "secrets." not in _r125f_src
+      and "discord" not in _r125f_src.lower()
+      and "timeout-minutes:" in _r125f_src
+      and "workflow_dispatch:" in _r125f_src
+      and "schedule:" not in _r125f_src
+      and "<!-- redlib-probe -->" in _r125f_src,
+      f"perms:{_r125f_perms}")
+check("r125f: redlib probe tests the same two requests the engine makes",
+      '"/r/{sub}/new/.rss{query}"' in _r125f_src          # the engine's own listing form
+      and '"/r/{sub}/new.rss{query}"' in _r125f_src       # diagnostic alt only, never PASS
+      and "/comments/" in _r125f_src
+      and "REDDIT_RSS_INSTANCES" in _r125f_src)
+check("r125f: an instance counts as working only when BOTH halves answer",
+      "rss_ok and page_ok" in _r125f_src
+      and 'verdict = "PASS" if (rss_ok and page_ok)' in _r125f_src)
 
 with _sync_tempfile.TemporaryDirectory(prefix="ne-sync-test-") as _sync_tmp:
     _prod_dir = _SyncPath(_sync_tmp) / "prod"

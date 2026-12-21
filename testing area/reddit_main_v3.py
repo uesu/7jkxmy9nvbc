@@ -3701,6 +3701,21 @@ def _is_emoji_char80(ch: str) -> bool:
     return cat in ("So", "Sk")
 
 
+def _title_without_spoiler_pairs(value) -> str:
+    """Neutralise `||` in a title so Discord can never render it as a spoiler.
+
+    Round 125e, live `1yptno9`: the Reddit title uses `||` as a separator
+    ("M0W1 Hugie | M0W1 JuFufu | M0W1 Lucia || ZZZ 3.5.3 Beta || Deadly Assault
+    || Wandering Hunter (218M HP) || 47,830 Score || 778k DPS"), and Discord
+    paired those pipes into a spoiler span — three words of the TITLE came out
+    blurred. A title is never a spoiler surface: `SPOILER_MEDIA_AND_BODY` and
+    Reddit's own spoiler flag apply to the body and the media tiles only. A
+    zero-width space between the pipes keeps the line reading `||` while making
+    the pair unparseable as a spoiler; single `|` separators are untouched.
+    """
+    return re.sub(r"\|{2,}", lambda m: "\u200b".join(m.group(0)), str(value or ""))
+
+
 def _split_trailing_emoji80(title: str) -> tuple[str, str]:
     """Return (clean_title, emoji_suffix) with trailing emoji block outside link."""
     s = str(title or "")
@@ -8799,10 +8814,14 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
     """
     _raw_title80 = _clean_post_title(data["title"])
     _clean80, _emo80 = _split_trailing_emoji80(_raw_title80)
+    # Round 125e: a title's own `||` must not become a Discord spoiler (live
+    # 1yptno9 lost three title words to one). Applies to every delivery path —
+    # relay and legacy share this builder.
+    _clean80 = _title_without_spoiler_pairs(_clean80)
     if _emo80:
         header = f"### [{_clean80}]({reddit_url}) {_emo80}\n*by {_clean_author_name(data['author'])} in r/{subreddit}*"
     else:
-        header = f"### [{_raw_title80}]({reddit_url})\n*by {_clean_author_name(data['author'])} in r/{subreddit}*"
+        header = f"### [{_clean80}]({reddit_url})\n*by {_clean_author_name(data['author'])} in r/{subreddit}*"
     if data["crosspost"]:
         _cp = data["crosspost"]
         _cp_url = _cp.get("url") or ""

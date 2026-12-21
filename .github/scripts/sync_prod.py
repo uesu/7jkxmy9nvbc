@@ -67,6 +67,7 @@ DEV_ONLY_WORKFLOW_FILES = (
     ".github/workflows/fleet_probe.yml",
     ".github/workflows/wiki_probe.yml",
     ".github/workflows/kuro_probe.yml",
+    ".github/workflows/redlib_probe.yml",
 )
 
 SYNC_SINGLE_FILES = (
