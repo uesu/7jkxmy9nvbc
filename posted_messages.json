@@ -117,7 +117,7 @@
             },
             {
               "type": 10,
-              "content": "From latest preview video I summerize Warfarin kit base on my observation only nothing confirm official\n\nBattle skill\nher BS has some kind of stack like Leav when stack full she gain Enhance BS\n\nCombo skill\nTrigger when combustion reaction or fire infliction(or fire art bust I'm not sure) her combo skill consume combustion and/or fire infliction on enemy and increase her BS stack\n\nUltimate\n\nDeal damage and change her Bs. Her Bs seem to be locked until she land final strike or finisher strike Using Bs gain ultimate stack when stack full she can use second ultimate(like arcane)"
+              "content": "From latest preview video I summerize Warfarin kit base on my observation only nothing confirm official\n\nBattle skill\nher BS has some kind of stack like Leav when stack full she gain Enhance BS\n\nCombo skill\nTrigger when combustion reaction or fire infliction(or fire art bust I'm not sure) her combo skill consume combustion and/or fire infliction on enemy and increase her BS stack\n\nUltimate\n\nDeal damage applied combustion and change her Bs. Her Bs seem to be locked until she land final strike or finisher strike Using Bs gain ultimate stack when stack full she can use second ultimate(like arcane)"
             },
             {
               "type": 12,
@@ -131,7 +131,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1797917073:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 15   \u2022   \ud83d\udd50 <t:1797917073:f>"
             },
             {
               "type": 14,
@@ -185,7 +185,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1584805375142797333"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797919263.9313567,
+    "last_checked": 1797919263.9313576,
+    "edited_at": 1797919263.935551
   },
   "Genshin_Impact_Leaks_1yqpwda": {
     "subreddit": "Genshin_Impact_Leaks",
