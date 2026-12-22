@@ -227,18 +227,12 @@
               ]
             },
             {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://external-preview.redd.it/M4JTZ0OmWnPiqupSkNlQjHKdJLwBxfiwiBWCZVMjHCQ.jpeg?auto=webp&s=56b1b6928f34e52def9fa56b835abd0cb82f6845"
-                  }
-                }
-              ]
+              "type": 10,
+              "content": "Edit: KyoStinV has the video with their animations https://youtu.be/9ljXw-42OzA?si=rSC5UBy5PuziEEel"
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 2   \u2022   \ud83d\udd50 <t:1797923841:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 6   \u2022   \ud83d\udd50 <t:1797923841:f>"
             },
             {
               "type": 14,
@@ -256,6 +250,17 @@
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/9ljXw-42OzA?si=rSC5UBy5PuziEEel",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
                     "animated": true
                   }
                 },
@@ -292,7 +297,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1584833029979775079"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1797925835.0799072,
+    "last_checked": 1797925835.0799081,
+    "edited_at": 1797925835.084603
   },
   "Genshin_Impact_Leaks_1yqpwda": {
     "subreddit": "Genshin_Impact_Leaks",
