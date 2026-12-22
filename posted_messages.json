@@ -803,17 +803,5 @@
     ],
     "youtube_message_id": "1584241643857641563",
     "edited_at": 1797784835.524946
-  },
-  "WutheringWavesLeaks_1yqv3bp": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yqv3bp/amethyst_jp_va_from_ingame_reina_ueda/",
-    "message_id": "1584848101997420555",
-    "delivered_at": 1797927630,
-    "published_ts": 1797927498,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1797929435,
-    "retracted_reason": "deleted by author or Reddit"
   }
 }
