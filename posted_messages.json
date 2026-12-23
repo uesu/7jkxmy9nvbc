@@ -1915,106 +1915,11 @@
     "message_id": "1585379140247224331",
     "delivered_at": 1798054238,
     "published_ts": 1798053942,
-    "payload": {
-      "flags": 32768,
-      "components": [
-        {
-          "type": 17,
-          "accent_color": 16729344,
-          "components": [
-            {
-              "type": 10,
-              "content": "### [Images of upcoming character](https://www.reddit.com/r/SilverPalaceLeak/comments/1ys1tkw/images_of_upcoming_character/)\n*by Physical-Budget-9239 in r/SilverPalaceLeak*"
-            },
-            {
-              "type": 10,
-              "content": "||its unknown if this is a skin, playable model, early designs or simply in game images.\n\n3rd slide is the character from the launch trailer. said character is speculated to be picatrix, the rogue thief and also peter pan.\n\nthese were provided agwentai, the same leaker who correctly predicted the house of greed.||"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 12,
-              "items": [
-                {
-                  "media": {
-                    "url": "https://i.redd.it/suca52qfzc9i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/ys4rxw6hzc9i1.jpeg"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/z9tqy25uzc9i1.jpeg"
-                  },
-                  "spoiler": true
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 11   \u2022   \ud83d\udd50 <t:1798053942:f>"
-            },
-            {
-              "type": 14,
-              "divider": true,
-              "spacing": 1
-            },
-            {
-              "type": 1,
-              "components": [
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Read Post",
-                  "url": "https://www.reddit.com/r/SilverPalaceLeak/comments/1ys1tkw/images_of_upcoming_character/",
-                  "emoji": {
-                    "id": "1472388018689282261",
-                    "name": "starwardhmm",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Citlali News",
-                  "url": "https://discord.gg/HyrVP9wRXu",
-                  "emoji": {
-                    "id": "1439878792653832253",
-                    "name": "starward11",
-                    "animated": true
-                  }
-                },
-                {
-                  "type": 2,
-                  "style": 5,
-                  "label": "Donate",
-                  "url": "https://ko-fi.com/jieunlatte",
-                  "emoji": {
-                    "id": "1509026327548657914",
-                    "name": "starwardfans",
-                    "animated": true
-                  }
-                }
-              ]
-            },
-            {
-              "type": 10,
-              "content": "-# It takes time, tools, hosting and ongoing maintenance to keep the news working. If it helps you stay updated, consider supporting so it can keep improving <a:starwardlove:1570666942233055312>"
-            }
-          ]
-        }
-      ]
-    },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "retracted": true,
+    "retracted_at": 1798056046,
+    "retracted_reason": "deleted by author or Reddit"
   },
   "WutheringWavesLeaks_1yjz3zh": {
     "subreddit": "WutheringWavesLeaks",
