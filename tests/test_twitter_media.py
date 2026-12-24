@@ -589,9 +589,20 @@ check("r73 heal: a fallback-provider mp4 that Discord resolved never queues a he
           {"type": 12, "items": [{"media": {"url": _CLIP, "width": 1920,
                                             "height": 1080,
                                             "content_type": "video/mp4"}}]}]}]}) == [])
-check("r73 heal: converted .webp/.gif tiles stay out of scope (round 56 kept)",
-      x3.heal_eligible_items(_WEBP_TILE) == []
+# ROUND 128 (2026-12-24): round 56's image exemption was about FIRST-PARTY
+# photos, which were owner-verified rendering while cold. A converted GIF is a
+# third-party rendition: on Wuthering_Waves/2136024079828463675 Discord echoed
+# three gif.fxtwitter .webp tiles with no dimensions/content-type and they read
+# "Image not found" for hours. They are in scope now; photos still are not.
+check("r128 heal: a converted .webp tile IS in scope (round 56's exemption was for photos)",
+      x3.heal_eligible_items(_WEBP_TILE) == [x3.GIF_WEBP_BASE + "GifOneAAA.webp"]
       and x3.unresolved_media_items(_WEBP_TILE) == [x3.GIF_WEBP_BASE + "GifOneAAA.webp"])
+check("r128 heal: a cold first-party PHOTO tile still queues nothing by default",
+      x3.heal_eligible_items({"id": "3", "components": [{"id": 1, "type": 17, "components": [
+          {"id": 5, "type": 12, "items": [{"media": {
+              "url": "https://pbs.twimg.com/media/ColdPhoto.jpg?name=orig",
+              "proxy_url": "https://images-ext-1.discordapp.net/external/x",
+              "width": 0, "height": 0, "content_type": ""}}]}]}]}) == [])
 
 _real_delay = x3.MEDIA_HEAL_DELAY_SECONDS
 try:

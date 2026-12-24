@@ -114,7 +114,7 @@ import logging
 import aiohttp
 import feedparser
 from email.utils import parsedate_to_datetime
-from urllib.parse import quote as url_quote
+from urllib.parse import quote as url_quote, urlsplit
 from dotenv import load_dotenv
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -514,7 +514,10 @@ reset_media_heal_run_stats()
 # targets video renditions only (.mp4/.m4v/.mov/.webm/.m3u8 or a
 # video.twimg.com host — which keeps X "GIF" tweet_video mp4s covered,
 # since they use the same player). Converted GIFs (.gif/.webp image files)
-# and photos are left alone. If an image tile is ever SEEN broken in
+# and photos are left alone — ROUND 128 REVERSED the converted-GIF half
+# (is_converted_gif_url: gif.fxtwitter / gifconvert / fastgif and any
+# /tweet_video/<id>.webp|gif|avif); photos are still exempt. If an image
+# tile is ever SEEN broken in
 # production, set the repo Variable MEDIA_HEAL_SCOPE=on (or all) to restore
 # the round-47 behaviour for every media type — no code change needed.
 # Accepted Variable values (56b): video (default) | on/all | off.
@@ -1147,21 +1150,66 @@ def is_video_media_url(url) -> bool:
     return bool(_VIDEO_URL_RE.search(u)) or "video.twimg.com" in u.lower()
 
 
-def heal_eligible_items(message: dict | None) -> list:
-    """Round 56: the unresolved media items the heal pass should act on.
+# ---------------------------------------------------------------------------
+# ROUND 128 (2026-12-24): a CONVERTED GIF is not a photo — it is heal-eligible.
+# Production card Wuthering_Waves/2136024079828463675 ("Post-Lament
+# Anthropocene") posted three gallery tiles as
+# `gif.fxtwitter.com/tweet_video/<id>.webp`. Discord's own POST echo carried a
+# proxy_url for them but NO width/height/content_type (the pbs photo in the SAME
+# gallery carried all three), and the three tiles still read "Image not found"
+# hours later — so the round-56 assumption ("an image tile renders from its raw
+# URL even while Discord's probe is cold") does NOT hold for a third-party
+# conversion. The same server unfurled those very webp URLs fine minutes later,
+# which is the round-47 cold-proxy shape, and the proven cure is a same-payload
+# re-edit. Photos and tweet_video_thumb still require MEDIA_HEAL_SCOPE=all.
+# Classified by HOST/PATH, never by a response header: the header is empty
+# exactly when the tile is unresolved.
+# ---------------------------------------------------------------------------
+_CONVERTED_GIF_HOSTS = (
+    "gif.fxtwitter.com",
+    "gifconvert.vxtwitter.com",
+    "fastgif-production.up.railway.app",
+)
+_CONVERTED_GIF_SUFFIXES = (".webp", ".gif", ".avif")
 
-    Default scope ('video'): only video renditions, because the only broken
-    tile ever confirmed in production was a video (round 47) and cold image
-    tiles were observed rendering fine without an edit (2026-10-02).
-    MEDIA_HEAL_SCOPE=all restores round-47 behaviour for every media type;
-    MEDIA_HEAL_SCOPE=off disables the heal pass entirely (round 56b).
+
+def is_converted_gif_url(url) -> bool:
+    """Round 128: True for a community GIF-conversion rendition.
+
+    The host is PARSED, not substring-searched: `gif.fxtwitter.com.evil.test`
+    is not a converter, and a `/tweet_video/...webp` inside a query string is
+    not a path. An unparseable URL is simply not eligible.
+    """
+    u = str(url or "").strip()
+    if not u:
+        return False
+    try:
+        parts = urlsplit(u)
+    except ValueError:
+        return False
+    host = (parts.hostname or "").lower()
+    if any(host == h or host.endswith("." + h) for h in _CONVERTED_GIF_HOSTS):
+        return True
+    path = (parts.path or "").lower()
+    return "/tweet_video/" in path and path.endswith(_CONVERTED_GIF_SUFFIXES)
+
+
+def heal_eligible_items(message: dict | None) -> list:
+    """Round 56 (+128): the unresolved media items the heal pass acts on.
+
+    Default scope ('video'): video renditions (round 47 — a cold mp4 player
+    never starts) **and** converted GIF renditions (round 128 — Discord left
+    three of them unresolved for hours on a live card). Cold first-party PHOTO
+    tiles stay exempt, because they were observed rendering fine without an
+    edit (2026-10-02). MEDIA_HEAL_SCOPE=all restores round-47 behaviour for
+    every media type; MEDIA_HEAL_SCOPE=off disables the pass entirely (56b).
     """
     if MEDIA_HEAL_SCOPE == "off":
         return []
     items = unresolved_media_items(message)
     if MEDIA_HEAL_SCOPE == "all":
         return items
-    return [u for u in items if is_video_media_url(u)]
+    return [u for u in items if is_video_media_url(u) or is_converted_gif_url(u)]
 
 
 async def heal_unresolved_media(session: aiohttp.ClientSession, pending: list) -> list:
@@ -2713,7 +2761,8 @@ async def main():
                                          f"Discord returned {len(unresolved)} "
                                          f"heal-eligible media item(s) with no "
                                          f"dimensions/content-type (cold media "
-                                         f"proxy; scope={MEDIA_HEAL_SCOPE}).")
+                                         f"proxy; scope={MEDIA_HEAL_SCOPE}); "
+                                         f"first={unresolved[:3]}")
                         await asyncio.sleep(1.5)
                     else:
                         body = await resp.text()

@@ -3383,6 +3383,99 @@ check("r56: workflow wires MEDIA_HEAL_SCOPE",
       "MEDIA_HEAL_SCOPE: ${{ vars.MEDIA_HEAL_SCOPE }}" in _r56_workflow)
 
 # ---------------------------------------------------------------------------
+# ROUND 128 (2026-12-24) — a converted GIF is heal-eligible; a photo is not.
+# Live evidence: Wuthering_Waves/2136024079828463675 posted a 4-tile gallery in
+# which Discord echoed the pbs photo WITH width/height/content_type and the
+# three gif.fxtwitter .webp tiles WITHOUT them; those three stayed "Image not
+# found" for hours because round 56 filtered every non-mp4 URL out of the heal
+# queue. The same server unfurled those very URLs minutes later, so the cure is
+# the round-47 one: queue the tile, re-edit the message.
+# ---------------------------------------------------------------------------
+_r128_card = {"id": "1", "components": [{"id": 1, "type": 17, "components": [
+    {"id": 5, "type": 12, "items": [
+        # the resolved photo — Discord echoed every field
+        {"media": {"url": "https://pbs.twimg.com/media/HaRqo26akAAE3_S.jpg?name=orig",
+                   "proxy_url": "https://images-ext-1.discordapp.net/external/SNor/x",
+                   "width": 1920, "height": 1080, "content_type": "image/jpeg"}},
+        # the three tiles Discord never resolved (proxy_url only)
+        {"media": {"url": "https://gif.fxtwitter.com/tweet_video/HaRqrWZboAAeCcx.webp",
+                   "proxy_url": "https://images-ext-1.discordapp.net/external/-PHk/x"}},
+        {"media": {"url": "https://gif.fxtwitter.com/tweet_video/HaRqrWRaoAAOXsB.webp",
+                   "proxy_url": "https://images-ext-1.discordapp.net/external/h9pl/x"}},
+        {"media": {"url": "https://gif.fxtwitter.com/tweet_video/HaRqsrpbIAA8Wyz.webp",
+                   "proxy_url": "https://images-ext-1.discordapp.net/external/8ZWe/x"}},
+    ]}]}]}
+_r128_broken = [i["media"]["url"] for i in _r128_card["components"][0]["components"][0]["items"][1:]]
+check("r128: the live card's three unresolved converted-GIF tiles are heal-eligible "
+      "(and the resolved photo is not)",
+      _r47_x.MEDIA_HEAL_SCOPE == "video"
+      and _r47_x.heal_eligible_items(_r128_card) == _r128_broken
+      and len(_r47_x.unresolved_media_items(_r128_card)) == 3,
+      _r47_x.heal_eligible_items(_r128_card))
+
+check("r128: converters are recognised by PARSED host/path — a lookalike domain or a "
+      "query parameter never qualifies",
+      _r47_x.is_converted_gif_url("https://gif.fxtwitter.com/tweet_video/A.webp") is True
+      and _r47_x.is_converted_gif_url("https://gifconvert.vxtwitter.com/convert.gif?url=https%3A%2F%2Fv%2Fa.mp4") is True
+      and _r47_x.is_converted_gif_url("https://fastgif-production.up.railway.app/tweet_video/A.gif") is True
+      and _r47_x.is_converted_gif_url("https://another-converter.test/tweet_video/A.avif") is True
+      and _r47_x.is_converted_gif_url("https://gif.fxtwitter.com.evil.test/x.jpg") is False
+      and _r47_x.is_converted_gif_url("https://other.test/?u=/tweet_video/A.webp") is False
+      and _r47_x.is_converted_gif_url("https://pbs.twimg.com/media/A.jpg?name=orig") is False
+      and _r47_x.is_converted_gif_url("https://video.twimg.com/tweet_video/A.mp4") is False
+      and _r47_x.is_converted_gif_url("") is False
+      and _r47_x.is_converted_gif_url(None) is False)
+
+# The round-56 protection is intact: a cold FIRST-PARTY photo tile still queues
+# nothing by default, and the escape hatch still reaches it.
+_r128_photo = _r56_msg("https://pbs.twimg.com/media/PomPomCoffee.jpg?name=orig")
+check("r128: a cold photo tile is still exempt by default (round 56 preserved)",
+      _r47_x.heal_eligible_items(_r128_photo) == [])
+_r128_saved_scope = _r47_x.MEDIA_HEAL_SCOPE
+try:
+    _r47_x.MEDIA_HEAL_SCOPE = "all"
+    check("r128: MEDIA_HEAL_SCOPE=all still reaches photos and converted GIFs alike",
+          _r47_x.heal_eligible_items(_r128_card) == _r128_broken
+          and _r47_x.heal_eligible_items(_r128_photo)
+          == ["https://pbs.twimg.com/media/PomPomCoffee.jpg?name=orig"])
+    _r47_x.MEDIA_HEAL_SCOPE = "off"
+    check("r128: MEDIA_HEAL_SCOPE=off still disables the pass for converted GIFs too",
+          _r47_x.heal_eligible_items(_r128_card) == [])
+finally:
+    _r47_x.MEDIA_HEAL_SCOPE = _r128_saved_scope
+check("r128: a cold video rendition is unaffected by the new class (round 47 intact)",
+      _r47_x.heal_eligible_items(_r56_msg(_r56_vid_url)) == [_r56_vid_url])
+
+# ---------------------------------------------------------------------------
+# ROUND 129 (2026-12-24) — the Devvit audit gate covers the SHIPPED surface.
+# A new advisory (GHSA-wp8c-jm64-5g84, parse5 < 8.1.1) reaches the repo through
+# `@devvit/cli` -> jsdom@24.1.0 -> parse5@^7.1.2, which every published devvit
+# pins; the only fixed parse5 is ESM-only, so forcing it would break the CLI's
+# `require`. The app ships an esbuild bundle and declares NO runtime
+# dependencies, so `npm audit --omit=dev` is the gate that may fail the build and
+# the toolchain audit is printed for review. That is only safe while the
+# dependency list stays empty — which is what this guard enforces.
+# ---------------------------------------------------------------------------
+_r129_ci_path = os.path.join(ROOT, ".github/workflows/ci.yml")
+with open(_r129_ci_path, encoding="utf-8") as _r129_f:
+    _r129_ci = _r129_f.read()
+_r129_pkg_path = os.path.join(ROOT, "devvit", "gaming-express", "package.json")
+_r129_pkg = None
+if os.path.isfile(_r129_pkg_path):        # devvit/ is dev-only: absent in production
+    with open(_r129_pkg_path, encoding="utf-8") as _r129_f:
+        _r129_pkg = json.load(_r129_f)
+check("r129: the Devvit CI audits the SHIPPED surface (`npm audit --omit=dev`) and prints the "
+      "toolchain audit instead of hiding it",
+      "npm audit --omit=dev" in _r129_ci
+      and "npm audit || true" in _r129_ci
+      and "GHSA-wp8c-jm64-5g84" in _r129_ci,
+      [_ln.strip() for _ln in _r129_ci.splitlines() if "npm audit" in _ln][:3])
+check("r129: `--omit=dev` is trustworthy only while the app declares no runtime dependency "
+      "(absent devvit/ in a production checkout counts as clean)",
+      _r129_pkg is None or not (_r129_pkg.get("dependencies") or {}),
+      (_r129_pkg or {}).get("dependencies"))
+
+# ---------------------------------------------------------------------------
 # ROUND 57 (2026-10-03): workflow hardening guards.
 # 57a — supply chain: every `uses:` in the monitor workflows must be pinned
 #       to an immutable 40-hex commit SHA, never a mutable tag (the 2025
