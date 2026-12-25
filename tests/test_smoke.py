@@ -14181,17 +14181,17 @@ check("r113: revision edit PATCHes main and continuation, removes stale overflow
 
 
 # ---- Bilibili link resolution and inline tile placement ---------------------
-_r123_bili_urls = v3.extract_bilibili_urls(
+_r123_bili_urls = v3.extract_link_video_urls(
     "[Video](https://www.bilibiliez.com/video/BV1erCDzbEJU/en) "
     "https://www.bilibili.com/video/BV1erCDzbEJU/?p=1"
 )
 check("r123: Bilibili and Bilibiliez URL variants dedupe to a canonical video URL",
       _r123_bili_urls == ["https://www.bilibili.com/video/BV1erCDzbEJU"])
 check("r123: unrelated domains and Bilibili profile links are not treated as video media",
-      v3.extract_bilibili_urls("https://evil.example/video/BV1erCDzbEJU "
+      v3.extract_link_video_urls("https://evil.example/video/BV1erCDzbEJU "
                                "https://space.bilibili.com/75480955") == [])
 check("r123: malformed Bilibili authorities are rejected without aborting extraction",
-      v3.extract_bilibili_urls(
+      v3.extract_link_video_urls(
           "https://www.bilibili.com:notaport/video/BV1erCDzbEJU "
           "https://www.bilibili.com:65536/video/BV1erCDzbEJU") == [])
 
@@ -14214,7 +14214,7 @@ if os.path.isfile(os.path.join(ROOT, ".env.example")):
     _r124c_env = open(os.path.join(ROOT, ".env.example"), encoding="utf-8").read()
 if os.path.isfile(os.path.join(ROOT, "README.md")):
     _r124c_readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
-for _r124c_doc in ("DEVVIT_SETUP.md", "REDDIT_BILIBILI_MEDIA.md", "REPOSITORY_TRACKING.md"):
+for _r124c_doc in ("DEVVIT_SETUP.md", "REDDIT_LINK_VIDEO_MEDIA.md", "REPOSITORY_TRACKING.md"):
     _r124c_doc_path = os.path.join(ROOT, "docs", _r124c_doc)
     if os.path.isfile(_r124c_doc_path):
         _r124c_docs += open(_r124c_doc_path, encoding="utf-8").read()
@@ -14343,7 +14343,7 @@ def _r125_components(payload, start=0):
 
 _r125_body = "Intro line\n\n[Video Link](https://b23.tv/9hgc9oA)\n\n- bullet one"
 _r125_with_body = _r125_payload(_r125_body)
-_r125_inserted, _r125_outcome = v3.insert_bilibili_tile(_r125_with_body, [_r125_src], _r125_tile)
+_r125_inserted, _r125_outcome = v3.insert_link_video_tile(_r125_with_body, [_r125_src], _r125_tile)
 _r125_order = _r125_components(_r125_inserted)
 check("r125: a repaired tile lands immediately after the paragraph carrying the source link",
       _r125_outcome == "inserted"
@@ -14352,7 +14352,7 @@ check("r125: a repaired tile lands immediately after the paragraph carrying the 
       and _r125_order[3][1].startswith("-# 💬"),
       _r125_order)
 _r125_destination_only = _r125_payload("Intro line with no link in the body")
-_r125_dest_inserted, _r125_dest_outcome = v3.insert_bilibili_tile(
+_r125_dest_inserted, _r125_dest_outcome = v3.insert_link_video_tile(
     _r125_destination_only, [_r125_src], _r125_tile)
 _r125_dest_order = _r125_components(_r125_dest_inserted)
 check("r125: a link that lived only in the destination gets the tile before the stats line "
@@ -14366,11 +14366,11 @@ _r125_merge_container = _r125_merge["components"][0]
 _r125_merge_gallery = next(c for c in _r125_merge_container["components"] if c["type"] == 12)
 _r125_merge_container["components"] = ([{"type": 10, "content": f"filler {i}"} for i in range(9)]
                                        + [_r125_merge_gallery])
-_r125_merged, _r125_merge_outcome = v3.insert_bilibili_tile(
+_r125_merged, _r125_merge_outcome = v3.insert_link_video_tile(
     _r125_merge, [_r125_src], _r125_tile, merge_only=True)
 check("r125: an existing tile is never duplicated, and merge_only folds the tile into a gallery "
       "that still has room instead of over-filling the card",
-      v3.insert_bilibili_tile(_r125_inserted, [_r125_src], _r125_tile) == (None, "duplicate")
+      v3.insert_link_video_tile(_r125_inserted, [_r125_src], _r125_tile) == (None, "duplicate")
       and _r125_merge_outcome == "inserted"
       and len(_r125_merged["components"][0]["components"]) == 10
       and len(_r125_merge_gallery["items"]) == 2)
@@ -14384,7 +14384,7 @@ _r125_long_children = _r125_long["components"][0]["components"]
 _r125_anchor_at = next(i for i, c in enumerate(_r125_long_children)
                        if c["type"] == 10 and "Video Link" in c["content"])
 _r125_long_children[1:1] = [{"type": 10, "content": f"padding {i}"} for i in range(8)]
-_r125_long_placed, _r125_long_outcome = v3.insert_bilibili_tile(
+_r125_long_placed, _r125_long_outcome = v3.insert_link_video_tile(
     _r125_long, [_r125_src], _r125_tile)
 _r125_long_anchor = next(i for i, c in enumerate(_r125_long_placed["components"][0]["components"])
                          if c["type"] == 10 and "Video Link" in c["content"])
@@ -14408,7 +14408,7 @@ _r125_cap_before = v3._count_v2_components(_r125_cap["components"])
 check("r125: a message already at the 40-component cap merges the tile into a gallery with room "
       "instead of growing past what Discord accepts",
       _r125_cap_before == v3._V2_COMPONENT_CAP
-      and v3.insert_bilibili_tile(_r125_cap, [_r125_src], _r125_tile)[1] == "inserted"
+      and v3.insert_link_video_tile(_r125_cap, [_r125_src], _r125_tile)[1] == "inserted"
       and v3._count_v2_components(_r125_cap["components"]) == _r125_cap_before
       and len(_r125_cap_gallery["items"]) == 2)
 _r125_full = _r125_payload(_r125_body)
@@ -14416,12 +14416,12 @@ _r125_full["components"][0]["components"] = ([{"type": 10, "content": f"filler {
                                              + [{"type": 1, "components": [{"type": 2, "style": 5, "label": "a"}]}])
 check("r125: a card at the cap with no gallery room is left untouched (reported, never forced)",
       v3._count_v2_components(_r125_full["components"]) == v3._V2_COMPONENT_CAP
-      and v3.insert_bilibili_tile(_r125_full, [_r125_src], _r125_tile) == (None, "no_room")
+      and v3.insert_link_video_tile(_r125_full, [_r125_src], _r125_tile) == (None, "no_room")
       and len(_r125_full["components"][0]["components"]) == 38)
 _r125_spoiler = _r125_payload(_r125_body, media=[{"kind": "video", "url": "https://e/x.mp4"}])
 next(c for c in _r125_spoiler["components"][0]["components"]
      if c["type"] == 12)["items"][0]["spoiler"] = True
-_r125_spoiler_payload, _ = v3.insert_bilibili_tile(_r125_spoiler, [_r125_src],
+_r125_spoiler_payload, _ = v3.insert_link_video_tile(_r125_spoiler, [_r125_src],
                                                    _r125_tile + "&spoiler=1")
 _r125_spoiler_item = [c for c in _r125_spoiler_payload["components"][0]["components"]
                       if c["type"] == 12][-1]["items"][0]
@@ -14433,8 +14433,8 @@ _r125_resolve_calls = []
 
 async def _r125_resolve(session, sources, *, label=""):
     _r125_resolve_calls.append(list(sources))
-    return [{"kind": "video", "url": _r125_tile, "bilibili_id": "bv1x",
-             "bilibili_sources": list(sources)}]
+    return [{"kind": "video", "url": _r125_tile, "link_video_id": "bv1x",
+             "link_video_sources": list(sources)}]
 
 
 async def _r125_no_resolve(session, sources, *, label=""):
@@ -14444,10 +14444,10 @@ async def _r125_no_resolve(session, sources, *, label=""):
 
 def _r125_heal(session, sources=None, message_ids=("m1",), known_tile_urls=(), heal=True,
                resolver=None):
-    with patch.object(v3, "resolve_bilibili_video_media",
+    with patch.object(v3, "resolve_link_video_media",
                       resolver or (_r125_resolve if heal else _r125_no_resolve)), \
          patch.object(v3, "PROXY_VIDEO_HEAL", True):
-        return asyncio.run(v3.heal_bilibili_message(
+        return asyncio.run(v3.heal_link_video_message(
             session, "https://discord.test/hooks/tok", list(message_ids),
             sources if sources is not None else [_r125_src], "Sub_abc123",
             known_tile_urls=list(known_tile_urls)))
@@ -14471,8 +14471,8 @@ _r125_multi_tiles = [f"https://proxy.embedez.com/advanced.mp4?url=multi{i}" for 
 
 async def _r125_resolve_multi(session, sources, *, label=""):
     _r125_resolve_calls.append(list(sources))
-    return [{"kind": "video", "url": url, "bilibili_id": f"bv{i}",
-             "bilibili_sources": [src]}
+    return [{"kind": "video", "url": url, "link_video_id": f"bv{i}",
+             "link_video_sources": [src]}
             for i, (url, src) in enumerate(zip(_r125_multi_tiles, sources))]
 
 
@@ -14535,7 +14535,7 @@ _r125_tile_b = "https://proxy.embedez.com/advanced.mp4?url=page2tile"
 async def _r125_resolve_by_source(session, sources, *, label=""):
     _r125_resolve_calls.append(list(sources))
     return [{"kind": "video", "url": _r125_tile if _r125_src in src else _r125_tile_b,
-             "bilibili_id": f"bv{i}", "bilibili_sources": [src]}
+             "link_video_id": f"bv{i}", "link_video_sources": [src]}
             for i, src in enumerate(sources)]
 
 
@@ -14563,7 +14563,7 @@ check("r125: a link on page 6 of an eight-page long-form body is repaired on pag
       and not any(v3._payload_has_media_url(_r125_eight.pages[f"p{i}"]["components"], _r125_tile)
                   for i in range(1, 6))
       and v3._payload_has_media_url(_r125_eight.pages["p6"]["components"], _r125_tile)
-      and len(_r125_eight.gets) <= v3.BILIBILI_HEAL_MAX_PAGES)
+      and len(_r125_eight.gets) <= v3.LINK_VIDEO_HEAL_MAX_PAGES)
 _r125_miss = _R125Session(_r125_payload(_r125_body))
 check("r125: an unresolved source carries instead of editing, and reaches no Discord state",
       _r125_heal(_r125_miss, heal=False)[0] == "carry"
@@ -14615,7 +14615,7 @@ check("r125: an unreadable card is carried, not dropped and never blindly patche
 def _r125_carry(records, session, now=10_000, hours=5, heal=True, resolver=None):
     with patch.object(v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", hours), \
          patch.object(v3, "PROXY_VIDEO_HEAL", True), \
-         patch.object(v3, "resolve_bilibili_video_media",
+         patch.object(v3, "resolve_link_video_media",
                       resolver or (_r125_resolve if heal else _r125_no_resolve)), \
          patch.object(v3, "get_webhook_for_subreddit",
                       return_value="https://discord.test/hooks/tok"):
@@ -14652,9 +14652,9 @@ check("r125 carry: the five-hour window still expires a hopeless repair (no requ
 _r125_budget_calls = []
 async def _r125_counted(session, sources, *, label=""):
     _r125_budget_calls.append(list(sources))
-    return [{"kind": "video", "url": _r125_tile, "bilibili_id": "bv1x",
-             "bilibili_sources": list(sources)}]
-with patch.object(v3, "resolve_bilibili_video_media", _r125_counted), \
+    return [{"kind": "video", "url": _r125_tile, "link_video_id": "bv1x",
+             "link_video_sources": list(sources)}]
+with patch.object(v3, "resolve_link_video_media", _r125_counted), \
      patch.object(v3, "PROXY_VIDEO_HEAL", True), \
      patch.object(v3, "REDDIT_MEDIA_HEAL_CARRY_HOURS", 5), \
      patch.object(v3, "get_webhook_for_subreddit", return_value="https://discord.test/hooks/tok"):
@@ -14662,8 +14662,8 @@ with patch.object(v3, "resolve_bilibili_video_media", _r125_counted), \
         _R125Session(_r125_payload(_r125_body)),
         {f"Sub_{i}": _r125_record(message_id=f"m{i}", message_ids=[f"m{i}"]) for i in range(7)},
         [], now=10_000))
-check("r125 carry: only BILIBILI_HEAL_MAX_PER_RUN resolutions happen per run; the rest wait",
-      len(_r125_budget_calls) == v3.BILIBILI_HEAL_MAX_PER_RUN == 5 and len(_r125_many) == 2)
+check("r125 carry: only LINK_VIDEO_HEAL_MAX_PER_RUN resolutions happen per run; the rest wait",
+      len(_r125_budget_calls) == v3.LINK_VIDEO_HEAL_MAX_PER_RUN == 5 and len(_r125_many) == 2)
 _r125_idle_session = _R125Session(_r72_bad_message)
 _r125_idle = _r125_carry({
     "Sub_a": _r125_record(next_edit_at=11_000),
@@ -14682,18 +14682,18 @@ check("r125: repair records stay secret-free, and both record kinds coexist in o
 _r125_src_code = inspect.getsource(v3.resolve_post_media)
 _r125_main_code = inspect.getsource(v3.main)
 check("r125: a detected-but-unresolved Bilibili source is remembered, queued, and never reposted",
-      '"bilibili_unresolved": _bilibili_unresolved' in _r125_src_code
-      and "_bilibili_unresolved = list(_bilibili_sources)" in _r125_src_code
-      and 'if data.get("bilibili_unresolved")' in _r125_main_code
-      and "bilibili_heal_queue.append(" in _r125_main_code
-      and _r125_main_code.count("heal_bilibili_message(") == 1
-      and "BILIBILI_HEAL_MAX_PER_RUN" in _r125_main_code
-      and v3.BILIBILI_HEAL_MAX_PER_RUN == 5)
+      '"link_video_unresolved": _link_video_unresolved' in _r125_src_code
+      and "_link_video_unresolved = list(_link_video_sources)" in _r125_src_code
+      and 'if data.get("link_video_unresolved")' in _r125_main_code
+      and "link_video_heal_queue.append(" in _r125_main_code
+      and _r125_main_code.count("heal_link_video_message(") == 1
+      and "LINK_VIDEO_HEAL_MAX_PER_RUN" in _r125_main_code
+      and v3.LINK_VIDEO_HEAL_MAX_PER_RUN == 5)
 check("r125: the repair is off with PROXY_VIDEO_HEAL=0 and its carry key cannot collide with "
       "a Reddit repair for the same card",
-      'data.get("bilibili_unresolved") and PROXY_VIDEO_HEAL' in _r125_main_code
-      and 'f"bilibili:{_label}"' in _r125_main_code
-      and _r125_main_code.count('f"bilibili:{_label}"') == 2
+      'data.get("link_video_unresolved") and PROXY_VIDEO_HEAL' in _r125_main_code
+      and 'f"link_video:{_label}"' in _r125_main_code
+      and _r125_main_code.count('f"link_video:{_label}"') == 2
       and v3._reddit_heal_record_is_sane(_r125_record()))
 
 class _R123Response:
@@ -14720,7 +14720,7 @@ async def _r123_candidate(session, url, **kwargs):
             "has_video": True, "has_audio": True, "quality_hint": None,
             "label": kwargs.get("label")}
 with patch.object(v3, "video_candidate", _r123_candidate):
-    _r123_media = asyncio.run(v3.resolve_bilibili_video_media(
+    _r123_media = asyncio.run(v3.resolve_link_video_media(
         _r123_session, ["https://www.bilibili.com/video/BV1erCDzbEJU",
                         "https://www.bilibiliez.com/video/BV1erCDzbEJU/en"],
         label="r123"))
@@ -14738,8 +14738,8 @@ check("r123: EmbedEZ API resolves one MP4 candidate for repeated Bilibili aliase
       and "bypassCors=true" in _r123_nested.query)
 
 _r123_tile = {"kind": "video", "url": "https://proxy.embedez.com/advanced.mp4?example=1",
-              "bilibili_id": "bv1ercdzbeju",
-              "bilibili_sources": ["https://b23.tv/CwFphNe"]}
+              "link_video_id": "bv1ercdzbeju",
+              "link_video_sources": ["https://b23.tv/CwFphNe"]}
 _r123_body = "Intro\n\n[Video Link](https://b23.tv/CwFphNe)\n\n- Original bullet"
 _r123_payload = v3.build_v3_payload("Sub", {
     "title": "Bilibili inline test", "author": "author", "crosspost": None,
@@ -14782,14 +14782,14 @@ async def _r123_redirect_candidate(session, url, **kwargs):
     return {"url": url, "size": 123456, "width": 1280, "height": 720,
             "has_video": True, "has_audio": True, "quality_hint": None}
 with patch.object(v3, "video_candidate", _r123_redirect_candidate):
-    _r123_redirect_media = asyncio.run(v3.resolve_bilibili_video_media(
+    _r123_redirect_media = asyncio.run(v3.resolve_link_video_media(
         _r123_redirect_session, ["https://b23.tv/CwFphNe",
                                  "https://www.bilibili.com/video/BV1erCDzbEJU"],
         label="r123 redirect"))
 check("r123: short b23.tv redirect and direct BV URL dedupe to one EmbedEZ request/tile",
       len(_r123_redirect_session.calls) == 2
       and len(_r123_redirect_probes) == 1 and len(_r123_redirect_media) == 1
-      and _r123_redirect_media[0]["bilibili_id"] == "bv1ercdzbeju")
+      and _r123_redirect_media[0]["link_video_id"] == "bv1ercdzbeju")
 
 _r123_long_body = ("context line\n\n" * 330) + _r123_body
 _r123_long_data = {"title": "Long Bilibili post", "author": "author", "crosspost": None,
@@ -14815,6 +14815,249 @@ check("r123: a Bilibili link on a continuation page keeps its source text and in
       and _r123_long_order.index("VIDEO") < next(
           i for i, item in enumerate(_r123_long_order) if "- Original bullet" in item)
       and all("\u2063" not in item for item in _r123_long_order if isinstance(item, str)))
+
+# ---------------------------------------------------------------------------
+# ■ ROUND 130 (2026-12-25) — STREAMABLE LINK VIDEOS
+# A Streamable link post used to reach Discord as a static screenshot plus a
+# spoiler-hidden link. Live runner probe (2026-12-25, code or2q8i): the raw CDN
+# file is 403 without a CloudFront signature, every file URL the API returns is
+# signed for 72 h, and api-f.streamable.com/api/v1/videos/<code>/mp4 re-signs on
+# every call and serves video/mp4 with Range support — so that route is the only
+# durable tile URL. Everything below runs offline.
+_r130_ok = v3._streamable_url_identity("https://streamable.com/or2q8i")
+_r130_alias_ids = {
+    v3._streamable_url_identity(u)[0] for u in (
+        "https://streamable.com/or2q8i",
+        "https://www.streamable.com/or2q8i/",
+        "https://streamable.com/o/or2q8i",
+        "https://streamable.com/e/or2q8i",
+        "https://streamable.com/s/or2q8i",
+        "https://streamable.com/or2q8i?src=player-page-share",
+        "https://streamable.com/or2q8i#t=1",
+    )}
+_r130_rejected = [
+    v3._streamable_url_identity(u)[0] for u in (
+        "http://streamable.com/or2q8i",
+        "https://streamable.com.evil.test/or2q8i",
+        "https://or2q8i.streamable.com/",
+        "https://user:pw@streamable.com/or2q8i",
+        "https://streamable.com:8443/or2q8i",
+        "https://streamable.com/",
+        "https://streamable.com/ab",
+        "https://cdn-cf-east.streamable.com/video/mp4/or2q8i.mp4",
+    )]
+check("r130: every Streamable player/share alias collapses to one shortcode, and off-host or short paths are refused",
+      _r130_ok[0] == "or2q8i" and _r130_ok[1] == "https://streamable.com/or2q8i"
+      and _r130_alias_ids == {"or2q8i"} and not any(_r130_rejected))
+
+check("r130: Bilibili and Streamable links are detected in one pass, in body order, with aliases deduped",
+      v3.extract_link_video_urls(
+          "body https://b23.tv/CwFphNe and https://streamable.com/o/or2q8i",
+          "destination https://streamable.com/or2q8i?src=share and "
+          "https://www.bilibili.com/video/BV1erCDzbEJU")
+      == ["https://b23.tv/CwFphNe", "https://streamable.com/or2q8i",
+          "https://www.bilibili.com/video/BV1erCDzbEJU"])
+
+class _R130Session:
+    """Records any direct request; the Streamable path must make none itself."""
+    def __init__(self): self.calls = []
+    def get(self, url, **kwargs):
+        self.calls.append(url)
+        return None
+
+_r130_probes = []
+async def _r130_candidate(session, url, **kwargs):
+    _r130_probes.append(url)
+    return {"url": url, "size": 28_774_563, "width": 768, "height": 480,
+            "has_video": True, "has_audio": True, "quality_hint": None,
+            "label": kwargs.get("label")}
+
+_r130_session = _R130Session()
+with patch.object(v3, "video_candidate", _r130_candidate):
+    _r130_media = asyncio.run(v3.resolve_link_video_media(
+        _r130_session, ["https://streamable.com/o/or2q8i",
+                        "https://streamable.com/or2q8i?src=share"], label="r130"))
+check("r130: a Streamable link resolves to ONE tile on the keyless mint route, aliases cost one probe",
+      len(_r130_media) == 1 and _r130_media[0]["kind"] == "video"
+      and _r130_media[0]["link_video_provider"] == "streamable"
+      and _r130_media[0]["link_video_id"] == "or2q8i"
+      and _r130_media[0]["url"] == "https://api-f.streamable.com/api/v1/videos/or2q8i/mp4"
+      and _r130_media[0]["link_video_sources"][0] == "https://streamable.com/o/or2q8i"
+      and "https://streamable.com/or2q8i" in _r130_media[0]["link_video_sources"]
+      and _r130_probes == ["https://api-f.streamable.com/api/v1/videos/or2q8i/mp4"]
+      and not _r130_session.calls)
+
+async def _r130_dead_candidate(session, url, **kwargs):
+    return None
+with patch.object(v3, "video_candidate", _r130_dead_candidate):
+    _r130_dead_media = asyncio.run(v3.resolve_link_video_media(
+        _R130Session(), ["https://streamable.com/zzzzzzzz"], label="r130 dead"))
+check("r130: a deleted or still-processing Streamable code yields no tile, so the card keeps its link",
+      _r130_dead_media == [])
+
+# Round 130 audit: link-video identities are scoped per provider. A Streamable
+# shortcode that happens to spell a lowercased Bilibili BV id is a DIFFERENT
+# video, and a single shared identity set would silently drop the second tile.
+class _R130CollideSession(_R123Session):
+    def get(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        return _R123Response(url, data={
+            "success": True, "data": {"key": "search_6b2460d9be1756b87dd6d8d0",
+                                      "site": "bilibili",
+                                      "originalUrl": "https://www.bilibili.com/video/BV1qa2ws3ED"}})
+
+_r130_collide_session = _R130CollideSession()
+_r130_collide_probes = []
+async def _r130_collide_candidate(session, url, **kwargs):
+    _r130_collide_probes.append(url)
+    return {"url": url, "size": 1_048_576, "width": 640, "height": 360,
+            "has_video": True, "has_audio": True, "quality_hint": None}
+with patch.object(v3, "video_candidate", _r130_collide_candidate):
+    _r130_collide = asyncio.run(v3.resolve_link_video_media(
+        _r130_collide_session,
+        ["https://streamable.com/bv1qa2ws3ed",
+         "https://www.bilibili.com/video/BV1qa2ws3ED"], label="r130 collide"))
+check("r130: identities are per provider — a Streamable code spelling a BV id still yields both tiles",
+      len(_r130_collide) == 2
+      and [item["link_video_provider"] for item in _r130_collide] == ["streamable", "bilibili"]
+      and all(item["link_video_id"] == "bv1qa2ws3ed" for item in _r130_collide)
+      and len(_r130_collide_session.calls) == 1
+      and len(_r130_collide_probes) == 2)
+
+check("r130: a Streamable card is attributed to streamable, a Bilibili card keeps the EmbedEZ label",
+      v3._link_video_provider_label([{"link_video_provider": "streamable"}]) == "streamable"
+      and v3._link_video_provider_label([{"link_video_provider": "bilibili"}]) == "embedez"
+      and v3._link_video_provider_label([{"link_video_provider": "bilibili"},
+                                         {"link_video_provider": "streamable"}]) == "embedez"
+      and v3._link_video_provider_label([{"link_video_provider": "streamable"},
+                                         {"link_video_provider": "bilibili"}]) == "streamable"
+      and v3._link_video_provider_label([]) == "embedez")
+
+check("r130: Streamable's signed CDN files can never be card media, while the mint route is durable",
+      v3.media_url_is_durable("https://api-f.streamable.com/api/v1/videos/or2q8i/mp4")
+      and not v3.media_url_is_durable(
+          "https://cdn-cf-east.streamable.com/video/mp4/or2q8i.mp4")
+      and not v3.media_url_is_durable(
+          "https://cdn-cf-east.streamable.com/video/mp4/or2q8i.mp4?Expires=1798413006910&Signature=x")
+      # The host list only names the CDNs that were probed; the query-key policy
+      # is what makes ANY signed file unusable, so an unlisted Streamable CDN
+      # host cannot slip a 72 h URL onto a card either.
+      and not v3.media_url_is_durable(
+          "https://cdn-cf-east.streamable.com/video/mp4/or2q8i.mp4?Key-Pair-Id=K1&Signature=x")
+      and not v3.media_url_is_durable(
+          "https://cdn-cf-west.streamable.com/video/mp4/or2q8i.mp4?Expires=1&Signature=x")
+      and not v3.media_url_is_durable(
+          "https://cdn-b-west.streamable.com/video/mp4/or2q8i.mp4?Policy=p&Signature=s")
+      and v3._provider_for_url(
+          "https://api-f.streamable.com/api/v1/videos/or2q8i/mp4") == "streamable")
+
+_r130_tile = {"kind": "video",
+              "url": "https://api-f.streamable.com/api/v1/videos/or2q8i/mp4",
+              "link_video_provider": "streamable", "link_video_id": "or2q8i",
+              "link_video_sources": ["https://streamable.com/or2q8i"]}
+_r130_body = "Watch this\n\n[Source](https://streamable.com/or2q8i)\n\n- bullet stays"
+_r130_payload = v3.build_v3_payload("Sub", {
+    "title": "Streamable inline test", "author": "author", "crosspost": None,
+    "youtube_url": None, "body": _r130_body, "media": [_r130_tile],
+    "stats": None, "spoiler": False,
+}, "https://www.reddit.com/r/Sub/comments/post/", 1797526823)
+_r130_order = []
+for _container in _r130_payload["components"]:
+    for _child in _container.get("components", []):
+        if _child.get("type") == 10:
+            _r130_order.append(_child.get("content", ""))
+        elif _child.get("type") == 12:
+            _r130_order.append("VIDEO")
+_r130_source_idx = next(
+    (i for i, item in enumerate(_r130_order) if "[Source](https://streamable.com/or2q8i)" in item),
+    None)
+check("r130: a Streamable tile renders inline right after the paragraph that carries its link, prose intact",
+      _r130_source_idx is not None and "VIDEO" in _r130_order
+      and _r130_order.index("VIDEO") == _r130_source_idx + 1
+      and any("- bullet stays" in item for item in _r130_order)
+      and _r130_order.index("VIDEO") < next(
+          i for i, item in enumerate(_r130_order) if "- bullet stays" in item))
+
+_r130_heal_payload = {"components": [{"type": 17, "components": [
+    {"type": 10, "content": "### Title"},
+    {"type": 10, "content": "https://streamable.com/o/or2q8i"},
+    {"type": 10, "content": "-# stats"},
+]}]}
+_r130_healed, _r130_heal_outcome = v3.insert_link_video_tile(
+    _r130_heal_payload, ["https://streamable.com/or2q8i"], _r130_tile["url"])
+_r130_heal_children = (_r130_healed or {}).get("components", [{}])[0].get("components", [])
+check("r130: a missed Streamable tile is repaired after the paragraph that carries its link, nothing else rewritten",
+      _r130_heal_outcome == "inserted"
+      and [c.get("type") for c in _r130_heal_children] == [10, 10, 12, 10]
+      and _r130_heal_children[1]["content"] == "https://streamable.com/o/or2q8i"
+      and _r130_heal_children[2]["items"][0]["media"]["url"] == _r130_tile["url"]
+      and "webhook" not in json.dumps(_r130_healed).lower())
+
+_r130_record = {"kind": "link_video", "subreddit": "Sub", "message_id": "m1",
+                "message_ids": ["m1"],
+                "queued_urls": ["https://streamable.com/or2q8i"],
+                "first_seen": 1, "last_checked": 1, "runs": 0}
+check("r130: a Streamable carry record is sane, and a round-125 'bilibili' record still loads after the rename",
+      v3._reddit_heal_record_is_sane(_r130_record)
+      and v3._reddit_heal_record_is_sane(dict(_r130_record, kind="bilibili"))
+      and not v3._reddit_heal_record_is_sane(dict(_r130_record, queued_urls=[])))
+
+# no stale names anywhere the rename touched (CHANGELOG keeps its dated record)
+# Assembled from fragments: this guard must not match its own source text.
+_r130_stale = tuple("_".join(parts) for parts in (
+    ("heal", "bilibili"), ("bilibili", "unresolved"),
+    ("BILIBILI", "HEAL", "MAX_PER_RUN"), ("BILIBILI", "HEAL", "MAX_PAGES"),
+    ("BILIBILI", "TOTAL_BUDGET_SECONDS"),
+    ("insert", "bilibili", "tile"), ("heal", "bilibili", "message")))
+_r130_scan = []
+_r130_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+for _r130_dir in ("testing area", "tests", ".github/scripts", "docs"):
+    _r130_path = os.path.join(_r130_root, _r130_dir)
+    if not os.path.isdir(_r130_path):
+        continue
+    for _r130_name in sorted(os.listdir(_r130_path)):
+        if not _r130_name.endswith((".py", ".md")) or _r130_name == "CHANGELOG.md":
+            continue
+        _r130_file = os.path.join(_r130_path, _r130_name)
+        try:
+            with open(_r130_file, encoding="utf-8") as _r130_fh:
+                _r130_text = _r130_fh.read()
+        except OSError:
+            continue
+        _r130_scan.extend(
+            (os.path.join(_r130_dir, _r130_name), _token)
+            for _token in _r130_stale if _token in _r130_text)
+check("r130: no stale Bilibili-only name survives in code, tests, the summary renderer or the docs",
+      _r130_scan == []
+      and "heal_link_video_queued" in open(os.path.join(
+          _r130_root, ".github", "scripts", "render_reddit_summary.py"),
+          encoding="utf-8").read()
+      if os.path.exists(os.path.join(_r130_root, ".github", "scripts",
+                                     "render_reddit_summary.py")) else True)
+
+_r130_devvit_pkg = os.path.join(_r130_root, "devvit", "gaming-express", "package.json")
+_r130_devvit_lock = os.path.join(_r130_root, "devvit", "gaming-express", "package-lock.json")
+_r130_pins_ok = True
+if os.path.exists(_r130_devvit_pkg) and os.path.exists(_r130_devvit_lock):
+    _r130_pkg = json.load(open(_r130_devvit_pkg, encoding="utf-8"))
+    _r130_lock = json.load(open(_r130_devvit_lock, encoding="utf-8"))["packages"]
+    _r130_cli = _r130_pkg["devDependencies"]["devvit"]
+    _r130_pins_ok = (
+        _r130_cli == _r130_pkg["devDependencies"]["@devvit/web"]
+        and (_r130_lock.get("node_modules/devvit") or {}).get("version") == _r130_cli
+        and (_r130_lock.get("node_modules/@devvit/web") or {}).get("version") == _r130_cli
+        and (_r130_lock.get("node_modules/@devvit/cli") or {}).get("version") == _r130_cli
+        and "dependencies" not in _r130_pkg)
+check("r130: the Devvit CLI and web SDK never drift apart and always match the lockfile",
+      _r130_pins_ok)
+
+_r130_guide = os.path.join(_r130_root, "docs", "REDDIT_LINK_VIDEO_MEDIA.md")
+check("r130: the link-video guide documents both providers' routes and evidence",
+      (not os.path.exists(_r130_guide))
+      or ("api-f.streamable.com/api/v1/videos" in open(_r130_guide, encoding="utf-8").read()
+          and "EmbedEZ" in open(_r130_guide, encoding="utf-8").read()
+          and "403" in open(_r130_guide, encoding="utf-8").read()))
+
 
 if failures:
     print(f"SMOKE TEST FAILURES ({len(failures)}): {failures}")

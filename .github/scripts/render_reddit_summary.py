@@ -305,19 +305,19 @@ heal = (data.get("heal_queued", 0), data.get("heal_edit_performed", 0),
 carry = tuple(data.get(k, 0) for k in (
     "heal_carry_checked", "heal_carry_resolved", "heal_carry_patch_accepted",
     "heal_carry_pending", "heal_carry_expired", "heal_carry_dropped"))
-# Bilibili tile repair: its own counters, printed only when it did something, so
-# an ordinary run's summary line stays byte-identical.
-bili = tuple(data.get(k, 0) for k in (
-    "heal_bilibili_queued", "heal_bilibili_patched", "heal_bilibili_resolved",
-    "heal_bilibili_carry_pending"))
-if any(heal) or any(carry) or any(bili):
+# Link-video (Bilibili / Streamable) tile repair: its own counters, printed only
+# when it did something, so an ordinary run's summary line stays byte-identical.
+link_video = tuple(data.get(k, 0) for k in (
+    "heal_link_video_queued", "heal_link_video_patched", "heal_link_video_resolved",
+    "heal_link_video_carry_pending"))
+if any(heal) or any(carry) or any(link_video):
     print(f"- Heal: queued={heal[0]}, patch_accepted={heal[1] + carry[2]}, "
           f"resolved_before_patch={heal[2]}; carry={carry[0]} checked/"
           f"{carry[1]} resolved/{carry[2]} PATCH/{carry[3]} pending/"
           f"{carry[4]} expired/{carry[5]} dropped")
-    if any(bili):
-        print(f"  - Bilibili tile repair: queued={bili[0]}, PATCH={bili[1]}, "
-              f"resolved={bili[2]}, still pending={bili[3]}")
+    if any(link_video):
+        print(f"  - Link-video tile repair: queued={link_video[0]}, PATCH={link_video[1]}, "
+              f"resolved={link_video[2]}, still pending={link_video[3]}")
     print("  - A Discord PATCH response does not confirm client playback; carry GETs observe later metadata.")
 elif data.get("delivered"):
     print("- Heal: queued=0, patch_accepted=0, resolved_before_patch=0, "

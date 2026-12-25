@@ -427,19 +427,20 @@ REDDIT_MEDIA_HEAL_CARRY_FILE = "reddit_media_heal_carry.json"
 REDDIT_MEDIA_HEAL_CARRY_MAX_PER_RUN = 20
 REDDIT_MEDIA_HEAL_CARRY_MAX_RECORDS = 100
 REDDIT_MEDIA_HEAL_CARRY_BACKOFF_MINUTES = (20, 40, 60)
-# A Bilibili tile that could not be resolved at delivery time (EmbedEZ outage,
-# no key issued for that video, a probe timeout) leaves a correct card with the
-# original link and no video. The same bounded repair path adds the tile to the
+# A link video (Bilibili or Streamable) that could not be resolved at delivery
+# time (provider outage, no key issued for that video, a probe timeout, a
+# deleted Streamable code) leaves a correct card with the original link and no
+# video. The same bounded repair path adds the tile to the
 # SAME message once a later attempt resolves it — it never reposts and never
 # rewrites anything else on the card. Resolution attempts are the expensive
 # part, so a run only re-tries this many of them.
-BILIBILI_HEAL_MAX_PER_RUN = 5
-BILIBILI_HEAL_RETRY_DELAY = 2.0
+LINK_VIDEO_HEAL_MAX_PER_RUN = 5
+LINK_VIDEO_HEAL_RETRY_DELAY = 2.0
 # A card's body is paginated at ~3 800 characters, so a long-form post really has
 # up to ~11 messages (a live one renders 8). The repair has to look at the page
 # that carries the link — reading only the first few would drop a page-6 tile
 # onto the last page it could read. Bounded, and only paid on an actual repair.
-BILIBILI_HEAL_MAX_PAGES = 12
+LINK_VIDEO_HEAL_MAX_PAGES = 12
 
 # ---------------------------------------------------------------------------
 # ■ ROUND 64 (Pristine Listing Protocol, 2026-10-05) — UPDATE 2026-10-21
@@ -852,13 +853,14 @@ def _init_run_stats():
         "heal_carry_resolved": 0,
         "heal_carry_expired": 0,
         "heal_carry_dropped": 0,
-        # Bilibili tile repair (separate from the Reddit proxy-video ladder:
+        # Link-video tile repair (Bilibili / Streamable; separate from the
+        # Reddit proxy-video ladder:
         # there is no Discord "unresolved" evidence to read — the tile was
         # simply never resolved, so a later resolution is the repair).
-        "heal_bilibili_queued": 0,
-        "heal_bilibili_patched": 0,
-        "heal_bilibili_resolved": 0,
-        "heal_bilibili_carry_pending": 0,
+        "heal_link_video_queued": 0,
+        "heal_link_video_patched": 0,
+        "heal_link_video_resolved": 0,
+        "heal_link_video_carry_pending": 0,
         # Redlib instance reachability telemetry (REDLIB-REACH)
         "redlib_reach": None,
         "redlib_reach_answered": None,
@@ -1593,16 +1595,27 @@ REDDIT_VIDEO_LINE_URL_RE = re.compile(
     r"^https?://(?:(?:[\w-]+\.)?reddit\.com/link/[a-z0-9]+/video/([A-Za-z0-9]{5,20})(?:/player)?/?|v\.redd\.it/([A-Za-z0-9]{5,20})(?:/[^?\s]*)?)(?:\?[^\s]*)?$",
     re.IGNORECASE,
 )
-BILIBILI_URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
+LINK_VIDEO_URL_RE = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 BILIBILI_BVID_RE = re.compile(r"/(?:video/)?(BV[0-9A-Za-z]{8,16})(?:/|$)", re.IGNORECASE)
 BILIBILI_SEARCH_ENDPOINT = "https://embedez.com/api/v1/providers/search"
 BILIBILI_VIDEO_REDIRECT = "https://embedez.com/api/v2/redirect/{key}.mp4"
-BILIBILI_VIDEO_TIMEOUT_SECONDS = 12.0
-BILIBILI_TOTAL_BUDGET_SECONDS = 30.0
-BILIBILI_VIDEO_LINK_LIMIT = 10
+LINK_VIDEO_TIMEOUT_SECONDS = 12.0
+LINK_VIDEO_TOTAL_BUDGET_SECONDS = 30.0
+LINK_VIDEO_LINK_LIMIT = 10
 _BILIBILI_HOSTS = frozenset({"b23.tv", "bilibili.com", "www.bilibili.com",
                              "m.bilibili.com", "bilibiliez.com",
                              "www.bilibiliez.com"})
+# Round 130: Streamable link posts. Streamable's published read-only API is
+# keyless, but every file URL it hands out is a CloudFront signature that lives
+# 72 h, so a signed URL can never be a card tile (media_url_is_durable refuses
+# them). The stable path its own player publishes as og:video:secure_url mints a
+# fresh signature on every request — probed live 2026-12-25: three consecutive
+# calls, 302 each, 72 h of life each, followed by video/mp4 with Range support;
+# the raw CDN file without a signature answers 403.
+STREAMABLE_PATH_CODE_RE = re.compile(r"^/(?:(?:o|e|s)/)?([A-Za-z0-9]{4,16})/?$")
+STREAMABLE_MINT = "https://api-f.streamable.com/api/v1/videos/{code}/mp4"
+_STREAMABLE_HOSTS = frozenset({"streamable.com", "www.streamable.com",
+                               "m.streamable.com"})
 REDGIFS_RE = re.compile(r"https?://(?:www\.)?redgifs\.com/(?:watch|gallery|redeyes?)/([A-Za-z0-9]+)")
 
 BROWSER_HEADERS = {
@@ -4124,18 +4137,19 @@ def _inline_video_token(idx: int) -> str:
     return f"{_INLINE_IMG_TOKEN_CH}VID{idx}{_INLINE_IMG_TOKEN_CH}"
 
 
-def _mark_inline_bilibili_videos(body: str, video_media: list) -> str:
+def _mark_inline_link_videos(body: str, video_media: list) -> str:
     """Insert hidden position markers after the first body reference to each
-    resolved Bilibili video. The original Markdown/body remains unchanged.
+    resolved link video (Bilibili or Streamable). The original Markdown/body
+    remains unchanged.
     """
     if not body or not video_media:
         return body or ""
     identities: dict[str, int] = {}
     for idx, item in enumerate(video_media):
-        if not isinstance(item, dict) or not item.get("bilibili_id"):
+        if not isinstance(item, dict) or not item.get("link_video_id"):
             continue
-        for source in item.get("bilibili_sources") or []:
-            identity, _canonical = _bilibili_url_identity(source)
+        for source in item.get("link_video_sources") or []:
+            _provider, identity, _canonical = _link_video_url_identity(source)
             if identity:
                 identities.setdefault(identity, idx)
     if not identities:
@@ -4145,8 +4159,8 @@ def _mark_inline_bilibili_videos(body: str, video_media: list) -> str:
     for line in body.splitlines():
         out.append(line)
         tokens = []
-        for match in BILIBILI_URL_RE.finditer(html_lib.unescape(line)):
-            identity, _canonical = _bilibili_url_identity(match.group(0))
+        for match in LINK_VIDEO_URL_RE.finditer(html_lib.unescape(line)):
+            _provider, identity, _canonical = _link_video_url_identity(match.group(0))
             idx = identities.get(identity or "")
             if idx is not None and idx not in used:
                 used.add(idx)
@@ -6160,20 +6174,62 @@ def _bilibili_url_identity(url: str | None) -> tuple[str | None, str | None]:
     return None, None
 
 
-def extract_bilibili_urls(*sources: str | None) -> list[str]:
-    """Extract unique supported Bilibili video links in first-seen order."""
+def _streamable_url_identity(url: str | None) -> tuple[str | None, str | None]:
+    """Return (dedup identity, canonical page URL) for supported Streamable URLs.
+
+    ``streamable.com/<code>``, the ``/o/``, ``/e/`` and ``/s/`` player forms and
+    share links carrying ``?src=`` all collapse to one shortcode. Anything off
+    the allowlist, with credentials, or on a non-443 port is rejected.
+    """
+    raw = html_lib.unescape(str(url or "").strip()).rstrip(".,;!?}")
+    if raw.endswith(")") and raw.count("(") < raw.count(")"):
+        raw = raw[:-1]
+    try:
+        parsed = urlparse(raw)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except (TypeError, ValueError):
+        return None, None
+    if parsed.scheme.lower() != "https" or host not in _STREAMABLE_HOSTS:
+        return None, None
+    if parsed.username or parsed.password or port not in (None, 443):
+        return None, None
+    match = STREAMABLE_PATH_CODE_RE.match(parsed.path or "")
+    if not match:
+        return None, None
+    code = match.group(1)
+    return code.lower(), f"https://streamable.com/{code}"
+
+
+def _link_video_url_identity(url: str | None) -> tuple[str | None, str | None, str | None]:
+    """(provider, dedup identity, canonical URL) for any supported link video."""
+    code, canonical = _streamable_url_identity(url)
+    if code:
+        return "streamable", code, canonical
+    bvid, canonical = _bilibili_url_identity(url)
+    if bvid:
+        return "bilibili", bvid, canonical
+    return None, None, None
+
+
+def extract_link_video_urls(*sources: str | None) -> list[str]:
+    """Extract unique supported link-video URLs in first-seen order.
+
+    Covers both providers; aliases collapse to one canonical page URL per
+    identity (Bilibili BV id or Streamable shortcode).
+    """
     out = []
     seen = set()
     for source in sources:
-        for match in BILIBILI_URL_RE.finditer(html_lib.unescape(str(source or ""))):
+        for match in LINK_VIDEO_URL_RE.finditer(html_lib.unescape(str(source or ""))):
             raw = match.group(0).rstrip(".,;!?}")
             if raw.endswith(")") and raw.count("(") < raw.count(")"):
                 raw = raw[:-1]
-            identity, canonical = _bilibili_url_identity(raw)
-            if identity and identity not in seen:
-                seen.add(identity)
+            provider, identity, canonical = _link_video_url_identity(raw)
+            if provider and identity and (provider, identity) not in seen:
+                seen.add((provider, identity))
                 out.append(canonical or raw)
-                if len(out) >= BILIBILI_VIDEO_LINK_LIMIT:
+                if len(out) >= LINK_VIDEO_LINK_LIMIT:
                     return out
     return out
 
@@ -6212,98 +6268,207 @@ async def _resolve_b23_video_url(session, url: str, label: str = "") -> str | No
     return None
 
 
-async def resolve_bilibili_video_media(session, sources: list[str], *,
-                                       label: str = "") -> list[dict]:
-    """Resolve Bilibili links through EmbedEZ's observed keyless provider API.
+async def _resolve_bilibili_link_video(session, input_url: str, *,
+                                       label: str = "",
+                                       deadline: float,
+                                       resolved_ids=None) -> dict | None:
+    """Resolve ONE Bilibili link through EmbedEZ's observed keyless provider API.
 
-    API and redirect details are validated before constructing a Discord media
-    tile; each MP4 is range-probed by the shared video validator. Failures are
-    soft and leave the original Reddit body links intact.
+    The b23 redirect is followed inside the allowlist, the provider response is
+    validated before an MP4 proxy URL is built, and that MP4 is range-probed by
+    the shared video validator. Nothing here raises: a miss returns None and
+    leaves the source link as authored. ``resolved_ids`` carries the
+    ``(provider, identity)`` pairs this pass already resolved, so a short b23
+    link whose redirect lands on one of them costs no second provider lookup.
     """
-    resolved = []
-    seen = set()
     tag = label or "bilibili"
-    deadline = time.monotonic() + BILIBILI_TOTAL_BUDGET_SECONDS
-    for input_url in (sources or [])[:BILIBILI_VIDEO_LINK_LIMIT]:
+    identity, search_url = _bilibili_url_identity(input_url)
+    if not identity or not search_url:
+        return None
+    if search_url.startswith("https://b23.tv/"):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            logging.info("[%s] Bilibili resolution budget exhausted; remaining links stay as text.", tag)
-            break
-        identity, search_url = _bilibili_url_identity(input_url)
-        if not identity or not search_url:
-            continue
-        if search_url.startswith("https://b23.tv/"):
-            try:
-                redirected = await asyncio.wait_for(
-                    _resolve_b23_video_url(session, search_url, tag),
-                    timeout=min(6.0, max(1.0, remaining)))
-            except asyncio.TimeoutError:
-                redirected = None
-                logging.info("[%s] Bilibili short-link lookup timed out; using the short URL fallback.", tag)
-            if redirected:
-                _redirect_identity, _canonical = _bilibili_url_identity(redirected)
-                if _redirect_identity:
-                    identity, search_url = _redirect_identity, _canonical or redirected
-        if identity in seen:
-            continue
-        seen.add(identity)
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            logging.info("[%s] Bilibili resolution budget exhausted; remaining links stay as text.", tag)
-            break
+            logging.info("[%s] Bilibili resolution budget exhausted; the short link stays as text.", tag)
+            return None
         try:
-            async with session.get(
-                    BILIBILI_SEARCH_ENDPOINT, params={"url": search_url},
-                    headers={"User-Agent": "Discordbot/2.0"},
-                    timeout=aiohttp.ClientTimeout(
-                        total=min(BILIBILI_VIDEO_TIMEOUT_SECONDS, max(1.0, remaining / 2)))) as resp:
-                if resp.status != 200:
-                    logging.info("[%s] EmbedEZ Bilibili lookup HTTP %s.", tag, resp.status)
-                    continue
-                data = await resp.json(content_type=None)
-            details = data.get("data") if isinstance(data, dict) else None
-            key = str((details or {}).get("key") or "")
-            if (not isinstance(details, dict) or data.get("success") is not True
-                    or str(details.get("site") or "").lower() != "bilibili"
-                    or not re.fullmatch(r"search_[A-Za-z0-9_-]{8,96}", key)):
-                logging.info("[%s] EmbedEZ returned no valid Bilibili media key.", tag)
-                continue
-            redirect = (BILIBILI_VIDEO_REDIRECT.format(key=key)
-                        + "?path=content.media.0.source&bypassCors=true")
-            advanced = "https://proxy.embedez.com/advanced.mp4?" + urlencode({
-                "url": redirect,
-                "headers": json.dumps({"Referer": "https://www.bilibili.com/"},
-                                      separators=(",", ":")),
-            })
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                logging.info("[%s] Bilibili resolution budget exhausted before MP4 validation.", tag)
-                break
-            facts = await video_candidate(
-                session, advanced,
-                timeout=min(VIDEO_CANDIDATE_TIMEOUT_SECONDS,
-                            BILIBILI_VIDEO_TIMEOUT_SECONDS, remaining),
-                label=f"{tag} EmbedEZ")
-            if not facts:
-                continue
-            bvid = BILIBILI_BVID_RE.search(urlparse(search_url).path or "")
-            source_urls = [input_url]
-            if bvid:
-                canonical = f"https://www.bilibili.com/video/{bvid.group(1)}"
-                if canonical not in source_urls:
-                    source_urls.append(canonical)
-            resolved.append({
-                "kind": "video", "url": facts["url"],
-                "bilibili_id": identity, "bilibili_sources": source_urls,
-            })
-            logging.info("[%s] Bilibili video validated via EmbedEZ (%s).",
-                         tag, _video_evidence(facts))
+            redirected = await asyncio.wait_for(
+                _resolve_b23_video_url(session, search_url, tag),
+                timeout=min(6.0, max(1.0, remaining)))
+        except asyncio.TimeoutError:
+            redirected = None
+            logging.info("[%s] Bilibili short-link lookup timed out; using the short URL fallback.", tag)
+        if redirected:
+            _redirect_identity, _canonical = _bilibili_url_identity(redirected)
+            if _redirect_identity:
+                identity, search_url = _redirect_identity, _canonical or redirected
+    if resolved_ids is not None and ("bilibili", identity) in resolved_ids:
+        logging.info("[%s] Bilibili short link resolves to a video this run already "
+                     "tiled; no second lookup.", tag)
+        return None
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        logging.info("[%s] Bilibili resolution budget exhausted; the link stays as text.", tag)
+        return None
+    try:
+        async with session.get(
+                BILIBILI_SEARCH_ENDPOINT, params={"url": search_url},
+                headers={"User-Agent": "Discordbot/2.0"},
+                timeout=aiohttp.ClientTimeout(
+                    total=min(LINK_VIDEO_TIMEOUT_SECONDS, max(1.0, remaining / 2)))) as resp:
+            if resp.status != 200:
+                logging.info("[%s] EmbedEZ Bilibili lookup HTTP %s.", tag, resp.status)
+                return None
+            data = await resp.json(content_type=None)
+        details = data.get("data") if isinstance(data, dict) else None
+        key = str((details or {}).get("key") or "")
+        if (not isinstance(details, dict) or data.get("success") is not True
+                or str(details.get("site") or "").lower() != "bilibili"
+                or not re.fullmatch(r"search_[A-Za-z0-9_-]{8,96}", key)):
+            logging.info("[%s] EmbedEZ returned no valid Bilibili media key.", tag)
+            return None
+        redirect = (BILIBILI_VIDEO_REDIRECT.format(key=key)
+                    + "?path=content.media.0.source&bypassCors=true")
+        advanced = "https://proxy.embedez.com/advanced.mp4?" + urlencode({
+            "url": redirect,
+            "headers": json.dumps({"Referer": "https://www.bilibili.com/"},
+                                  separators=(",", ":")),
+        })
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            logging.info("[%s] Bilibili resolution budget exhausted before MP4 validation.", tag)
+            return None
+        facts = await video_candidate(
+            session, advanced,
+            timeout=min(VIDEO_CANDIDATE_TIMEOUT_SECONDS,
+                        LINK_VIDEO_TIMEOUT_SECONDS, remaining),
+            label=f"{tag} EmbedEZ")
+        if not facts:
+            return None
+        bvid = BILIBILI_BVID_RE.search(urlparse(search_url).path or "")
+        source_urls = [input_url]
+        if bvid:
+            canonical = f"https://www.bilibili.com/video/{bvid.group(1)}"
+            if canonical not in source_urls:
+                source_urls.append(canonical)
+        logging.info("[%s] Bilibili video validated via EmbedEZ (%s).",
+                     tag, _video_evidence(facts))
+        return {"kind": "video", "url": facts["url"],
+                "link_video_provider": "bilibili", "link_video_id": identity,
+                "link_video_sources": source_urls}
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        logging.info("[%s] EmbedEZ Bilibili resolution failed (%s).",
+                     tag, type(exc).__name__)
+        return None
+
+
+async def _resolve_streamable_link_video(session, input_url: str, *,
+                                         label: str = "",
+                                         deadline: float) -> dict | None:
+    """Resolve ONE Streamable link through Streamable's own keyless mint route.
+
+    ``api-f.streamable.com/api/v1/videos/<code>/mp4`` answers 302 with a fresh
+    CloudFront signature on EVERY request while the raw CDN files are 403
+    without one, so the tile carries this stable route and never a signed URL.
+    The minted MP4 is range-probed by the shared video validator before it
+    becomes a tile; a deleted or still-processing video answers 404 and the
+    card keeps its link.
+    """
+    tag = label or "streamable"
+    identity, canonical = _streamable_url_identity(input_url)
+    if not identity:
+        return None
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        logging.info("[%s] Streamable resolution budget exhausted; the link stays as text.", tag)
+        return None
+    facts = await video_candidate(
+        session, STREAMABLE_MINT.format(code=identity),
+        timeout=min(VIDEO_CANDIDATE_TIMEOUT_SECONDS,
+                    LINK_VIDEO_TIMEOUT_SECONDS, remaining),
+        label=f"{tag} Streamable")
+    if not facts:
+        return None
+    source_urls = [input_url]
+    if canonical and canonical not in source_urls:
+        source_urls.append(canonical)
+    logging.info("[%s] Streamable video validated via its mint route (%s).",
+                 tag, _video_evidence(facts))
+    return {"kind": "video", "url": facts["url"],
+            "link_video_provider": "streamable", "link_video_id": identity,
+            "link_video_sources": source_urls}
+
+
+async def resolve_link_video_media(session, sources: list[str], *,
+                                   label: str = "") -> list[dict]:
+    """Resolve supported link-video URLs into validated Discord video tiles.
+
+    Providers: Bilibili (EmbedEZ's keyless provider API) and Streamable (its own
+    keyless mint route). Every candidate MP4 is range-probed by the shared video
+    validator, each provider collapses aliases to one identity, and the whole
+    pass shares one bounded budget. Failures are soft and leave the original
+    Reddit body links intact.
+    """
+    tag = label or "link-video"
+    deadline = time.monotonic() + LINK_VIDEO_TOTAL_BUDGET_SECONDS
+    resolved = []
+    seen = set()          # (provider, identity) pairs already attempted
+    resolved_ids = set()  # (provider, identity) pairs already turned into a tile
+    for input_url in (sources or [])[:LINK_VIDEO_LINK_LIMIT]:
+        if deadline - time.monotonic() <= 0:
+            logging.info("[%s] link-video resolution budget exhausted; remaining links stay as text.", tag)
+            break
+        provider, identity, _canonical = _link_video_url_identity(input_url)
+        if not provider or not identity or (provider, identity) in seen:
+            continue
+        seen.add((provider, identity))
+        if (provider, identity) in resolved_ids:
+            continue
+        try:
+            if provider == "bilibili":
+                item = await _resolve_bilibili_link_video(
+                    session, input_url, label=tag, deadline=deadline,
+                    resolved_ids=resolved_ids)
+            else:
+                item = await _resolve_streamable_link_video(
+                    session, input_url, label=tag, deadline=deadline)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
-            logging.info("[%s] EmbedEZ Bilibili resolution failed (%s).",
-                         tag, type(exc).__name__)
-    return resolved
+            logging.info("[%s] %s link-video resolution failed (%s).",
+                         tag, provider, type(exc).__name__)
+            continue
+        if item:
+            resolved.append(item)
+            if item.get("link_video_id"):
+                resolved_ids.add((provider, item["link_video_id"]))
+    # A b23 short link can collapse onto a video another source already resolved;
+    # keep the first tile per provider identity, in body order.
+    unique, seen_final = [], set()
+    for item in resolved:
+        key = (item.get("link_video_provider"), item.get("link_video_id"))
+        if key in seen_final:
+            continue
+        seen_final.add(key)
+        unique.append(item)
+    return unique
+
+def _link_video_provider_label(items) -> str:
+    """Stats/log provider label for the link-video tiles that were resolved.
+
+    A Bilibili tile has always been attributed to EmbedEZ — the proxy that mints
+    its MP4 — since round 123, so that label is kept for continuity of
+    ``media_provider_counts``; a Streamable tile is its own provider. The first
+    tile in body order decides a mixed card.
+    """
+    for item in items or []:
+        provider = str((item or {}).get("link_video_provider") or "").strip().lower()
+        if provider == "streamable":
+            return "streamable"
+        if provider == "bilibili":
+            return "embedez"
+    return "embedez"
 
 
 def extract_youtube_id(url: str | None) -> tuple[str | None, bool]:
@@ -6494,7 +6659,17 @@ def cmaf_urls(vid: str, quality: int = CMAF_QUALITY) -> dict:
 # ---------------------------------------------------------------------------
 # Native Reddit media that is signed or timestamped expires within hours and
 # must never become the card's video URL or be persisted in cache/state.
-_EXPIRING_MEDIA_HOSTS = ("packaged-media.redd.it",)
+_EXPIRING_MEDIA_HOSTS = (
+    "packaged-media.redd.it",
+    # Round 130: Streamable's raw files are CloudFront-signed — probed
+    # 2026-12-25, the unsigned `cdn-cf-east` file answers 403 and the
+    # `cdn-b-east` host does not even complete a TLS handshake. Only the two
+    # hosts that were actually observed are listed; the guard that cannot go
+    # stale is `_SIGNATURE_QUERY_KEYS` below, which refuses `Expires`,
+    # `Signature`, `Key-Pair-Id`-style URLs on ANY host, so only the keyless
+    # mint route can ever appear on a card.
+    "cdn-cf-east.streamable.com", "cdn-b-east.streamable.com",
+)
 _SIGNATURE_QUERY_KEYS = frozenset({
     "s", "sig", "signature", "hmac", "token", "jwt", "policy",
     "expires", "expire", "e", "se", "sp", "sv",
@@ -6784,6 +6959,8 @@ def _provider_for_url(url: str) -> str:
         return "embeddit"
     if "v.redd.it" in host:
         return "native-dash"
+    if "streamable.com" in host:
+        return "streamable"
     return "unknown"
 
 
@@ -8575,27 +8752,28 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
                 _vp = _provider_for_url(_cv_url)
                 media_provider = _vp if (_vp and _vp != "unknown") else "native"
 
-    # Bilibili links may occur in the link-post destination or any body/revision.
+    # Link videos (Bilibili, Streamable) may occur in the link-post destination
+    # or any body/revision.
     # Resolve them independently of Reddit's own-video path, preserving every
     # source link while deduplicating aliases by canonical BV identity.
-    _bilibili_sources = extract_bilibili_urls(
+    _link_video_sources = extract_link_video_urls(
         body, base.get("content_html"), base.get("url"),
         str((post_json or {}).get("url") or ""),
         str((post_json or {}).get("selftext") or ""),
     )
-    _bilibili_unresolved = []
-    if _bilibili_sources:
-        _bilibili_media = await resolve_bilibili_video_media(
-            session, _bilibili_sources, label=label or "bilibili")
-        if _bilibili_media:
-            media.extend(_bilibili_media)
+    _link_video_unresolved = []
+    if _link_video_sources:
+        _link_video_media = await resolve_link_video_media(
+            session, _link_video_sources, label=label or "link-video")
+        if _link_video_media:
+            media.extend(_link_video_media)
             has_video = True
-            media_provider = media_provider or "embedez"
+            media_provider = media_provider or _link_video_provider_label(_link_video_media)
         else:
             # The card is still correct (the source link stays as authored), so
             # delivery continues — but the miss is REMEMBERED, not swallowed: the
             # delivery loop queues one bounded repair for this exact message.
-            _bilibili_unresolved = list(_bilibili_sources)
+            _link_video_unresolved = list(_link_video_sources)
 
     # Round 38a (2026-09-30): link posts carry the YouTube URL as the
     # DESTINATION (youtu.be/... as the post URL, a bare URL line in the
@@ -8656,9 +8834,9 @@ async def resolve_post_media(session: aiohttp.ClientSession, base: dict,
         "full_mode": bool(post_json),
         "media_provider": media_provider,
         "proxy_media_used": proxy_media_used,
-        # Bilibili sources that were detected but produced no tile this run;
-        # empty for every post without a Bilibili link (and for a resolved one).
-        "bilibili_unresolved": _bilibili_unresolved,
+        # Link-video sources that were detected but produced no tile this run;
+        # empty for every post without one (and for a resolved one).
+        "link_video_unresolved": _link_video_unresolved,
         # Round 112: only the relay base sets this; RSS / Arctic / proxy /
         # TEST_POST bases have no flag source, so they stay exactly as before.
         "spoiler": bool(base.get("spoiler")),
@@ -8812,9 +8990,9 @@ def build_v3_payload(subreddit: str, data: dict, reddit_url: str, posted_ts: int
     body_marked = _mark_inline_gallery_images(data["body"], _photo_media)
     body_src = _format_markdown_tables(_format_quote_blocks(
         _drop_gallery_media_lines(body_marked, media)))
-    # Bilibili videos are inserted after their first intact source-link line;
+    # Link videos are inserted after their first intact source-link line;
     # no bullets or source prose are rewritten to make room for the media tile.
-    body_src = _mark_inline_bilibili_videos(body_src, _vid_media)
+    body_src = _mark_inline_link_videos(body_src, _vid_media)
     # Split the plain rendered text first so each Discord message can have a
     # self-contained spoiler wrapper; a delimiter cannot span message pages.
     # The whole body in a single message gets exactly one wrapper across all
@@ -9148,7 +9326,7 @@ def _unresolved_healable_video_items(message: dict | None, data: dict) -> list[s
             if url in video_urls]
 
 
-def _bilibili_heal_message_ids(label: str, message_id: str, posted_messages) -> list[str]:
+def _link_video_heal_message_ids(label: str, message_id: str, posted_messages) -> list[str]:
     """Every page of the delivered card, main first (bounded by the page cap)."""
     ids = [str(message_id)] if message_id else []
     record = (posted_messages or {}).get(label) if isinstance(posted_messages, dict) else None
@@ -9157,7 +9335,7 @@ def _bilibili_heal_message_ids(label: str, message_id: str, posted_messages) -> 
             mid = str(raw or "").strip()
             if mid and mid not in ids:
                 ids.append(mid)
-    return ids[:BILIBILI_HEAL_MAX_PAGES]
+    return ids[:LINK_VIDEO_HEAL_MAX_PAGES]
 
 
 def _reddit_heal_stat(name: str, amount: int = 1) -> None:
@@ -9260,12 +9438,13 @@ def _payload_has_media_url(components, url: str) -> bool:
     return False
 
 
-def _text_mentions_bilibili_source(content: str, sources) -> bool:
-    """Does this text component carry one of the queued Bilibili links?
+def _text_mentions_link_video_source(content: str, sources) -> bool:
+    """Does this text component carry one of the queued link-video sources?
 
-    Matched on the raw URL *and* on the BV identity, so a card whose body says
-    `bilibiliez.com/video/BV…/en` still anchors its `bilibili.com/video/BV…`
-    source (and the reverse).
+    Matched on the raw URL *and* on the provider identity, so a card whose body
+    says `bilibiliez.com/video/BV…/en` still anchors its `bilibili.com/video/BV…`
+    source, and a `streamable.com/o/<code>` embed still anchors the plain
+    `streamable.com/<code>` share link.
     """
     text = (content or "").lower()
     if not text:
@@ -9276,7 +9455,7 @@ def _text_mentions_bilibili_source(content: str, sources) -> bool:
             continue
         if raw in text:
             return True
-        identity, _canonical = _bilibili_url_identity(source)
+        _provider, identity, _canonical = _link_video_url_identity(source)
         if identity and identity.lower() in text:
             return True
     return False
@@ -9310,8 +9489,8 @@ def _insert_component(container: dict, index: int, gallery_item: dict,
     return False
 
 
-def insert_bilibili_tile(payload: dict, sources, tile_url: str,
-                         *, merge_only: bool = False) -> tuple[dict | None, str]:
+def insert_link_video_tile(payload: dict, sources, tile_url: str,
+                           *, merge_only: bool = False) -> tuple[dict | None, str]:
     """Add one video tile to an existing card payload; never rewrites the rest.
 
     Placement mirrors delivery: right after the text paragraph that carries the
@@ -9345,7 +9524,7 @@ def insert_bilibili_tile(payload: dict, sources, tile_url: str,
             continue
         for index, child in enumerate(container.get("components") or []):
             if (isinstance(child, dict) and child.get("type") == 10
-                    and _text_mentions_bilibili_source(child.get("content"), sources)):
+                    and _text_mentions_link_video_source(child.get("content"), sources)):
                 if _insert_component(container, index + 1, gallery_item, grow=grow):
                     return payload, "inserted"
                 return None, "no_room"
@@ -9380,16 +9559,16 @@ def _payload_mentions_sources(components, sources) -> bool:
             continue
         for child in container.get("components") or []:
             if (isinstance(child, dict) and child.get("type") == 10
-                    and _text_mentions_bilibili_source(child.get("content"), sources)):
+                    and _text_mentions_link_video_source(child.get("content"), sources)):
                 return True
     return False
 
 
-async def _bilibili_tile_present(session, webhook_url: str, message_ids,
-                                 tile_urls) -> bool | None:
+async def _link_video_tile_present(session, webhook_url: str, message_ids,
+                                   tile_urls) -> bool | None:
     """True when EVERY given tile is live on a readable page; None when none is.
 
-    A card can need more than one tile (a post with several Bilibili links), and
+    A card can need more than one tile (a post with several link-video sources), and
     they may sit on different pages, so every readable page is checked.
     """
     wanted = [str(u).strip() for u in (tile_urls if isinstance(tile_urls, (list, tuple, set))
@@ -9399,7 +9578,7 @@ async def _bilibili_tile_present(session, webhook_url: str, message_ids,
     missing = set(wanted)
     read_any = False
     for message_id in ([str(m).strip() for m in (message_ids or []) if str(m).strip()]
-                       [:BILIBILI_HEAL_MAX_PAGES]):
+                       [:LINK_VIDEO_HEAL_MAX_PAGES]):
         url = f"{webhook_url}/messages/{message_id}?with_components=true"
         try:
             async with session.get(url, timeout=aiohttp.ClientTimeout(total=15)) as response:
@@ -9418,11 +9597,11 @@ async def _bilibili_tile_present(session, webhook_url: str, message_ids,
     return False if read_any else None
 
 
-async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
-                                label: str, *, known_tile_urls=()) -> tuple[str, int | None, list]:
+async def heal_link_video_message(session, webhook_url: str, message_ids, sources,
+                                  label: str, *, known_tile_urls=()) -> tuple[str, int | None, list]:
     """Resolve once and add the missing tiles to the already-delivered card.
 
-    A post can carry several Bilibili links, so EVERY resolved tile is inserted
+    A post can carry several link videos, so EVERY resolved tile is inserted
     (each after its own source paragraph) in a single PATCH — a manual repair of
     the `1yn7m8f` card needed five, and repairing only the first would leave the
     card in exactly the state a hand edit had to fix.
@@ -9434,28 +9613,28 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
     """
     if not webhook_url or not PROXY_VIDEO_HEAL:
         return "drop", None, []
-    ids = [str(m).strip() for m in (message_ids or []) if str(m).strip()][:BILIBILI_HEAL_MAX_PAGES]
+    ids = [str(m).strip() for m in (message_ids or []) if str(m).strip()][:LINK_VIDEO_HEAL_MAX_PAGES]
     if not ids:
         return "drop", None, []
-    cleaned = [str(u).strip() for u in (sources or []) if str(u).strip()][:BILIBILI_VIDEO_LINK_LIMIT]
+    cleaned = [str(u).strip() for u in (sources or []) if str(u).strip()][:LINK_VIDEO_LINK_LIMIT]
     known = [str(u).strip() for u in (known_tile_urls if isinstance(known_tile_urls, (list, tuple, set))
                                       else [known_tile_urls]) if str(u).strip()]
     if known:
         # We already pushed these tiles once: a read settles it without spending
         # another EmbedEZ lookup. `None` means no page could be read at all —
         # keep the record rather than guess.
-        present = await _bilibili_tile_present(session, webhook_url, ids, known)
+        present = await _link_video_tile_present(session, webhook_url, ids, known)
         if present is True:
-            logging.info(f"[{label}] Bilibili media heal resolved: every tile is live on the card.")
-            _reddit_heal_stat("heal_bilibili_resolved")
+            logging.info(f"[{label}] link-video media heal resolved: every tile is live on the card.")
+            _reddit_heal_stat("heal_link_video_resolved")
             return "resolved", None, known
         if present is None:
             return "carry", None, known
     if not cleaned:
         return "drop", None, known
-    media = await resolve_bilibili_video_media(session, cleaned, label=f"{label}-heal")
+    media = await resolve_link_video_media(session, cleaned, label=f"{label}-heal")
     if not media:
-        logging.info(f"[{label}] Bilibili media heal: still unresolved "
+        logging.info(f"[{label}] link-video media heal: still unresolved "
                      f"({len(cleaned)} source(s)); carrying for a later run.")
         return "carry", None, known
     tiles = []
@@ -9463,12 +9642,12 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
         tile_url = str((item or {}).get("url") or "").strip()
         if not tile_url:
             continue
-        _sources = [str(u).strip() for u in ((item or {}).get("bilibili_sources") or cleaned)
+        _sources = [str(u).strip() for u in ((item or {}).get("link_video_sources") or cleaned)
                     if str(u).strip()]
         tiles.append((tile_url, _sources or cleaned))
     if not tiles:
         return "drop", None, known
-    tiles = tiles[:BILIBILI_VIDEO_LINK_LIMIT]
+    tiles = tiles[:LINK_VIDEO_LINK_LIMIT]
     tile_urls = [tile_url for tile_url, _srcs in tiles]
     pages = []
     # Read pages lazily: stop as soon as every resolved link has found the page
@@ -9485,7 +9664,7 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
                     continue
                 current = await response.json(content_type=None)
         except Exception as exc:
-            logging.info(f"[{label}] Bilibili media heal deferred: read {type(exc).__name__}.")
+            logging.info(f"[{label}] link-video media heal deferred: read {type(exc).__name__}.")
             continue
         if not isinstance(current, dict) or not isinstance(current.get("components"), list):
             continue
@@ -9528,13 +9707,13 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
                 outcome_seen = "duplicate"
                 continue
             already_all = False
-            updated, outcome = insert_bilibili_tile(candidate, _sources, tile_url)
+            updated, outcome = insert_link_video_tile(candidate, _sources, tile_url)
             outcome_seen = outcome
             if outcome == "inserted" and updated:
                 candidate = updated
                 inserted_here.append(tile_url)
         if not inserted_here:
-            logging.info(f"[{label}] Bilibili media heal: page {message_id} cannot take the tile "
+            logging.info(f"[{label}] link-video media heal: page {message_id} cannot take the tile "
                          f"({outcome_seen}); leaving it out of this pass.")
             continue
         body = {"components": candidate["components"]}
@@ -9559,7 +9738,7 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
             merged = {"components": copy.deepcopy(current["components"])}
             merged_any = False
             for tile_url, _sources in assigned:
-                updated, outcome = insert_bilibili_tile(merged, _sources, tile_url,
+                updated, outcome = insert_link_video_tile(merged, _sources, tile_url,
                                                        merge_only=True)
                 if outcome == "inserted" and updated:
                     merged = updated
@@ -9568,34 +9747,34 @@ async def heal_bilibili_message(session, webhook_url: str, message_ids, sources,
                 body = {"components": merged["components"]}
                 if isinstance(current.get("flags"), int):
                     body["flags"] = current["flags"]
-                logging.info(f"[{label}] Bilibili media heal: Discord refused the placement; "
+                logging.info(f"[{label}] link-video media heal: Discord refused the placement; "
                              "retrying with the tile(s) merged into an existing gallery.")
                 status, headers = await _send(body)
         if isinstance(status, BaseException):
-            logging.warning(f"[{label}] Bilibili media heal deferred after edit {type(status).__name__}.")
+            logging.warning(f"[{label}] link-video media heal deferred after edit {type(status).__name__}.")
             return "carry", None, tile_urls
         if status in (401, 403, 404) or (400 <= status < 500 and status != 429):
-            logging.info(f"[{label}] Bilibili media heal dropped: edit HTTP {status}.")
+            logging.info(f"[{label}] link-video media heal dropped: edit HTTP {status}.")
             return "drop", None, tile_urls
         if status not in (200, 204):
-            logging.warning(f"[{label}] Bilibili media heal deferred after edit HTTP "
+            logging.warning(f"[{label}] link-video media heal deferred after edit HTTP "
                             f"{status}.")
             retry_at = _reddit_heal_retry_after(headers or {}, int(time.time()))
             return "carry", retry_at, tile_urls
         patched_any = True
-        _reddit_heal_stat("heal_bilibili_patched")
-        logging.info(f"[{label}] Bilibili media heal PATCH accepted on page {message_id} "
+        _reddit_heal_stat("heal_link_video_patched")
+        logging.info(f"[{label}] link-video media heal PATCH accepted on page {message_id} "
                      f"({len(inserted_here)} tile(s)).")
     if not patched_any:
         if already_all:
-            logging.info(f"[{label}] Bilibili media heal resolved: the tile(s) are already "
+            logging.info(f"[{label}] link-video media heal resolved: the tile(s) are already "
                          "on the card.")
-            _reddit_heal_stat("heal_bilibili_resolved")
+            _reddit_heal_stat("heal_link_video_resolved")
             return "resolved", None, tile_urls
         return ("drop", None, tile_urls) if outcome_seen == "no_room" else ("carry", None, tile_urls)
-    verified = await _bilibili_tile_present(session, webhook_url, ids, tile_urls)
+    verified = await _link_video_tile_present(session, webhook_url, ids, tile_urls)
     if verified is True:
-        _reddit_heal_stat("heal_bilibili_resolved")
+        _reddit_heal_stat("heal_link_video_resolved")
         return "resolved", None, tile_urls
     return "carry", None, tile_urls
 
@@ -9656,8 +9835,8 @@ def _reddit_heal_record_is_sane(record) -> bool:
             or not isinstance(record.get("queued_urls"), list)
             or not any(isinstance(url, str) and url.strip() for url in record["queued_urls"])):
         return False
-    if record.get("kind") == "bilibili":
-        # A Bilibili repair carries no payload: it resolves the video again and
+    if record.get("kind") in ("link_video", "bilibili"):
+        # A link-video repair carries no payload: it resolves the video again and
         # inserts one tile into the live message, so there is nothing to replay.
         if record.get("message_ids") is not None and not isinstance(record.get("message_ids"), list):
             return False
@@ -9706,13 +9885,13 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
     result = {key: record for key, record in ordered if key not in active_keys}
     totals = {"resolved": 0, "patched": 0, "kept": 0, "expired": 0, "dropped": 0}
 
-    bilibili_budget = {"left": BILIBILI_HEAL_MAX_PER_RUN}
+    link_video_budget = {"left": LINK_VIDEO_HEAL_MAX_PER_RUN}
 
-    async def check_bilibili(key, record, webhook_url, age_min):
-        """Later-run repair of a card whose Bilibili tile never resolved.
+    async def check_link_video(key, record, webhook_url, age_min):
+        """Later-run repair of a card whose link video never resolved.
 
         Resolution is the costly step, so a backoff that has not expired costs
-        no request at all, and only BILIBILI_HEAL_MAX_PER_RUN records resolve
+        no request at all, and only LINK_VIDEO_HEAL_MAX_PER_RUN records resolve
         per run. A resolved tile is inserted into the live message and verified;
         anything else is kept inside the same five-hour window as the Reddit
         repair records.
@@ -9723,32 +9902,32 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
             next_edit_at = 0
         if next_edit_at > now:
             totals["kept"] += 1
-            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile still missing; next attempt in "
+            logging.info(f"MEDIA-HEAL CARRY {key}: link-video tile still missing; next attempt in "
                          f"{max(1, round((next_edit_at - now) / 60))} min (no request).")
             return record
-        if bilibili_budget["left"] <= 0:
+        if link_video_budget["left"] <= 0:
             totals["kept"] += 1
-            logging.info(f"MEDIA-HEAL CARRY {key}: per-run Bilibili resolution budget "
-                         f"({BILIBILI_HEAL_MAX_PER_RUN}) is spent; keeping.")
+            logging.info(f"MEDIA-HEAL CARRY {key}: per-run link-video resolution budget "
+                         f"({LINK_VIDEO_HEAL_MAX_PER_RUN}) is spent; keeping.")
             return record
-        bilibili_budget["left"] -= 1
+        link_video_budget["left"] -= 1
         _reddit_heal_stat("heal_carry_checked")
         _known = record.get("tile_urls")
         if not isinstance(_known, list):
             # Older records stored a single tile under `tile_url`.
             _known = [record["tile_url"]] if record.get("tile_url") else []
-        outcome, retry_at, tile_urls = await heal_bilibili_message(
+        outcome, retry_at, tile_urls = await heal_link_video_message(
             session, webhook_url, record.get("message_ids") or [record["message_id"]],
             record.get("queued_urls") or [], key, known_tile_urls=_known)
         if outcome == "resolved":
             totals["resolved"] += 1
             _reddit_heal_stat("heal_carry_resolved")
-            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile resolved after {age_min:.0f} min.")
+            logging.info(f"MEDIA-HEAL CARRY {key}: link-video tile resolved after {age_min:.0f} min.")
             return None
         if outcome == "drop":
             totals["dropped"] += 1
             _reddit_heal_stat("heal_carry_dropped")
-            logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili repair cannot be performed; dropped.")
+            logging.info(f"MEDIA-HEAL CARRY {key}: link-video repair cannot be performed; dropped.")
             return None
         runs = int(record.get("runs") or 0) + 1
         delay = max(1, (retry_at - now) if retry_at else _reddit_heal_backoff_seconds(runs))
@@ -9757,7 +9936,7 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
         if tile_urls:
             updated["tile_urls"] = list(tile_urls)
         totals["kept"] += 1
-        logging.info(f"MEDIA-HEAL CARRY {key}: Bilibili tile still missing after {age_min:.0f} min; "
+        logging.info(f"MEDIA-HEAL CARRY {key}: link-video tile still missing after {age_min:.0f} min; "
                      f"retry in {delay // 60} min.")
         return updated
 
@@ -9776,8 +9955,8 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
             logging.warning(f"MEDIA-HEAL CARRY {key}: webhook unavailable for {record['subreddit']}; retaining until expiry.")
             totals["kept"] += 1
             return record
-        if record.get("kind") == "bilibili":
-            return await check_bilibili(key, record, webhook_url, age_min)
+        if record.get("kind") in ("link_video", "bilibili"):
+            return await check_link_video(key, record, webhook_url, age_min)
         _reddit_heal_stat("heal_carry_checked")
         message_url = f"{webhook_url}/messages/{record['message_id']}?with_components=true"
         try:
@@ -9865,8 +10044,8 @@ async def carry_over_reddit_media_heals(session, records: dict, leftovers: list,
         result[key] = {k: v for k, v in item.items() if k != "key"}
     if isinstance(current_run_stats, dict):
         current_run_stats["heal_carry_pending"] = len(result)
-        current_run_stats["heal_bilibili_carry_pending"] = sum(
-            1 for rec in result.values() if isinstance(rec, dict) and rec.get("kind") == "bilibili")
+        current_run_stats["heal_link_video_carry_pending"] = sum(
+            1 for rec in result.values() if isinstance(rec, dict) and rec.get("kind") in ("link_video", "bilibili"))
     if active or leftovers:
         logging.info("MEDIA-HEAL CARRY SUMMARY: "
                      f"checked={len(active)} resolved={totals['resolved']} "
@@ -10873,7 +11052,7 @@ async def main():
             # Multiple proxy videos warm up concurrently; healthy posts never
             # wait behind a preceding card's repair delay.
             proxy_video_heal_queue = []
-            bilibili_heal_queue = []
+            link_video_heal_queue = []
             for subreddit, path, unique_key, published_ts, activity_ts, entry in new_posts:
                 main_post_connecting = False
                 # Round 34: double dedup (belt and braces) — collect() already
@@ -11429,18 +11608,18 @@ async def main():
                                         current_run_stats["heal_queued"] = current_run_stats.get("heal_queued", 0) + 1
                                 except Exception:
                                     pass
-                            if data.get("bilibili_unresolved") and PROXY_VIDEO_HEAL \
+                            if data.get("link_video_unresolved") and PROXY_VIDEO_HEAL \
                                     and isinstance(message_json, dict) and message_json.get("id"):
-                                # A Bilibili video was detected but produced no
+                                # A link video was detected but produced no
                                 # tile: the card is correct (the link stays as
                                 # authored), so deliver now and remember the miss
                                 # for one bounded repair against this message.
-                                bilibili_heal_queue.append(
+                                link_video_heal_queue.append(
                                     (webhook_url, unique_key, str(message_json["id"]),
-                                     list(data["bilibili_unresolved"]), subreddit))
-                                _reddit_heal_stat("heal_bilibili_queued")
-                                logging.info(f"[{unique_key}] Bilibili media heal queued: "
-                                             f"{len(data['bilibili_unresolved'])} source(s) "
+                                     list(data["link_video_unresolved"]), subreddit))
+                                _reddit_heal_stat("heal_link_video_queued")
+                                logging.info(f"[{unique_key}] link-video media heal queued: "
+                                             f"{len(data['link_video_unresolved'])} source(s) "
                                              "resolved to no tile; the card was delivered with "
                                              "its original link and the tile is retried.")
                             await asyncio.sleep(1.5)
@@ -11497,25 +11676,25 @@ async def main():
                         record["key"] = label
                         heal_leftovers.append(record)
 
-            # Bilibili tile repair: same idea, different evidence. There is no
+            # Link-video tile repair: same idea, different evidence. There is no
             # Discord "unresolved" marker to read — the tile was never resolved —
             # so the repair re-resolves the source and inserts ONLY that tile
-            # into the live message. Bounded by BILIBILI_HEAL_MAX_PER_RUN.
-            if bilibili_heal_queue and not DRY_RUN:
-                _attempt = bilibili_heal_queue[:BILIBILI_HEAL_MAX_PER_RUN]
-                logging.info(f"MEDIA-HEAL: {len(bilibili_heal_queue)} card(s) with an unresolved "
-                             f"Bilibili video; retrying resolution for {len(_attempt)} of them "
+            # into the live message. Bounded by LINK_VIDEO_HEAL_MAX_PER_RUN.
+            if link_video_heal_queue and not DRY_RUN:
+                _attempt = link_video_heal_queue[:LINK_VIDEO_HEAL_MAX_PER_RUN]
+                logging.info(f"MEDIA-HEAL: {len(link_video_heal_queue)} card(s) with an unresolved "
+                             f"link-video source; retrying resolution for {len(_attempt)} of them "
                              "and adding only the missing tile.")
-                if BILIBILI_HEAL_RETRY_DELAY > 0:
-                    await asyncio.sleep(BILIBILI_HEAL_RETRY_DELAY)
+                if LINK_VIDEO_HEAL_RETRY_DELAY > 0:
+                    await asyncio.sleep(LINK_VIDEO_HEAL_RETRY_DELAY)
                 _now_epoch = int(time.time())
-                _bili_results = await asyncio.gather(*(
-                    heal_bilibili_message(session, _wh, _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                _link_video_results = await asyncio.gather(*(
+                    heal_link_video_message(session, _wh, _link_video_heal_message_ids(_label, _mid, posted_messages),
                                           _sources, _label)
                     for _wh, _label, _mid, _sources, _sub in _attempt), return_exceptions=True)
-                for (_wh, _label, _mid, _sources, _sub), _result in zip(_attempt, _bili_results):
+                for (_wh, _label, _mid, _sources, _sub), _result in zip(_attempt, _link_video_results):
                     if isinstance(_result, BaseException):
-                        logging.warning(f"[{_label}] Bilibili media heal deferred after "
+                        logging.warning(f"[{_label}] link-video media heal deferred after "
                                         f"{type(_result).__name__}; retaining for a later run")
                         _outcome, _retry_at, _tiles = "carry", None, []
                     else:
@@ -11523,8 +11702,8 @@ async def main():
                     if _outcome != "carry":
                         continue
                     _record = {
-                        "kind": "bilibili", "subreddit": _sub, "message_id": str(_mid),
-                        "message_ids": _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                        "kind": "link_video", "subreddit": _sub, "message_id": str(_mid),
+                        "message_ids": _link_video_heal_message_ids(_label, _mid, posted_messages),
                         "queued_urls": sorted({str(u).strip() for u in _sources if str(u).strip()}),
                         "first_seen": _now_epoch, "last_checked": _now_epoch, "runs": 0,
                         "next_edit_at": _retry_at or _now_epoch + _reddit_heal_backoff_seconds(1),
@@ -11532,19 +11711,19 @@ async def main():
                     if _tiles:
                         _record["tile_urls"] = list(_tiles)
                     # Namespaced: one card can need BOTH repairs (a Reddit proxy
-                    # video and a Bilibili link), and the carry merge would
+                    # video and a link video), and the carry merge would
                     # otherwise drop the second record with the same key.
-                    _record["key"] = f"bilibili:{_label}"
+                    _record["key"] = f"link_video:{_label}"
                     heal_leftovers.append(_record)
                 # Cards past the per-run budget are carried WITHOUT being
                 # attempted, so nothing is silently forgotten.
-                for _wh, _label, _mid, _sources, _sub in bilibili_heal_queue[BILIBILI_HEAL_MAX_PER_RUN:]:
+                for _wh, _label, _mid, _sources, _sub in link_video_heal_queue[LINK_VIDEO_HEAL_MAX_PER_RUN:]:
                     heal_leftovers.append({
-                        "kind": "bilibili", "subreddit": _sub, "message_id": str(_mid),
-                        "message_ids": _bilibili_heal_message_ids(_label, _mid, posted_messages),
+                        "kind": "link_video", "subreddit": _sub, "message_id": str(_mid),
+                        "message_ids": _link_video_heal_message_ids(_label, _mid, posted_messages),
                         "queued_urls": sorted({str(u).strip() for u in _sources if str(u).strip()}),
                         "first_seen": _now_epoch, "last_checked": _now_epoch, "runs": 0,
-                        "next_edit_at": _now_epoch, "key": f"bilibili:{_label}",
+                        "next_edit_at": _now_epoch, "key": f"link_video:{_label}",
                     })
 
             # Round 121: a Discord 2xx only acknowledges the PATCH. Keep any
