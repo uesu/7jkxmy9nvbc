@@ -18,7 +18,7 @@
             },
             {
               "type": 10,
-              "content": "The images has been slightly enhanced with AI, but the original expression and outfits are pretty much still the same."
+              "content": "The images has been slightly enhanced with AI because original image are full of watermarks and slightly blurry."
             },
             {
               "type": 14,
@@ -47,7 +47,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 13   \u2022   \ud83d\udd50 <t:1798167780:f>"
+              "content": "-# \ud83d\udcac 40 \ud83d\udc4d 186   \u2022   \ud83d\udd50 <t:1798167780:f>"
             },
             {
               "type": 14,
@@ -101,7 +101,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1585859842952790139"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1798186237.0064642,
+    "last_checked": 1798186237.0064652,
+    "edited_at": 1798186237.010513
   },
   "Genshin_Impact_Leaks_1yqwvjh": {
     "subreddit": "Genshin_Impact_Leaks",
@@ -353,22 +361,6 @@
     "continuation_next": 1,
     "continuation_completed_at": 1798080638.5780222,
     "edited_at": 1798080638.5816617
-  },
-  "HonkaiStarRail_leaks_1ysz7cb": {
-    "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1ysz7cb/spoiler_boss_king_in_check_0_cycle_e2s1_ff_af_emc/",
-    "message_id": "1585829632840564848",
-    "delivered_at": 1798161631,
-    "published_ts": 1798158751,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "extra_message_ids": [
-      "1585829636590538803"
-    ],
-    "youtube_message_id": "1585829636590538803",
-    "retracted": true,
-    "retracted_at": 1798166434,
-    "retracted_reason": "removed by Reddit (moderator)"
   },
   "HonkaiStarRail_leaks_1ysze6w": {
     "subreddit": "HonkaiStarRail_leaks",
