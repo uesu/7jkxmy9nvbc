@@ -81,21 +81,22 @@ jobs:
       - name: Install (lockfile-exact)
         run: npm ci
 
-      # Security audit, two tiers (round 129). The SHIPPED surface is the esbuild
-      # bundle and this app declares no runtime dependencies, so
-      # `npm audit --omit=dev` is the gate that can fail the build. The toolchain
-      # is still audited and printed, never ignored: `@devvit/cli` pins
-      # `jsdom@24.1.0` -> `parse5@^7.1.2`, the only fixed parse5 (8.1.1) is
-      # ESM-only, and forcing it would break the CLI's `require` — so
-      # GHSA-wp8c-jm64-5g84 (parse5 < 8.1.1, DoS while parsing HTML; dev tooling
-      # only, never in the uploaded bundle) cannot be closed here. Revisit when
-      # devvit ships a jsdom >= 28 CLI. r129 in tests/test_smoke.py fails if this
-      # package ever gains a real `dependencies` entry — that is what makes
+      # Security audit, two tiers (round 129, both now must pass — round 131).
+      # The SHIPPED surface is the esbuild bundle and this app declares no runtime
+      # dependencies, so `npm audit --omit=dev` is the tier that can never
+      # regress silently. The toolchain tier is clean too: `@devvit/cli` pins
+      # `jsdom@24.1.0` -> `parse5@^7.1.2` (jsdom 27.0.0 still does) and parse5 <
+      # 8.1.1 carries GHSA-wp8c-jm64-5g84, so package.json forces jsdom's own
+      # parse5 to the patched 8.1.1 and `src/test/jsdom-parse5.test.ts` proves
+      # jsdom still parses/serialises with it. `--audit-level=high` keeps a
+      # future high or critical toolchain advisory from merging unnoticed while
+      # still printing lower severities. r129 in tests/test_smoke.py fails if
+      # this package ever gains a real `dependencies` entry — that is what makes
       # `--omit=dev` safe to trust.
-      - name: Security audit (shipped surface must be clean; Devvit toolchain printed)
+      - name: Security audit (both tiers must report zero high-or-above)
         run: |
           npm audit --omit=dev
-          npm audit || true
+          npm audit --audit-level=high
 
       - name: Typecheck + lint + unit tests + bundle
         run: npm test

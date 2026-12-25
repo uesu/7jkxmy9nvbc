@@ -3448,13 +3448,11 @@ check("r128: a cold video rendition is unaffected by the new class (round 47 int
 
 # ---------------------------------------------------------------------------
 # ROUND 129 (2026-12-24) — the Devvit audit gate covers the SHIPPED surface.
-# A new advisory (GHSA-wp8c-jm64-5g84, parse5 < 8.1.1) reaches the repo through
-# `@devvit/cli` -> jsdom@24.1.0 -> parse5@^7.1.2, which every published devvit
-# pins; the only fixed parse5 is ESM-only, so forcing it would break the CLI's
-# `require`. The app ships an esbuild bundle and declares NO runtime
-# dependencies, so `npm audit --omit=dev` is the gate that may fail the build and
-# the toolchain audit is printed for review. That is only safe while the
-# dependency list stays empty — which is what this guard enforces.
+# The app ships an esbuild bundle and declares NO runtime `dependencies`, so
+# `npm audit --omit=dev` is the tier that can never regress silently. Round 131
+# closed the toolchain tier too (see below), so BOTH `npm audit` runs now gate
+# the build. The `--omit=dev` half is only trustworthy while the dependency list
+# stays empty — which is what the second check enforces.
 # ---------------------------------------------------------------------------
 _r129_ci_path = os.path.join(ROOT, ".github/workflows/ci.yml")
 with open(_r129_ci_path, encoding="utf-8") as _r129_f:
@@ -3464,16 +3462,106 @@ _r129_pkg = None
 if os.path.isfile(_r129_pkg_path):        # devvit/ is dev-only: absent in production
     with open(_r129_pkg_path, encoding="utf-8") as _r129_f:
         _r129_pkg = json.load(_r129_f)
-check("r129: the Devvit CI audits the SHIPPED surface (`npm audit --omit=dev`) and prints the "
-      "toolchain audit instead of hiding it",
+check("r129: the Devvit CI audits the SHIPPED surface separately from the toolchain, and no "
+      "audit tier is swallowed",
       "npm audit --omit=dev" in _r129_ci
-      and "npm audit || true" in _r129_ci
+      and "npm audit --audit-level=high" in _r129_ci
+      and "npm audit || true" not in _r129_ci
       and "GHSA-wp8c-jm64-5g84" in _r129_ci,
       [_ln.strip() for _ln in _r129_ci.splitlines() if "npm audit" in _ln][:3])
 check("r129: `--omit=dev` is trustworthy only while the app declares no runtime dependency "
       "(absent devvit/ in a production checkout counts as clean)",
       _r129_pkg is None or not (_r129_pkg.get("dependencies") or {}),
       (_r129_pkg or {}).get("dependencies"))
+
+# ---------------------------------------------------------------------------
+# ROUND 131 (2026-12-25) — the Devvit toolchain audit reaches zero.
+# GHSA-wp8c-jm64-5g84 (`parse5 >= 7.0.0, < 8.1.1`) reached the repo through
+# `@devvit/cli` -> jsdom@24.1.0 -> parse5@^7.1.2. No jsdom release can drop it on
+# its own (27.0.0 still pins `parse5@^7`), so package.json forces jsdom's OWN
+# copy to the patched 8.1.1 through a nested override, and
+# `src/test/jsdom-parse5.test.ts` proves the installed copy is outside the
+# advisory, that exactly one jsdom/parse5 pair exists, and that both jsdom's
+# parse/fragment/serialise paths and `@devvit/cli`'s real `transformHTML` still
+# work with the ESM-only parse5. These guards keep the claim honest: the
+# override must stay scoped, the lockfile must stay singular, and no doc may
+# keep advertising the old "4 high" state.
+# ---------------------------------------------------------------------------
+_r131_pkg_path = os.path.join(ROOT, "devvit", "gaming-express", "package.json")
+_r131_lock_path = os.path.join(ROOT, "devvit", "gaming-express", "package-lock.json")
+_r131_test_path = os.path.join(ROOT, "devvit", "gaming-express", "src", "test",
+                               "jsdom-parse5.test.ts")
+_r131_setup_path = os.path.join(ROOT, "docs", "DEVVIT_SETUP.md")
+_r131_present = all(os.path.isfile(p) for p in
+                    (_r131_pkg_path, _r131_lock_path, _r131_test_path, _r131_setup_path))
+_r131_pkg = json.load(open(_r131_pkg_path, encoding="utf-8")) if _r131_present else {}
+_r131_lock = json.load(open(_r131_lock_path, encoding="utf-8")) if _r131_present else {}
+_r131_test_src = open(_r131_test_path, encoding="utf-8").read() if _r131_present else ""
+_r131_setup = open(_r131_setup_path, encoding="utf-8").read() if _r131_present else ""
+
+
+def _r131_version(value):
+    parts = []
+    for piece in re.split(r"[.+-]", str(value or "")):
+        if not piece.isdigit():
+            break
+        parts.append(int(piece))
+    return tuple(parts)
+
+
+_r131_patched_from = (8, 1, 1)      # first parse5 outside GHSA-wp8c-jm64-5g84
+_r131_override = (_r131_pkg.get("overrides") or {}).get("jsdom")
+_r131_lock_packages = _r131_lock.get("packages") or {}
+_r131_parse5_entries = {k: v.get("version") for k, v in _r131_lock_packages.items()
+                        if k == "parse5" or k.endswith("/parse5")}
+_r131_jsdom_entries = {k: v.get("version") for k, v in _r131_lock_packages.items()
+                       if k == "jsdom" or k.endswith("/jsdom")}
+
+# `devvit/` is dev-only: production checkouts never receive it (or `docs/`), so
+# every r131 guard is vacuous there instead of red — the same rule the r87 and
+# r129 guards follow.
+check("r131: the parse5 override is scoped to jsdom, pinned to the patched release, and present "
+      "in the lockfile exactly once",
+      not _r131_present
+      or (_r131_override == {"parse5": "8.1.1"}
+      and "parse5" not in (_r131_pkg.get("overrides") or {})
+           and list(_r131_parse5_entries.values()) == ["8.1.1"]
+           and _r131_version(list(_r131_parse5_entries.values())[0]) >= _r131_patched_from),
+      (_r131_override, _r131_parse5_entries))
+
+check("r131: jsdom stays a single copy declared at the version the CLI pins, so the override covers "
+      "the copy `devvit upload` actually loads",
+      not _r131_present
+      or (list(_r131_jsdom_entries.values()) == ["24.1.0"]
+          and (_r131_pkg.get("devDependencies") or {}).get("jsdom") == "24.1.0"),
+      (_r131_jsdom_entries, (_r131_pkg.get("devDependencies") or {}).get("jsdom")))
+
+check("r131: the jsdom/parse5 compatibility test is real — version guard, single-install guard and "
+      "the CLI's asset transform, all in the file CI runs",
+      not _r131_present
+      or ("PATCHED_FROM = [8, 1, 1]" in _r131_test_src
+          and "require.resolve('jsdom', {paths:" in _r131_test_src
+          and "require.resolve('parse5'" in _r131_test_src
+          and "transformHTML" in _r131_test_src
+          and "@devvit/cli/util/AssetUploader.js" in _r131_test_src),
+      _r131_test_src[:60])
+
+_r131_stale_claims = []
+for _r131_rel in ("docs/DEVVIT_SETUP.md", "devvit/README.md", "README.md",
+                  ".github/workflows/ci.yml"):
+    _r131_file = os.path.join(ROOT, _r131_rel)
+    if not os.path.isfile(_r131_file):
+        continue
+    _r131_text = open(_r131_file, encoding="utf-8").read()
+    for _r131_bad in ("found 4 vulnerabilities", "4 high findings", "4 high severity"):
+        if _r131_bad in _r131_text:
+            _r131_stale_claims.append((_r131_rel, _r131_bad))
+check("r131: no doc, workflow or readme still advertises the retired 4-high toolchain audit",
+      not _r131_present
+      or (not _r131_stale_claims
+          and "found 0 vulnerabilities" in _r131_setup
+          and "jsdom-parse5.test.ts" in _r131_setup),
+      _r131_stale_claims)
 
 # ---------------------------------------------------------------------------
 # ROUND 57 (2026-10-03): workflow hardening guards.
