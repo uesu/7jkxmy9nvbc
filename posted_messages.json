@@ -374,12 +374,12 @@
     "retracted_at": 1798172430,
     "retracted_reason": "removed by Reddit (moderator)"
   },
-  "HonkaiStarRail_leaks_1yt1djv": {
+  "HonkaiStarRail_leaks_1yt69lj": {
     "subreddit": "HonkaiStarRail_leaks",
-    "path": "/r/HonkaiStarRail_leaks/comments/1yt1djv/e0s0_firefly_afterflare_e6s5_fmc_voyage_e4s5_welt/",
-    "message_id": "1585854855371563030",
-    "delivered_at": 1798167648,
-    "published_ts": 1798167136,
+    "path": "/r/HonkaiStarRail_leaks/comments/1yt69lj/e2s1_firefly_afterflare_e6s5_fmc_voyage_e1s5/",
+    "message_id": "1585937834932441163",
+    "delivered_at": 1798187441,
+    "published_ts": 1798186579,
     "payload": {
       "flags": 32768,
       "components": [
@@ -389,7 +389,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [E0S0 Firefly \u2022 Afterflare | E6S5 FMC (Voyage) | E4S5 Welt (BP) | E6S5 March 7th Hunt (Cruising) vs. MoC 12 Eternal Show (0 Cycle)](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yt1djv/e0s0_firefly_afterflare_e6s5_fmc_voyage_e4s5_welt/)\n*by 0101001010101011010 in r/HonkaiStarRail_leaks*"
+              "content": "### [E2S1 Firefly \u2022 Afterflare | E6S5 FMC (Voyage) | E1S5 Summeretto (Memory) | E6S5 Gallagher (Real) vs. AA Knight 2 Yabuli (0 Cycle)](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yt69lj/e2s1_firefly_afterflare_e6s5_fmc_voyage_e1s5/)\n*by 0101001010101011010 in r/HonkaiStarRail_leaks*"
             },
             {
               "type": 14,
@@ -401,14 +401,14 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://vxreddit.com/redditvideo.mp4?video_url=https%3A%2F%2Fv.redd.it%2Ffh0x32iudm9i1%2FCMAF_720.m3u8&audio_url=https%3A%2F%2Fv.redd.it%2Ffh0x32iudm9i1%2FCMAF_AUDIO_128.m3u8"
+                    "url": "https://i.ytimg.com/vi/Qg3jSWItXDw/maxresdefault.jpg"
                   }
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 5 \ud83d\udc4d 14   \u2022   \ud83d\udd50 <t:1798167136:f>"
+              "content": "-# \ud83d\udcac 0 \ud83d\udc4d 4   \u2022   \ud83d\udd50 <t:1798186579:f>"
             },
             {
               "type": 14,
@@ -422,10 +422,21 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yt1djv/e0s0_firefly_afterflare_e6s5_fmc_voyage_e4s5_welt/",
+                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yt69lj/e2s1_firefly_afterflare_e6s5_fmc_voyage_e1s5/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
+                    "animated": true
+                  }
+                },
+                {
+                  "type": 2,
+                  "style": 5,
+                  "label": "YouTube",
+                  "url": "https://youtu.be/Qg3jSWItXDw",
+                  "emoji": {
+                    "id": "1483083423290490891",
+                    "name": "starwardspark3",
                     "animated": true
                   }
                 },
@@ -462,7 +473,11 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 1,
+    "extra_message_ids": [
+      "1585937842629247116"
+    ],
+    "youtube_message_id": "1585937842629247116"
   },
   "SilverPalaceLeak_1yn7m8f": {
     "subreddit": "SilverPalaceLeak",
