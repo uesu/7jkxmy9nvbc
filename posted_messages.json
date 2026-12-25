@@ -833,12 +833,12 @@
     ],
     "youtube_message_id": "1586020916670758994"
   },
-  "NTELeaks_1yt9nfc": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yt9nfc/20_exploration_saunas/",
-    "message_id": "1585995683675250699",
-    "delivered_at": 1798201234,
-    "published_ts": 1798200826,
+  "HonkaiStarRail_leaks_1ytfaqy": {
+    "subreddit": "HonkaiStarRail_leaks",
+    "path": "/r/HonkaiStarRail_leaks/comments/1ytfaqy/himeko_nova_e2s1_hearthlorn_e0s5_ddd_fmc_e6s0/",
+    "message_id": "1586081342033100993",
+    "delivered_at": 1798221645,
+    "published_ts": 1798219375,
     "payload": {
       "flags": 32768,
       "components": [
@@ -848,11 +848,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [(2.0 Exploration) Saunas!](https://www.reddit.com/r/NTELeaks/comments/1yt9nfc/20_exploration_saunas/)\n*by kevin9765 in r/NTELeaks*"
-            },
-            {
-              "type": 10,
-              "content": "||Source: Myself||"
+              "content": "### [Himeko Nova E2S1 / Hearthlorn E0S5 (DDD) / FMC E6S0 (Candy) / Welt E4S0 (Tutorial) -- 5.0v1/MoC -- Nian Beast (0 cycle)](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1ytfaqy/himeko_nova_e2s1_hearthlorn_e0s5_ddd_fmc_e6s0/)\n*by Info_Potato22 in r/HonkaiStarRail_leaks*"
             },
             {
               "type": 14,
@@ -864,19 +860,7 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/ko8rk5ma5p9i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/zojyw6ma5p9i1.png"
-                  },
-                  "spoiler": true
-                },
-                {
-                  "media": {
-                    "url": "https://i.redd.it/nx0l59ma5p9i1.png"
+                    "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fctj494nwoq9i1%2FCMAF_720.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fctj494nwoq9i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
                   },
                   "spoiler": true
                 }
@@ -884,7 +868,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 11 \ud83d\udc4d 8   \u2022   \ud83d\udd50 <t:1798200826:f>"
+              "content": "-# \ud83d\udcac 3 \ud83d\udc4d 10   \u2022   \ud83d\udd50 <t:1798219375:f>"
             },
             {
               "type": 14,
@@ -898,7 +882,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yt9nfc/20_exploration_saunas/",
+                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1ytfaqy/himeko_nova_e2s1_hearthlorn_e0s5_ddd_fmc_e6s0/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
@@ -938,7 +922,7 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2
   },
   "SilverPalaceLeak_1yn7m8f": {
     "subreddit": "SilverPalaceLeak",
