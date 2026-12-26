@@ -436,19 +436,7 @@ def _og_meta(page_html: str) -> dict:
     return meta
 
 
-def _strip_html(value) -> str:
-    if not value:
-        return ""
-    text = re.sub(r"(?is)<span\s+[^>]*\bclass=[\"\x27][^\"\x27]*\b(?:md-)?spoiler(?:-text)?\b[^\"\x27]*[\"\x27][^>]*>(.*?)</span>", r"||\1||", value)
-    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = html_lib.unescape(text)
-    lines = [re.sub(r"\s{2,}", " ", ln).strip() for ln in text.splitlines()]
-    return "\n".join(ln for ln in lines if ln)
-
-
 _BLOCK_BOUNDARY_RE = re.compile(r"(?i)</?(?:p|div|li|tr|table|h[1-6]|blockquote|ul|ol)\b[^>]*>")
-
 
 
 # ---------------------------------------------------------------------------

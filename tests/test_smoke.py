@@ -2119,20 +2119,25 @@ try:
         _r30_second = _fh.read()
     check("r30 P1: same id set dumps byte-identical (no junk cache commits)",
           _r30_first == _r30_second, f"{_r30_first!r} vs {_r30_second!r}")
-    check("r30 P1: ids written in sorted order",
-          json.loads(_r30_first) == sorted(_r30_ids), _r30_first)
+    check("r30 P1 (round 132 v2 shape): keys live in the seen-map, sorted",
+          json.loads(_r30_first) == {
+              "version": 2,
+              "seen": {k: _r30_x._dedup_today() for k in sorted(_r30_ids)}},
+          _r30_first)
     _r30_many = {f"TYPEII_EN_{2100555373073790000 + i}"
                  for i in range(_r30_x.MAX_CACHE_SIZE_PER_ACCOUNT + 25)}
     _r30_x.save_posted_urls(_r30_many)
     with open(_r30_x.CACHE_FILE, "r", encoding="utf-8") as _fh:
-        _r30_trim = json.load(_fh)
-    check("r30 P1 (round 34 semantics): trim keeps the account's NEWEST ids "
-          "(per-account retention replaced the global lexicographic trim — "
-          "the 2026-09-28 AnantaLeaks re-post loop)",
+        _r30_trim = json.load(_fh)["seen"]
+    check("r30 P1 (round 132 semantics): a same-run backlog is capped "
+          "per account; every key ties on seen-day, so the tiebreak is "
+          "lexicographic — i.e. the newest ids (per-account retention "
+          "replaced the global lexicographic trim of round 34)",
           len(_r30_trim) == _r30_x.MAX_CACHE_SIZE_PER_ACCOUNT
-          and _r30_trim == sorted(_r30_many)[-_r30_x.MAX_CACHE_SIZE_PER_ACCOUNT:]
-          and _r30_trim[-1] == max(_r30_many, key=lambda k: int(k.rsplit("_", 1)[1])),
-          str(_r30_trim[:2]))
+          and sorted(_r30_trim) == sorted(_r30_many)[-_r30_x.MAX_CACHE_SIZE_PER_ACCOUNT:]
+          and max(_r30_trim, key=lambda k: int(k.rsplit("_", 1)[1]))
+          == max(_r30_many, key=lambda k: int(k.rsplit("_", 1)[1])),
+          str(sorted(_r30_trim)[:2]))
 finally:
     os.chdir(_r30_cwd)
     shutil.rmtree(_r30_xdir, ignore_errors=True)
@@ -2313,12 +2318,15 @@ try:
     _r34_saved = v3.save_posted(_r34_posted, _r34_this_run)
     with open("posted_reddit.json", encoding="utf-8") as _r34_f:
         _r34_raw = _r34_f.read()
-    _r34_on_disk = set(json.loads(_r34_raw))
+    _r34_on_disk = set(json.loads(_r34_raw)["seen"])
     check("r34: save round-trip — disk set == kept set (cap applied, this-run kept)",
           _r34_on_disk == _r34_kept and _r34_saved == _r34_kept,
           f"disk={len(_r34_on_disk)} kept={len(_r34_kept)}")
-    check("r34: saved file is sorted (byte-stable across runs, quiet-run commits)",
-          _r34_raw == json.dumps(sorted(_r34_on_disk), indent=2))
+    check("r34: saved file is a sorted v2 seen-map (byte-stable, quiet-run commits)",
+          _r34_raw == json.dumps(
+              {"version": v3.DEDUP_CACHE_VERSION,
+               "seen": {k: v3._SEEN_DAYS[k] for k in sorted(_r34_on_disk)}},
+              indent=2, sort_keys=True))
 finally:
     os.chdir(_r34_cwd)
     shutil.rmtree(_r34_tmp, ignore_errors=True)
@@ -2341,8 +2349,9 @@ check("r34: the posting loop re-checks the dedup cache before posting (double gu
 check("r34: the per-run flood cap is wired into main",
       "cap_new_posts(new_posts, MAX_POSTS_PER_RUN)" in _r34_main_src)
 check("r34: BOTH save sites verify the save (a missing this-run key is a loud error)",
-      _r34_main_src.count("_verify_dedup_save(posted_at_start, posted, saved)") == 2,
-      str(_r34_main_src.count("_verify_dedup_save(posted_at_start, posted, saved)")))
+      _r34_main_src.count("_verify_dedup_save(posted_at_start, posted, saved,") == 2
+      and _r34_main_src.count("touched=frozenset(listed_this_run)") == 2,
+      str(_r34_main_src.count("_verify_dedup_save(posted_at_start, posted, saved,")))
 
 # ---- R34b: X dedup-cache retention (round 34 — same cap bug in twitter_v3)
 # The save wrote `sorted(posted_urls)[-500:]`; keys are
@@ -2377,20 +2386,24 @@ try:
     _r34t_saved = x3.save_posted_urls(_r34t_posted, _r34t_this_run)
     with open("posted_tweets.json", encoding="utf-8") as _r34t_f:
         _r34t_raw = _r34t_f.read()
-    _r34t_on_disk = set(json.loads(_r34t_raw))
+    _r34t_on_disk = set(json.loads(_r34t_raw)["seen"])
     check("r34b: X save round-trip — disk set == kept set (sorted, cap applied)",
           _r34t_on_disk == _r34t_kept and _r34t_saved == _r34t_kept,
           f"disk={len(_r34t_on_disk)} kept={len(_r34t_kept)}")
-    check("r34b: X saved file is sorted (byte-stable across runs)",
-          _r34t_raw == json.dumps(sorted(_r34t_on_disk), indent=2))
+    check("r34b: X saved file is a sorted v2 seen-map (byte-stable across runs)",
+          _r34t_raw == json.dumps(
+              {"version": x3.DEDUP_CACHE_VERSION,
+               "seen": {k: x3._SEEN_DAYS[k] for k in sorted(_r34t_on_disk)}},
+              indent=2, sort_keys=True))
 finally:
     os.chdir(_r34t_cwd)
     shutil.rmtree(_r34t_tmp, ignore_errors=True)
 _r34t_main_src = inspect.getsource(x3.main)
 check("r34b: the X run verifies its save (a missing this-run key is a loud error)",
       "DEDUP GUARD" in _r34t_main_src
-      and "save_posted_urls(posted_urls, frozenset(posted_urls - posted_urls_at_start))"
-      in _r34t_main_src)
+      and "save_posted_urls(posted_urls, frozenset(new_keys),"
+      in _r34t_main_src
+      and "touch=frozenset(seen_this_run)" in _r34t_main_src)
 
 # ---- R35/R42/R45 (round 67 guard update, annotated): the content-advisory
 # gate was REMOVED — engine, pure decision module, workflow mapping and its
@@ -7512,7 +7525,7 @@ async def _r72_main_case(media, response, current=None, enabled=True,
                 ("load_posted_messages", {"return_value": records}),
                 ("load_reddit_media_heal_carry", {"return_value": {}}),
                 ("save_reddit_media_heal_carry", {"return_value": True}),
-                ("save_posted", {"side_effect": lambda keys, fresh: set(keys)}),
+                ("save_posted", {"side_effect": lambda keys, fresh, touch=frozenset(): set(keys)}),
                 ("save_pending", {}), ("save_posted_messages", {}),
                 ("get_webhook_for_subreddit", {"return_value": "https://discord.test/webhook"})):
             if name == "save_posted_messages" and save_records is not None:
@@ -8423,7 +8436,7 @@ async def _r21_feed_coverage_all_posted():
         # Both entries already posted
         v3.load_posted=lambda: {"Zenlesszonezeroleaks__aaa","AnantaLeaks_bbb"}
         v3.load_pending=lambda: pending
-        v3.save_posted=lambda posted, keep_newest=frozenset(): set(posted)
+        v3.save_posted=lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted)
         v3.save_pending=lambda p: None
         v3.load_posted_messages=lambda: {}
         v3.save_posted_messages=lambda m: None
@@ -8473,7 +8486,7 @@ async def _r21_archive_not_inflate():
         v3.create_discohook_share=lambda s,p,l: asyncio.sleep(0, result=None)
         v3.load_posted=lambda: set()
         v3.load_pending=lambda: pending
-        v3.save_posted=lambda posted, keep_newest=frozenset(): set(posted)
+        v3.save_posted=lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted)
         v3.save_pending=lambda p: None
         v3.load_posted_messages=lambda: {}
         v3.save_posted_messages=lambda m: None
@@ -8548,7 +8561,7 @@ async def _r21_partial_failure():
         v3.SUBREDDITS=["TestSub"]; v3.TEST_POST_ID=""; v3.DRY_RUN=False; v3.LEGACY_RETRACTION_TEST_SWITCH=False; v3.FRESH_HOLD_SECONDS=0
         v3.fetch_combined_feed=lambda s: (_ for _ in ()).throw(RuntimeError("boom"))  # will raise
         v3.load_posted=lambda: set(); v3.load_pending=lambda: {}
-        v3.save_posted=lambda posted, keep_newest=frozenset(): set(posted)
+        v3.save_posted=lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted)
         v3.save_pending=lambda p: None; v3.load_posted_messages=lambda: {}; v3.save_posted_messages=lambda m: None
         class _Aio: ClientSession=_FakeSession; ClientTimeout=staticmethod(lambda total=None: None)
         v3.aiohttp=_Aio
@@ -8592,7 +8605,7 @@ async def _r21_secret_sanitized():
             raise RuntimeError(f"failed to fetch {synthetic_secret} with {token_url} and Authorization: Bearer SECRET_BEARER_123")
         v3.fetch_combined_feed=lambda s: _boom(s)
         v3.load_posted=lambda: set(); v3.load_pending=lambda: {}
-        v3.save_posted=lambda posted, keep_newest=frozenset(): set(posted)
+        v3.save_posted=lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted)
         v3.save_pending=lambda p: None; v3.load_posted_messages=lambda: {}; v3.save_posted_messages=lambda m: None
         class _Aio: ClientSession=_FakeSession; ClientTimeout=staticmethod(lambda total=None: None)
         v3.aiohttp=_Aio
@@ -8733,7 +8746,7 @@ async def _r21_test_normal_success():
                   "create_discohook_share":lambda s,p,l: asyncio.sleep(0, result=None),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8758,7 +8771,7 @@ async def _r21_test_no_candidates():
                   "fetch_combined_feed":lambda s: asyncio.sleep(0, result=_F()),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8790,7 +8803,7 @@ async def _r21_test_dry_run():
                   "create_discohook_share":lambda s,p,l: asyncio.sleep(0, result=None),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): (_ for _ in ()).throw(AssertionError("should not be called in dry-run")),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): (_ for _ in ()).throw(AssertionError("should not be called in dry-run")),
                   "save_pending":lambda p: (_ for _ in ()).throw(AssertionError("should not be called")),
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8813,7 +8826,7 @@ async def _r21_test_failure_before():
                   "fetch_combined_feed":lambda s: (_ for _ in ()).throw(RuntimeError("boom before")),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8873,7 +8886,7 @@ async def _r21_test_unchanged_vs_saved():
                   "fetch_combined_feed":lambda s: asyncio.sleep(0, result=_F0()),
                   "load_posted":lambda: {"TestSub_existing"},
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8900,7 +8913,7 @@ async def _r21_test_unchanged_vs_saved():
                   "create_discohook_share":lambda s,p,l: asyncio.sleep(0, result=None),
                   "load_posted":lambda: {"TestSub_existing"},
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -8939,7 +8952,7 @@ async def _r21_test_provider_diagnostics():
                   "create_discohook_share":lambda s,p,l: asyncio.sleep(0, result=None),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): set(posted),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -9175,7 +9188,7 @@ async def _r21_test_mocked_impl_quality_retains_base():
                   "verify_archive_post_live":lambda s,p,label="",feed_ok=True: __import__("asyncio").sleep(0, result=(True,"live")),
                   "fetch_post_json":lambda s,pid,use_oauth=False: __import__("asyncio").sleep(0, result=None),
                   "create_discohook_share":lambda s,p,l: __import__("asyncio").sleep(0, result={"id":"123","components":[]}),
-                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
+                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
                   },
            "env":{"DISCORD_WEBHOOK_URL":"https://discord.test/webhook","WEBHOOK_REDDIT_TESTSUB":"https://discord.test/webhook"},
            "cache_result":"saved"}
@@ -9352,7 +9365,7 @@ async def _r21_test_mocked_impl_enrichment_preserves_provenance():
                   "verify_archive_post_live":lambda s,p,label="",feed_ok=True: __import__("asyncio").sleep(0, result=(True,"live")),
                   "fetch_post_json":lambda s,pid,use_oauth=False: __import__("asyncio").sleep(0, result=None),
                   "create_discohook_share":lambda s,p,l: __import__("asyncio").sleep(0, result={"id":"123","components":[]}),
-                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
+                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
                   },
            "env":{"DISCORD_WEBHOOK_URL":"https://discord.test/webhook","WEBHOOK_REDDIT_TESTSUB":"https://discord.test/webhook"},
            "cache_result":"saved"}
@@ -9477,7 +9490,7 @@ async def _r21_test_mocked_impl_heal_no_patch_on_cleared():
                   "verify_archive_post_live":lambda s,p,label="",feed_ok=True: __import__("asyncio").sleep(0, result=(True,"live")),
                   "fetch_post_json":lambda s,pid,use_oauth=False: __import__("asyncio").sleep(0, result=None),
                   "resolve_post_media":lambda s,b,p,path="",label="": __import__("asyncio").sleep(0, result={"title":"T","author":"A","body":"b","media":[{"kind":"video","url":"https://vxreddit.net/r/TestSub/abc.mp4"}],"stats":{"ups":10,"comments":2},"crosspost":None,"op_comment":None,"youtube_url":None,"youtube_id":None,"youtube_live":False,"full_mode":True}),
-                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
+                  "load_posted":lambda: set(), "load_pending":lambda: {}, "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted), "save_pending":lambda p: None, "load_posted_messages":lambda: {}, "save_posted_messages":lambda m: None, "fetch_arctic_subreddit_posts":lambda s,sub,after_epoch=None,label="": __import__("asyncio").sleep(0, result=[]),
                   },
            "env":{"DISCORD_WEBHOOK_URL":"https://discord.test/webhook","WEBHOOK_REDDIT_TESTSUB":"https://discord.test/webhook"},
            "cache_result":"saved"}
@@ -9501,7 +9514,7 @@ async def _r21_test_finalization_not_overwrite():
                   "fetch_combined_feed":lambda s: asyncio.sleep(0, result=_F()),
                   "load_posted":lambda: set(),
                   "load_pending":lambda: {},
-                  "save_posted":lambda posted, keep_newest=frozenset(): (_ for _ in ()).throw(RuntimeError("fail after candidates")),
+                  "save_posted":lambda posted, keep_newest=frozenset(), touch=frozenset(): (_ for _ in ()).throw(RuntimeError("fail after candidates")),
                   "save_pending":lambda p: None,
                   "load_posted_messages":lambda: {},
                   "save_posted_messages":lambda m: None,
@@ -9918,7 +9931,7 @@ async def _check_r86_all_fixes():
             "create_discohook_share": lambda s, p, l: asyncio.sleep(0, result=None),
             "load_posted": lambda: {"TestSub_seed00"},
             "load_pending": lambda: dict(pending_9651),
-            "save_posted": lambda posted, keep_newest=frozenset(): set(posted),
+            "save_posted": lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted),
             "save_pending": lambda p: None,
             "load_posted_messages": lambda: {},
             "save_posted_messages": lambda m: None,
@@ -11413,7 +11426,8 @@ check("r95: the summary reports the probe's outcome (live / held / unverified) a
       and "arctic-lookup: 5" in _r95_summary,
       [ln for ln in _r95_summary.splitlines() if "Liveness" in ln or "Probe" in ln][:4])
 check("r95: the summary shows dedup-cache pressure and cap evictions",
-      "- Dedup cache: 1019 key(s), 1 dropped at the cap this run" in _r95_summary,
+      "- Dedup cache: 1019 key(s), 1 least-recently-seen key(s) evicted this run"
+      in _r95_summary,
       [ln for ln in _r95_summary.splitlines() if "Dedup cache" in ln])
 check("r95: a 0/26 Redlib run is called out in the summary instead of being buried",
       "no Redlib mirror answered this run" in _r95_summary,
@@ -12088,7 +12102,7 @@ async def _r98_main_cases():
                     (v3, "load_posted", lambda: {"OtherSub_zzz"}),
                     (v3, "load_pending", lambda: copy.deepcopy(pending)),
                     (v3, "load_posted_messages", lambda: {}),
-                    (v3, "save_posted", lambda keys, fresh: set(keys)),
+                    (v3, "save_posted", lambda keys, fresh, touch=frozenset(): set(keys)),
                     (v3, "save_pending", lambda p: saved_pending.append(copy.deepcopy(p))),
                     (v3, "save_posted_messages", lambda rec: None),
                     (v3, "get_webhook_for_subreddit",
@@ -12880,7 +12894,7 @@ async def _r108c_main():
         v3.create_discohook_share = lambda s, p, l: asyncio.sleep(0, result=None)
         v3.load_posted = lambda: {"AnantaLeaks_seed"}
         v3.load_pending = lambda: pending
-        v3.save_posted = lambda posted, keep_newest=frozenset(): saved.setdefault("posted", set(posted)) or set(posted)
+        v3.save_posted = lambda posted, keep_newest=frozenset(), touch=frozenset(): saved.setdefault("posted", set(posted)) or set(posted)
         v3.save_pending = lambda p: saved.__setitem__("pending", dict(p))
         v3.load_posted_messages = lambda: {}
         v3.save_posted_messages = lambda m: None
@@ -15146,6 +15160,422 @@ check("r130: the link-video guide documents both providers' routes and evidence"
           and "EmbedEZ" in open(_r130_guide, encoding="utf-8").read()
           and "403" in open(_r130_guide, encoding="utf-8").read()))
 
+
+# ---------------------------------------------------------------------------
+# ROUND 132 (2026-12-26) — dedup retention is SEEN-LRU, not newest-id
+# ---------------------------------------------------------------------------
+# Live evidence (uesu/wvkhabh2s22, 2026-12-25): the RSS fleet answered with
+# 41 entries for Wuthering_Waves; 17 of them were OLD status ids (reposts link
+# to the ORIGINAL status). The run posted all 17, the per-account trim kept
+# exactly 250 of 267 by NEWEST TWEET ID, so the just-posted old ids were the
+# first to go — and were posted again the next time an instance served them.
+# Cache-commit history shows the loop verbatim: +17 / -17 on alternating runs
+# (20:21, 22:01, 22:21, 22:41, 23:11 UTC). Seen-LRU makes that impossible: a
+# key the fleet still lists is stamped today, so it outranks every key that is
+# no longer reachable.
+_r132x = load_module("smoke_x_v3_r132", "testing area/twitter_v3.py")
+_r132_cwd = os.getcwd()
+_r132_tmp = tempfile.mkdtemp()
+try:
+    os.chdir(_r132_tmp)
+    _r132_today = _r132x._dedup_today()
+    _r132_old = {f"Wuthering_Waves_{1957291419384631500 + i}" for i in range(17)}
+    _r132_base = {f"Wuthering_Waves_{2111000000000000000 + i}" for i in range(233)}
+    with open(_r132x.CACHE_FILE, "w", encoding="utf-8") as _fh:
+        json.dump(sorted(_r132_old | _r132_base), _fh, indent=2)  # legacy LIST
+    _r132_posted = _r132x.load_posted_urls()
+    check("r132: a legacy key list still loads as a full cache guard",
+          _r132_posted == _r132_old | _r132_base, str(len(_r132_posted)))
+    check("r132: legacy keys migrate to the v2 seen-map one day behind "
+          "(nothing this run lists can be older than them)",
+          set(_r132x._SEEN_DAYS) == _r132_posted
+          and set(_r132x._SEEN_DAYS.values()) == {_r132_today - 1})
+
+    # RUN 1 — the 17 old ids are uncached, get posted, and the fleet lists them.
+    _r132_posted |= _r132_old
+    _r132_saved1 = _r132x.save_posted_urls(
+        _r132_posted, frozenset(_r132_old), touch=frozenset(_r132_old))
+    check("r132: keys posted this run survive their own save (round-34 rule kept)",
+          _r132_old <= _r132_saved1, str(len(_r132_old - _r132_saved1)))
+    check("r132: the save is a v2 seen-map with a version tag (mergeable shape)",
+          set(json.loads(open(_r132x.CACHE_FILE, encoding="utf-8").read()))
+          == {"version", "seen"})
+
+    # RUN 2 — THE PRODUCTION LOOP. Nothing new is posted and the fleet lists
+    # NOTHING. The 267-key account must trim 17 keys; the pre-round-132 code
+    # trimmed the newest-ID floor, i.e. exactly the 17 old ids just posted.
+    _r132_posted2 = _r132x.load_posted_urls()
+    _r132_saved2 = _r132x.save_posted_urls(_r132_posted2, frozenset())
+    check("r132: the 17 just-posted OLD ids survive the next run's trim "
+          "(they were re-posted every other run before this fix)",
+          _r132_old <= _r132_saved2, str(sorted(_r132_old - _r132_saved2)[:3]))
+    check("r132: the trim drops the least-recently-seen keys instead "
+          "(legacy keys first — never a key posted or listed today)",
+          len(_r132_saved2) == _r132x.MAX_CACHE_SIZE_PER_ACCOUNT
+          and (_r132_posted2 - _r132_saved2) <= _r132_base,
+          str(sorted(_r132_posted2 - _r132_saved2)[:3]))
+
+    # RUN 3 — the fleet keeps serving them: still cached, still not re-posted.
+    _r132_posted3 = _r132x.load_posted_urls()
+    _r132_saved3 = _r132x.save_posted_urls(
+        _r132_posted3, frozenset(), touch=frozenset(_r132_old))
+    check("r132: re-listed ids stay cached across runs (no re-post loop)",
+          _r132_old <= _r132_saved3)
+
+    # RUN 4 — archive rotation (the realistic 41-entry window): 40 uncached
+    # archive ids arrive while 41 cached ids are still listed. The trim must
+    # drop UNLISTED keys only.
+    _r132_listed = frozenset(sorted(_r132_saved3 - _r132_old)[:41])
+    _r132_new = {f"Wuthering_Waves_{2140000000000000000 + i}" for i in range(40)}
+    _r132_saved4 = _r132x.save_posted_urls(_r132_saved3 | _r132_new,
+                                           frozenset(_r132_new), touch=_r132_listed)
+    check("r132: eviction never removes a key this run still lists",
+          not (_r132_saved3 - _r132_saved4) & set(_r132_listed),
+          str(sorted((_r132_saved3 - _r132_saved4) & set(_r132_listed))[:3]))
+    check("r132: a rotated-in archive window keeps every listed key",
+          _r132_old <= _r132_saved4 and set(_r132_listed) <= _r132_saved4)
+
+    # A quiet run must stay byte-identical (round 30: no junk cache commits).
+    _r132_bytes_a = open(_r132x.CACHE_FILE, encoding="utf-8").read()
+    _r132x.save_posted_urls(_r132x.load_posted_urls(), frozenset())
+    _r132_bytes_b = open(_r132x.CACHE_FILE, encoding="utf-8").read()
+    check("r132: a quiet run re-saves byte-identical bytes (day-granular stamps)",
+          _r132_bytes_a == _r132_bytes_b)
+finally:
+    os.chdir(_r132_cwd)
+    shutil.rmtree(_r132_tmp, ignore_errors=True)
+
+check("r132: X dedup grouping splits on the LAST underscore "
+      "(PomPom_HonkaiSR / SilverPalace_EN are one account each, not prefixes)",
+      _r132x._dedup_group("PomPom_HonkaiSR_2100555373073797461") == "PomPom_HonkaiSR"
+      and _r132x._dedup_group("SilverPalace_EN_2100555373073797461") == "SilverPalace_EN"
+      and _r132x._count_by_group({"PomPom_HonkaiSR_1", "PomPom_HonkaiSR_2",
+                                  "SilverPalace_EN_3"})
+      == {"PomPom_HonkaiSR": 2, "SilverPalace_EN": 1})
+_r132_quota = _r132x._shrink_posted_urls(
+    {f"PomPom_HonkaiSR_{2111000000000000000 + i}" for i in range(300)}
+    | {f"SilverPalace_EN_{2111000000000000000 + i}" for i in range(300)})
+check("r132: the per-account quota applies per REAL account "
+      "(two 300-key underscored accounts keep 250 each, not one merged bucket)",
+      sum(1 for k in _r132_quota if k.startswith("PomPom_HonkaiSR_")) == 250
+      and sum(1 for k in _r132_quota if k.startswith("SilverPalace_EN_")) == 250,
+      str(len(_r132_quota)))
+
+_r132_broken_tmp = tempfile.mkdtemp()
+_r132_broken_cwd = os.getcwd()
+try:
+    os.chdir(_r132_broken_tmp)
+    with open("posted_tweets.json", "w", encoding="utf-8") as _fh:
+        _fh.write("{broken")
+    check("r132: an unreadable cache is an empty guard, never a silent crash",
+          _r132x.load_posted_urls() == set())
+    with open("posted_tweets.json", "w", encoding="utf-8") as _fh:
+        json.dump({"some_future_shape": ["A_1"]}, _fh)
+    check("r132: an unknown dict shape keeps its keys at day 0 "
+          "(never drops the duplicate guard wholesale)",
+          _r132x.load_posted_urls() == {"some_future_shape"})
+finally:
+    os.chdir(_r132_broken_cwd)
+    shutil.rmtree(_r132_broken_tmp, ignore_errors=True)
+
+# ---- Reddit twin: four subs sat at exactly the 250-key cap in production.
+_r132r = load_module("smoke_reddit_v3_r132", "testing area/reddit_main_v3.py")
+_r132r_cwd = os.getcwd()
+_r132r_tmp = tempfile.mkdtemp()
+try:
+    os.chdir(_r132r_tmp)
+    _r132r_old = {f"Genshin_Impact_Leaks_1w{i:05d}" for i in range(17)}
+    _r132r_base = {f"Genshin_Impact_Leaks_1x{i:05d}" for i in range(233)}
+    with open(_r132r.CACHE_FILE, "w", encoding="utf-8") as _fh:
+        json.dump(sorted(_r132r_old | _r132r_base), _fh, indent=2)
+    _r132r_posted = _r132r.load_posted()
+    _r132r_posted |= _r132r_old
+    _r132r_save1 = _r132r.save_posted(_r132r_posted, frozenset(_r132r_old),
+                                      touch=frozenset(_r132r_old))
+    _r132r_save2 = _r132r.save_posted(_r132r.load_posted(), frozenset())
+    check("r132r: the Reddit twin keeps a newly posted key that sorts below "
+          "the quota floor (the X loop could not happen here either)",
+          _r132r_old <= _r132r_save1 and _r132r_old <= _r132r_save2,
+          str(sorted(_r132r_old - _r132r_save2)[:3]))
+    check("r132r: Reddit retention also keeps the per-sub cap",
+          len(_r132r_save2) == _r132r.MAX_CACHE_SIZE_PER_SUB,
+          str(len(_r132r_save2)))
+finally:
+    os.chdir(_r132r_cwd)
+    shutil.rmtree(_r132r_tmp, ignore_errors=True)
+
+check("r132r: Reddit groups by subreddit exactly as before (last underscore)",
+      _r132r._dedup_group("Genshin_Impact_Leaks_1wqhmw1") == "Genshin_Impact_Leaks"
+      and _r132r._dedup_group("AnantaLeaks_1wqphp3") == "AnantaLeaks")
+
+# ---- The workflow cache-recovery merge must union seen-maps (max day), never
+# "ours wins wholesale": the live tip can hold keys this run never saw.
+_r132_seen_theirs = {"version": 2, "seen": {"A_1": 100, "A_2": 100, "B_3": 99}}
+_r132_seen_ours = {"version": 2, "seen": {"A_1": 101, "C_4": 101}}
+_r132_merged = _r61_mod.merge_values(_r132_seen_theirs, _r132_seen_ours)
+check("r132: the cache merge is a union of dedup keys with the newest seen-day",
+      _r132_merged == {"version": 2,
+                       "seen": {"A_1": 101, "A_2": 100, "B_3": 99, "C_4": 101}},
+      json.dumps(_r132_merged))
+check("r132: the merge identifies the v2 seen-map shape",
+      _r61_mod.is_seen_map(_r132_seen_theirs) and _r61_mod.is_seen_map(_r132_seen_ours)
+      and not _r61_mod.is_seen_map({"Genshin_Impact_Leaks_1wwyure": {"first_seen": 1.0}}))
+_r132_half = _r61_mod.merge_values(["A_1", "A_2"], {"version": 2, "seen": {"A_2": 5, "B_3": 4}})
+check("r132: a half-migrated cache pair (legacy list + v2 map) still unions keys",
+      _r132_half == {"version": 2, "seen": {"A_1": 0, "A_2": 5, "B_3": 4}},
+      json.dumps(_r132_half))
+with _r61_tmp.TemporaryDirectory() as _r132_d:
+    _r132_ours_dir = os.path.join(_r132_d, "ours"); os.mkdir(_r132_ours_dir)
+    _r132_repo_dir = os.path.join(_r132_d, "repo"); os.mkdir(_r132_repo_dir)
+    with open(os.path.join(_r132_repo_dir, "posted_tweets.json"), "w") as _fh:
+        json.dump(_r132_seen_theirs, _fh)
+    with open(os.path.join(_r132_ours_dir, "posted_tweets.json"), "w") as _fh:
+        json.dump(_r132_seen_ours, _fh)
+    with open(os.path.join(_r132_repo_dir, "media_heal_carry.json"), "w") as _fh:
+        json.dump({}, _fh)
+    with open(os.path.join(_r132_ours_dir, "media_heal_carry.json"), "w") as _fh:
+        json.dump({}, _fh)
+    _r132_run = _r61_sp.run(
+        [sys.executable, _r61_script, _r132_ours_dir, _r132_repo_dir,
+         "posted_tweets.json", "media_heal_carry.json"],
+        capture_output=True, text=True)
+    _r132_on_disk = json.load(open(os.path.join(_r132_repo_dir, "posted_tweets.json")))
+    check("r132: the exact X recovery CLI merges seen-maps without losing keys",
+          _r132_run.returncode == 0 and _r132_on_disk == _r132_merged,
+          _r132_run.stderr[:200])
+
+# ---- Engine/reporting polish shipped with the fix (same round, verified here
+# so a later refactor cannot silently drop it).
+_r132_x_src = open(os.path.join(ROOT, "testing area", "twitter_v3.py"),
+                   encoding="utf-8").read()
+_r132_r_src = open(os.path.join(ROOT, "testing area", "reddit_main_v3.py"),
+                   encoding="utf-8").read()
+check("r132: feed dates convert as UTC (timegm, not a local-time mktime)",
+      "calendar.timegm(published_parsed)" in _r132_x_src
+      and "calendar.timegm(published_parsed)" in _r132_r_src
+      and "calendar.timegm(updated_parsed)" in _r132_r_src
+      and "time.mktime(published_parsed)" not in _r132_x_src
+      and "time.mktime(published_parsed)" not in _r132_r_src)
+check("r132: the Discord POST carries an explicit timeout (no 5-minute default)",
+      "timeout=aiohttp.ClientTimeout(total=15)) as resp" in _r132_x_src)
+check("r132: the X run summary reports the dedup-retention counters",
+      all(field in _r132_x_src for field in
+          ("cache_evicted=", "cache_relisted_dropped=", "cache_seen=")))
+check("r132: the X save verifies the LISTING half of the dedup invariant too",
+      "re_listed_dropped = (seen_this_run & posted_urls) - saved" in _r132_x_src
+      and "key(s) still listed " in _r132_x_src
+      and "by this run's feeds are MISSING from the saved dedup cache" in _r132_x_src)
+check("r132: the Reddit run records keys the cap could not keep, for the summary",
+      'run_stats["dedup_cache_relisted_dropped"]' in _r132_r_src)
+check("r132: media-heal records share the dedup key parser (one separator rule)",
+      '"account": _dedup_group(key)' in _r132_x_src)
+
+# Dev-only docs: the production repositories receive `testing area/`, `tests/`
+# and `.github/` but never README/AGENTS/docs/.env.example (sync_prod.py rule),
+# so each check is skipped, not failed, when the file is absent.
+for _r132_doc, _r132_needles in (
+        ("README.md", ("seen-LRU", "least-recently-seen")),
+        ("docs/CHANGELOG.md", ("seen-LRU", "1957291419384631565")),
+        (".env.example", ("SEEN-LRU",)),
+        ("AGENTS.md", ("SEEN-LRU",))):
+    _r132_doc_path = os.path.join(ROOT, _r132_doc)
+    _r132_doc_src = (open(_r132_doc_path, encoding="utf-8").read()
+                     if os.path.exists(_r132_doc_path) else "")
+    check(f"r132: {_r132_doc} documents the seen-LRU retention rule "
+          f"(skipped where the file is dev-only)",
+          (not _r132_doc_src)
+          or all(n in _r132_doc_src for n in _r132_needles),
+          _r132_doc)
+with open(os.path.join(ROOT, ".github/workflows/twitter_monitor.yml"),
+          encoding="utf-8") as _fh:
+    _r132_wf = _fh.read()
+check("r132: the X issue summary explains seen-LRU and surfaces the new counters",
+      "SEEN-LRU" in _r132_wf and "cache_evicted" in _r132_wf
+      and "cache_relisted_dropped" in _r132_wf
+      and "listed THIS RUN could not be kept" in _r132_wf)
+_r132_renderer = open(os.path.join(ROOT, ".github/scripts/render_reddit_summary.py"),
+                      encoding="utf-8").read()
+check("r132: the Reddit summary calls out keys the cap could not keep",
+      "dedup_cache_relisted_dropped" in _r132_renderer
+      and "raise MAX_CACHE_SIZE_PER_SUB" in _r132_renderer)
+
+# ---- Whole-repository audit (round 132 follow-up): a dev-only doc must not name
+# a mirror the engine no longer has. Round 126 cut the Redlib fleet to two hosts
+# and deleted the DogWAF token, yet PRIVACY_POLICY.md and TERMS_OF_SERVICE.md
+# still listed the 28-host fleet and the token-gated host months later. The
+# guard is the doc twin of r119's README-to-workflow rule; it skips (never
+# fails) wherever the dev-only files are absent, so the production layout stays
+# green.
+_r132_redlib_hosts = {re.sub(r"^https?://", "", _h).rstrip("/")
+                      for _h in getattr(_r132r, "REDDIT_RSS_INSTANCES", [])}
+check("r132: the Reddit engine still has the round-126 two-host Redlib fleet",
+      len(_r132_redlib_hosts) == 2, sorted(_r132_redlib_hosts))
+for _r132_doc in ("README.md", "PRIVACY_POLICY.md", "TERMS_OF_SERVICE.md", ".env.example"):
+    _r132_doc_path = os.path.join(ROOT, _r132_doc)
+    _r132_doc_src = (open(_r132_doc_path, encoding="utf-8").read()
+                     if os.path.exists(_r132_doc_path) else "")
+    _r132_named = set(re.findall(r"redlib[-.\w]*\.[a-z]{2,}", _r132_doc_src)) \
+        - {"redlib-org/redlib"}
+    check(f"r132: {_r132_doc} names only Redlib hosts the engine still has "
+          f"(no retired mirror, no removed token host)",
+          (not _r132_doc_src) or _r132_named <= _r132_redlib_hosts,
+          sorted(_r132_named - _r132_redlib_hosts))
+
+# ---- End-to-end: run the REAL X main() twice against a fake fleet.
+# Run 1 replays production (250-key account, 41-entry feed, 17 old ids that are
+# not cached). Run 2 is the following tick with the same feed: it must post
+# NOTHING, because the 17 ids are now cached and were not evicted by the trim.
+class _R132Entry:
+    def __init__(self, link):
+        self.link = link
+        self.value = link
+
+    def get(self, key, default=None):
+        if key in ("link", "id"):
+            return self.link
+        return default
+
+
+class _R132Feed:
+    def __init__(self, links):
+        self.entries = [_R132Entry(link) for link in links]
+        self.feed = {}
+
+
+class _R132Resp:
+    status = 204
+
+    async def json(self):
+        return {}
+
+    async def text(self):
+        return ""
+
+
+class _R132PostCtx:
+    def __init__(self, resp):
+        self.resp = resp
+
+    async def __aenter__(self):
+        return self.resp
+
+    async def __aexit__(self, *exc):
+        return False
+
+
+class _R132Session:
+    posts = []
+
+    def __init__(self, *a, **k):
+        pass
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        return False
+
+    def post(self, url, json=None, timeout=None):
+        _R132Session.posts.append(url)
+        return _R132PostCtx(_R132Resp())
+
+
+async def _r132_feed(session, account):
+    return _R132Feed(_r132_links)
+
+
+async def _r132_details(session, account, tweet_id, lang_suffix=""):
+    return {"author": {"screen_name": account, "name": "Test"},
+            "text": "hello", "lang": "en", "replies": 0, "retweets": 0,
+            "likes": 0, "views": "1", "created_at": "2026-12-25T20:00:00Z"}
+
+
+async def _r132_media(session, tweet):
+    return [], []
+
+
+async def _r132_no_og(session, url):
+    return None
+
+
+async def _r132_heal(session, queue):
+    return []
+
+
+async def _r132_carry(session, records, leftovers):
+    return {}
+
+
+_r132_x2 = load_module("smoke_x_v3_r132_main", "testing area/twitter_v3.py")
+_r132_main_tmp = tempfile.mkdtemp()
+_r132_main_cwd = os.getcwd()
+_r132_env_backup = {k: os.environ.pop(k, None) for k in ("TEST_TWEET_ID", "FORCE_TEST_TWEET")}
+try:
+    os.chdir(_r132_main_tmp)
+    _r132_old_ids = [str(1957291419384631500 + i) for i in range(17)]
+    _r132_recent_ids = [str(2111000000000000000 + i) for i in range(24)]
+    _r132_legacy = [f"Wuthering_Waves_{2111000000000000000 + i}" for i in range(250)]
+    with open("posted_tweets.json", "w", encoding="utf-8") as _fh:
+        json.dump(sorted(_r132_legacy), _fh, indent=2)          # legacy v1 list
+    _r132_links = [f"https://x.com/Wuthering_Waves/status/{tid}"
+                   for tid in _r132_old_ids + _r132_recent_ids]
+    with patch.multiple(
+            _r132_x2,
+            ACCOUNTS=["Wuthering_Waves"],
+            twitter_proxy=None,
+            fetch_working_feed=_r132_feed,
+            fetch_tweet_details=_r132_details,
+            collect_media=_r132_media,
+            fetch_og_image=_r132_no_og,
+            build_v3_payload=lambda *a, **k: {"content": "card"},
+            get_webhook_for_account=lambda account: "https://discord.test/hook",
+            should_force_cached_test_tweet=lambda **k: False,
+            heal_eligible_items=lambda created: [],
+            heal_unresolved_media=_r132_heal,
+            carry_over_media_heal=_r132_carry,
+            load_media_heal_pending=lambda: {},
+            save_media_heal_pending=lambda carried: None,
+            aiohttp=types.SimpleNamespace(
+                ClientSession=_R132Session,
+                ClientTimeout=staticmethod(lambda total=None: None))), \
+            patch.object(_r132_x2.asyncio, "sleep", AsyncMock()):
+        asyncio.run(_r132_x2.main())
+        _r132_run1_posts = len(_R132Session.posts)
+        _r132_run1_cache = json.load(open("posted_tweets.json", encoding="utf-8"))
+        asyncio.run(_r132_x2.main())
+        _r132_run2_posts = len(_R132Session.posts) - _r132_run1_posts
+        _r132_run2_cache = json.load(open("posted_tweets.json", encoding="utf-8"))
+finally:
+    os.chdir(_r132_main_cwd)
+    shutil.rmtree(_r132_main_tmp, ignore_errors=True)
+    for _k, _v in _r132_env_backup.items():
+        if _v is not None:
+            os.environ[_k] = _v
+
+check("r132: the real X main() posts the 17 uncached OLD ids on the first tick",
+      _r132_run1_posts == 17, str(_r132_run1_posts))
+check("r132: the SECOND tick with the same 41-entry feed posts NOTHING "
+      "(production re-posted all 17 every other run)",
+      _r132_run2_posts == 0, str(_r132_run2_posts))
+check("r132: the 17 ids are still cached after both ticks",
+      all(f"Wuthering_Waves_{tid}" in _r132_run2_cache["seen"] for tid in _r132_old_ids))
+check("r132: the live cache is a v2 seen-map and the account stays within cap",
+      _r132_run2_cache["version"] == 2
+      and len(_r132_run2_cache["seen"]) == _r132_x2.MAX_CACHE_SIZE_PER_ACCOUNT,
+      str(len(_r132_run2_cache["seen"])))
+check("r132: the trim paid for the 17 new keys with legacy keys no feed listed",
+      len(set(_r132_legacy) - set(_r132_run2_cache["seen"])) == 17,
+      str(len(set(_r132_legacy) - set(_r132_run2_cache["seen"]))))
+_r132_doc_record = os.path.join(ROOT, "docs", "history", "ROUND_132.md")
+_r132_doc_src = (open(_r132_doc_record, encoding="utf-8").read()
+                 if os.path.exists(_r132_doc_record) else "")
+check("r132: the decision record keeps the production evidence "
+      "(skipped where docs/ is dev-only)",
+      (not _r132_doc_src)
+      or all(n in _r132_doc_src for n in
+             ("1957291419384631565", "+17", "−17", "seen-LRU",
+              "nitter.mizuki.st", "timegm")),
+      _r132_doc_record)
 
 if failures:
     print(f"SMOKE TEST FAILURES ({len(failures)}): {failures}")

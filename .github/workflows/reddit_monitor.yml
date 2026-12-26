@@ -148,6 +148,8 @@ jobs:
           PENDING_RECHECK_SECONDS: ${{ vars.PENDING_RECHECK_SECONDS }}
           FRESH_HOLD_SECONDS: ${{ vars.FRESH_HOLD_SECONDS }}
           # Dedup retention and per-run flood cap (round 34; all optional).
+          # Round 132: retention is SEEN-LRU — the caps bound the cache, they
+          # no longer decide WHICH key dies (least-recently-seen does).
           MAX_CACHE_SIZE_PER_SUB: ${{ vars.MAX_CACHE_SIZE_PER_SUB }}
           MAX_CACHE_SIZE_TOTAL: ${{ vars.MAX_CACHE_SIZE_TOTAL }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN }}
@@ -201,6 +203,14 @@ jobs:
           #   ARCTIC_RESTORE_MIN_SECONDS=1800 a hold must be this old before the archive may reopen it
           ARCTIC_MIN_SPACING: ${{ vars.ARCTIC_MIN_SPACING }}
           ARCTIC_RETRY_BUDGET: ${{ vars.ARCTIC_RETRY_BUDGET }}
+          # Stale-listing reclaim + archived-count fallback (round 95 / 83c).
+          # Documented in README, so they must be settable as repo Variables.
+          #   STALE_SNAPSHOT_TICKS=3   consecutive own-feed ticks before a reclaim
+          #   RECLAIM_MAX_PER_RUN=5    archive re-reads for reclaim per run (0 = off)
+          #   ALLOW_ARCHIVED_COUNTS=0  1 = render archived Arctic counts when live stats are absent
+          STALE_SNAPSHOT_TICKS: ${{ vars.STALE_SNAPSHOT_TICKS }}
+          RECLAIM_MAX_PER_RUN: ${{ vars.RECLAIM_MAX_PER_RUN }}
+          ALLOW_ARCHIVED_COUNTS: ${{ vars.ALLOW_ARCHIVED_COUNTS }}
           ARCTIC_RESTORE_MAX_PER_RUN: ${{ vars.ARCTIC_RESTORE_MAX_PER_RUN }}
           ARCTIC_RESTORE_MIN_SECONDS: ${{ vars.ARCTIC_RESTORE_MIN_SECONDS }}
           # Round 49 (2026-10-01): the three media proxies are queried

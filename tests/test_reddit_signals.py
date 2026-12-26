@@ -223,7 +223,7 @@ async def _run_main_case(age_seconds=120, listing=(("abc123",), 600),
         v3.create_discohook_share = lambda session, payload, label: _async_return(None)
         v3.load_posted = lambda: ({"TestSub_abc123"} if cached else set())
         v3.load_pending = lambda: pending
-        v3.save_posted = lambda posted, keep_newest=frozenset(): set(posted)
+        v3.save_posted = lambda posted, keep_newest=frozenset(), touch=frozenset(): set(posted)
         v3.save_pending = lambda p: None
         v3.load_posted_messages = lambda: {}
         v3.save_posted_messages = lambda m: None

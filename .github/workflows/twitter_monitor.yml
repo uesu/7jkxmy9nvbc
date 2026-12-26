@@ -377,10 +377,22 @@ jobs:
               echo "- engine: unavailable (no V3 SUMMARY line — the engine did not reach the end of its run, so per-run post/skip counts are unknown)"
             fi
             echo "- cache behavior: keys already in posted_tweets.json are skipped; uncached entries are eligible regardless of tweet age."
-            echo "- cache retention is bounded by MAX_CACHE_SIZE_PER_ACCOUNT and MAX_CACHE_SIZE_TOTAL; only retained keys can guarantee a duplicate skip."
+            echo "- cache retention is SEEN-LRU (round 132): a key is stamped with the UTC day it was posted or last listed by any feed, and eviction always drops the least-recently-seen key — an id the fleet keeps serving (reposts link to the ORIGINAL status id, fallback instances serve archive windows) cannot fall below the quota floor while it is still listed."
+            echo "- retention is bounded by MAX_CACHE_SIZE_PER_ACCOUNT and MAX_CACHE_SIZE_TOTAL; only retained keys can guarantee a duplicate skip."
             cache_pressure=$(grep -o 'dedup cache near cap:.*' twitter_monitor.log 2>/dev/null | tail -n 1 || true)
             if [ -n "$cache_pressure" ]; then
               echo "- cache near-cap warning: ${cache_pressure#dedup cache near cap: }"
+            fi
+            if grep -q 'key(s) listed THIS RUN could not be kept' twitter_monitor.log 2>/dev/null; then
+              echo "- WARNING: one run listed more keys than MAX_CACHE_SIZE_PER_ACCOUNT — those keys can be re-posted when a listing serves them again. Raise the cap."
+            fi
+            if [ -n "$v3_summary" ]; then
+              for _cache_field in cache_evicted cache_relisted_dropped cache_seen; do
+                _cache_value=$(printf '%s' "$v3_summary" | sed -nE "s/.*${_cache_field}=([0-9]+).*/\\1/p")
+                if [ -n "$_cache_value" ]; then
+                  echo "- ${_cache_field}: ${_cache_value}"
+                fi
+              done
             fi
             if [ -n "$v3_summary" ]; then
               engine_posted=$(printf '%s' "$v3_summary" | sed -nE 's/.*posted=([0-9]+).*/\1/p')

@@ -108,6 +108,7 @@ import os
 import re
 import json
 import time
+import calendar
 import html as html_lib
 import asyncio
 import logging
@@ -153,10 +154,35 @@ CACHE_FILE = "posted_tweets.json"
 # before HonkaiNA / PomPom_HonkaiSR / TYPEII_EN / Wuthering_Waves) would be
 # evicted on every save — the same 2026-09-28 AnantaLeaks re-post loop on
 # Reddit, latent here (the cache was at ~143/500 keys when round 34 landed).
-# Retention is now PER-ACCOUNT, newest-first (numeric tweet ids sort
-# chronologically within an account), with a generous global backstop.
-# Both are overridable via repo Variables. (The retired constant itself was
-# removed in the round-76 housekeeping pass — nothing referenced it.)
+# Round 34 replaced that with PER-ACCOUNT retention, newest tweet id first,
+# plus a generous global backstop.
+#
+# Round 132 (2026-12-26): newest-ID retention is itself a re-post loop once an
+# account sits at its quota and the fleet hands back OLD status ids. Nitter RSS
+# links point at the ORIGINAL author's status (see the round-13 repost note), so
+# a repost — or a fallback instance serving an archive window — yields an id
+# that is OLDER than everything already cached. Such a key is posted, kept for
+# exactly one save by `keep_newest`, then evicted by the next run's trim because
+# it sorts below the quota floor. The feed still lists it, so it is "new" again:
+# posted, evicted, posted… Production proof (uesu/wvkhabh2s22, 2026-12-25):
+# `Wuthering_Waves_1957291419384631565` and 16 siblings were re-added and
+# re-evicted on alternating runs between 20:21 and 23:21 UTC (the run log shows
+# `posted=17` followed by `evicted 17 oldest key(s)` naming the same keys), and
+# Discord showed the same cards every ~10-70 minutes.
+#
+# Retention is now SEEN-LRU, not id-ordered: every key that is still listed by
+# any feed this run is refreshed to today, and eviction always drops the
+# least-recently-seen key of the group. A repeatedly re-listed id therefore
+# cannot be evicted while it is still reachable — the loop above is
+# structurally impossible, not merely rarer. Keys that no longer appear in any
+# feed are the only ones that age out. `MAX_CACHE_SIZE_PER_ACCOUNT` and
+# `MAX_CACHE_SIZE_TOTAL` stay overridable via repo Variables.
+#
+# Cache file shape (v2, migrated transparently from the legacy key list):
+#   {"version": 2, "seen": {"{account}_{tweet_id}": <UTC day number>}}.
+# The day (int(time.time() // 86400)) is deliberately coarse: values change at
+# most once per key per day, so a quiet run still rewrites a byte-identical
+# file and creates no cache commit (round 30).
 # ---------------------------------------------------------------------------
 # ■ GHA-SAFE ENV READER (round 49b, 2026-10-01)
 # A repository Variable wired as `VAR: ${{ vars.VAR }}` arrives as an EMPTY
@@ -179,6 +205,34 @@ def _env_int(name: str, default: int) -> int:
 
 MAX_CACHE_SIZE_PER_ACCOUNT = _env_int("MAX_CACHE_SIZE_PER_ACCOUNT", 250)
 MAX_CACHE_SIZE_TOTAL = _env_int("MAX_CACHE_SIZE_TOTAL", 10000)
+DEDUP_CACHE_VERSION = 2
+
+
+def _dedup_today() -> int:
+    """UTC day number used as the seen-stamp (see the CACHE_FILE note)."""
+    return int(time.time() // 86400)
+
+
+def _dedup_group(key: str) -> str:
+    """Account of a `{account}_{tweet_id}` dedup key.
+
+    Tweet ids are bare digits, so the LAST underscore is the only correct
+    separator — handles are allowed to contain one (`PomPom_HonkaiSR`,
+    `SilverPalace_EN`). Round 132: `partition("_")[0]` grouped those under
+    "PomPom"/"SilverPalace", so their quotas and the near-cap warning were
+    reported per PREFIX rather than per account.
+    """
+    group = key.rsplit("_", 1)[0]
+    return group or key
+
+
+def _count_by_group(keys) -> dict:
+    """Per-account key counts (near-cap warning + diagnostics)."""
+    counts: dict = {}
+    for key in keys:
+        group = _dedup_group(key)
+        counts[group] = counts.get(group, 0) + 1
+    return counts
 
 # Entries are not age-filtered: the durable posted_tweets.json cache is the
 # duplicate guard, and older unseen feed items remain eligible for delivery.
@@ -608,71 +662,150 @@ def get_webhook_for_account(account: str) -> str | None:
     return None
 
 
+_SEEN_DAYS: dict = {}
+
+
 def load_posted_urls() -> set:
-    if os.path.exists(CACHE_FILE):
-        try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
-                return set(json.load(f))
-        except Exception:
-            pass
+    """Load the dedup cache; returns the key SET, keeps seen-stamps in
+    `_SEEN_DAYS` (round 132 — see the CACHE_FILE note).
+
+    Accepts the v2 `{"version": 2, "seen": {key: day}}` shape and the legacy
+    bare list. Legacy keys are stamped YESTERDAY on migration: they are the
+    oldest keys with a known day, so the first pressure evicts them and never
+    a key this run actually listed (today) or posted (today). That ordering is
+    the whole point — see the CACHE_FILE note.
+    """
+    global _SEEN_DAYS
+    _SEEN_DAYS = {}
+    if not os.path.exists(CACHE_FILE):
+        return set()
+    try:
+        with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception as e:
+        logging.error(f"dedup cache: could not read {CACHE_FILE} ({e}) — "
+                      f"no keys are cached this run; every listed entry is "
+                      f"eligible for delivery. Restore the file before rerunning.")
+        return set()
+
+    today = _dedup_today()
+    if isinstance(raw, dict) and isinstance(raw.get("seen"), dict):
+        for key, day in raw["seen"].items():
+            if not isinstance(key, str) or not key:
+                continue
+            try:
+                _SEEN_DAYS[key] = int(day)
+            except (TypeError, ValueError):
+                _SEEN_DAYS[key] = 0
+        return set(_SEEN_DAYS)
+    if isinstance(raw, dict) and isinstance(raw.get("seen"), list):
+        # Half-written v2 shape ({"version": 2, "seen": [...]}) — treat the
+        # list as a legacy key list instead of caching "version"/"seen".
+        _SEEN_DAYS = {k: today - 1 for k in raw["seen"] if isinstance(k, str) and k}
+        logging.warning(f"dedup cache: v2 header with a key list in {CACHE_FILE} "
+                        f"— migrated its {len(_SEEN_DAYS)} key(s).")
+        return set(_SEEN_DAYS)
+    if isinstance(raw, dict):
+        # Unknown dict shape (hand-edited / future schema): keep its keys as
+        # cache hits at day 0 rather than dropping the guard wholesale.
+        logging.warning(f"dedup cache: unrecognised dict shape in {CACHE_FILE} "
+                        f"— keeping its {len(raw)} key(s) at day 0.")
+        _SEEN_DAYS = {k: 0 for k in raw if isinstance(k, str) and k}
+        return set(_SEEN_DAYS)
+    if isinstance(raw, list):
+        _SEEN_DAYS = {k: today - 1 for k in raw if isinstance(k, str) and k}
+        logging.info(f"dedup cache: migrated legacy key list "
+                     f"({len(_SEEN_DAYS)} key(s)) to v2 seen-map.")
+        return set(_SEEN_DAYS)
+    logging.error(f"dedup cache: {CACHE_FILE} is neither a key list nor a v2 "
+                  f"seen-map — no keys are cached this run.")
     return set()
 
 
-def _shrink_posted_urls(posted_urls: set, keep_newest: frozenset = frozenset()) -> set:
-    """Round 34 (2026-09-28): cap the dedup cache WITHOUT lexicographic
-    eviction (see the MAX_CACHE_SIZE_PER_ACCOUNT note).
+def _shrink_posted_urls(posted_urls: set, keep_newest: frozenset = frozenset(),
+                        touch: frozenset = frozenset()) -> set:
+    """Round 132: SEEN-LRU retention (see the CACHE_FILE note).
 
-    Pre-round-34 the save wrote `sorted(posted_urls)[-MAX_CACHE_SIZE:]`:
-    keys are `{account}_{tweet_id}`, so at the 500 cap that would drop the
-    alphabetically-FIRST account's keys (Ananta_EN) on every save — the same
-    silent re-post loop the Reddit engine hit live on 2026-09-28. Retention
-    now keeps the NEWEST MAX_CACHE_SIZE_PER_ACCOUNT keys of EACH account
-    (numeric tweet ids sort chronologically within an account), then applies
-    the MAX_CACHE_SIZE_TOTAL backstop. Keys in `keep_newest` (posted THIS
-    run) always survive, whatever else is trimmed.
+    Every key that is posted this run (`keep_newest`) or still listed by a
+    feed this run (`touch`) is stamped with today. Each account keeps its
+    `MAX_CACHE_SIZE_PER_ACCOUNT` most-recently-seen keys, then the global
+    `MAX_CACHE_SIZE_TOTAL` backstop is applied the same way, so an id that a
+    fallback instance keeps re-serving can never fall below the quota floor
+    while it is still reachable.
+
+    Round 34 (2026-09-28) history: the pre-round-34 `sorted(...)[-N:]` slice
+    was a LEXICOGRAPHIC eviction that dropped the alphabetically-first
+    account on every save; round 34 replaced it with newest-tweet-id-first,
+    which still evicted every freshly posted OLD id (round 132 evidence).
+    `keep_newest` keys survive whatever else is trimmed.
     """
+    global _SEEN_DAYS
+    today = _dedup_today()
+    # A key absent from the seen-map was added this run (e.g. posted or
+    # recovered from posted_messages) — it is fresh by definition.
+    days = {key: _SEEN_DAYS.get(key, today) for key in posted_urls}
+    for key in (frozenset(keep_newest) | frozenset(touch)):
+        if key in days:
+            days[key] = today
+
     by_acc: dict = {}
     for key in posted_urls:
-        by_acc.setdefault(key.partition("_")[0], []).append(key)
+        by_acc.setdefault(_dedup_group(key), []).append(key)
 
-    def _trim(keys: list, quota: int) -> list:
-        keys.sort()  # numeric tweet ids: chronological within an account
-        return keys[-quota:] if len(keys) > quota else keys
+    def _order(keys) -> list:
+        # Least-recently-seen first; the key is only a deterministic tiebreak
+        # (it no longer decides WHAT gets dropped, only the order within a day).
+        return sorted(keys, key=lambda k: (days[k], k))
 
     kept: set = set()
     evicted: set = set()
     for keys in by_acc.values():
-        kept.update(_trim(keys, MAX_CACHE_SIZE_PER_ACCOUNT))
-        if len(keys) > MAX_CACHE_SIZE_PER_ACCOUNT:
-            evicted.update(keys[:-MAX_CACHE_SIZE_PER_ACCOUNT])
-    # Global backstop (never expected to trigger: 5 accounts x 250 = 1250 << 10000).
+        ordered = _order(keys)
+        kept.update(ordered[-MAX_CACHE_SIZE_PER_ACCOUNT:])
+        if len(ordered) > MAX_CACHE_SIZE_PER_ACCOUNT:
+            evicted.update(ordered[:-MAX_CACHE_SIZE_PER_ACCOUNT])
+    # Global backstop (never expected to trigger: 9 accounts x 250 << 10000).
     if len(kept) > MAX_CACHE_SIZE_TOTAL:
-        per_acc = max(1, MAX_CACHE_SIZE_TOTAL // max(1, len(by_acc)))
-        kept = set()
-        for keys in by_acc.values():
-            kept.update(_trim(keys, per_acc))
+        ordered = _order(kept)
+        kept = set(ordered[-MAX_CACHE_SIZE_TOTAL:])
+        evicted.update(ordered[:-MAX_CACHE_SIZE_TOTAL])
     # Belt and braces: keys posted THIS run always survive.
-    kept |= set(keep_newest) & posted_urls
+    kept |= frozenset(keep_newest) & posted_urls
+    evicted -= kept
+    _SEEN_DAYS = {key: days[key] for key in kept}
     if evicted:
-        logging.warning(f"dedup cache: evicted {len(evicted)} oldest key(s) "
-                        f"(per-account cap {MAX_CACHE_SIZE_PER_ACCOUNT}): "
+        logging.warning(f"dedup cache: evicted {len(evicted)} least-recently-seen "
+                        f"key(s) (per-account cap {MAX_CACHE_SIZE_PER_ACCOUNT}): "
                         f"{sorted(evicted)[:10]}")
+    # Hard capacity limit: if one run LISTS more keys than the quota, some of
+    # them cannot be kept and will be re-posted when the fleet serves them
+    # again. No retention policy can prevent that; surface it for tuning.
+    forced_out = ((frozenset(touch) & posted_urls) - kept)
+    if forced_out:
+        logging.warning(f"dedup cache: {len(forced_out)} key(s) listed THIS RUN "
+                        f"could not be kept — a listing window larger than the "
+                        f"per-account cap of {MAX_CACHE_SIZE_PER_ACCOUNT}; raise that Variable. "
+                        f"They will be re-posted if a listing serves them again: "
+                        f"{sorted(forced_out)[:10]}")
     return kept
 
 
-def save_posted_urls(posted_urls: set, keep_newest: frozenset = frozenset()) -> set:
+def save_posted_urls(posted_urls: set, keep_newest: frozenset = frozenset(),
+                     touch: frozenset = frozenset()) -> set:
     """Save the dedup cache and return the set actually written ({} on a
     failed write).
 
-    Written sorted so identical sets stay byte-identical (quiet runs create
-    no commits — round 30). Round 34: retention is per-account newest-first
-    (_shrink_posted_urls) instead of the lexicographic `[-MAX_CACHE_SIZE:]`
-    slice.
+    Round 132: writes the v2 seen-map (JSON object, keys sorted, 2-space
+    indent) so retention survives across runs and quiet runs stay
+    byte-identical (no cache commit). Round 34's per-account trim lives in
+    `_shrink_posted_urls`.
     """
     try:
-        kept = _shrink_posted_urls(posted_urls, keep_newest)
+        kept = _shrink_posted_urls(posted_urls, keep_newest, touch)
+        payload = {"version": DEDUP_CACHE_VERSION,
+                   "seen": {key: _SEEN_DAYS[key] for key in sorted(kept)}}
         with open(CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(sorted(kept), f, indent=2)
+            json.dump(payload, f, indent=2, sort_keys=True)
         return kept
     except Exception as e:
         logging.error(f"Error saving cache: {e}")
@@ -1353,8 +1486,7 @@ def media_heal_record(message_id, payload, key: str, now: int,
     `first_seen`/`last_checked` are merge keys. `next_edit_at` is optional so
     older records remain immediately eligible for their next carried edit.
     """
-    account = key.rsplit("_", 1)[0] if "_" in key else key
-    record = {"account": account, "message_id": str(message_id), "payload": payload,
+    record = {"account": _dedup_group(key), "message_id": str(message_id), "payload": payload,
               "first_seen": int(now), "last_checked": int(now), "runs": 0}
     if next_edit_at and int(next_edit_at) > int(now):
         record["next_edit_at"] = int(next_edit_at)
@@ -2475,14 +2607,23 @@ async def main():
     new_candidates = 0
     forced_test_reposts = 0
     account_stats: dict[str, dict[str, int]] = {}
+    # Round 132: every key a feed still lists this run gets its seen-stamp
+    # refreshed, so retention cannot evict an id the fleet keeps re-serving
+    # (see the CACHE_FILE note). Collected up front so an account whose
+    # webhook is missing still refreshes its own keys.
+    seen_this_run: set = set()
+
+    def _collect_seen(account: str, feed) -> None:
+        for entry in (feed.entries if feed and feed.entries else []):
+            match = re.search(r"/status/(\d+)", getattr(entry, "link", "") or "")
+            if match:
+                seen_this_run.add(f"{account}_{match.group(1)}")
+
     # Round 34: saturation warning — the pre-round-34 cap failure was silent
     # (lexicographic eviction logged nothing). Warn when an account is within
     # 10 keys of its per-account quota or the total is within 10% of the
     # backstop, so the next eviction burst is visible in the log.
-    _acc_counts: dict = {}
-    for _k in posted_urls:
-        _pfx = _k.partition("_")[0]
-        _acc_counts[_pfx] = _acc_counts.get(_pfx, 0) + 1
+    _acc_counts = _count_by_group(posted_urls)
     _hot = {a: n for a, n in _acc_counts.items() if n >= MAX_CACHE_SIZE_PER_ACCOUNT - 10}
     if _hot or len(posted_urls) >= MAX_CACHE_SIZE_TOTAL * 9 // 10:
         logging.warning(f"dedup cache near cap: {len(posted_urls)} key(s) "
@@ -2548,6 +2689,7 @@ async def main():
             if not feed or not feed.entries:
                 logging.info(f"[{account}] skipping — no feed / 0 entries.")
                 continue
+            _collect_seen(account, feed)
             webhook_url = get_webhook_for_account(account)
             if not webhook_url:
                 logging.warning(f"[{account}] skipping — no webhook configured "
@@ -2587,7 +2729,11 @@ async def main():
                         continue
 
                 published_parsed = entry.get("published_parsed")
-                rss_ts = time.mktime(published_parsed) if published_parsed else now
+                # RSS dates are GMT; timegm reads the struct_time as UTC.
+                # (time.mktime would read it as the runner's LOCAL time — a
+                # silent whole-hour skew on a non-UTC host, and the value is a
+                # timestamp fallback for the card and the media-heal clock.)
+                rss_ts = calendar.timegm(published_parsed) if published_parsed else now
 
                 # An uncached entry is eligible regardless of age. This is a
                 # counting-only metric; provider failures still count as a
@@ -2737,7 +2883,8 @@ async def main():
                 # is the only way to see whether Discord's media proxy
                 # actually resolved the video — see unresolved_media_items.
                 target_url = f"{webhook_url}?with_components=true&wait=true"
-                async with session.post(target_url, json=payload) as resp:
+                async with session.post(target_url, json=payload,
+                                        timeout=aiohttp.ClientTimeout(total=15)) as resp:
                     if resp.status in (200, 204):
                         posted_urls.add(unique_key)
                         account_counts["delivered"] += 1
@@ -2777,12 +2924,26 @@ async def main():
             carried = await carry_over_media_heal(session, carried, heal_leftovers)
         save_media_heal_pending(carried)
 
-    saved = save_posted_urls(posted_urls, frozenset(posted_urls - posted_urls_at_start))
-    missing = (posted_urls - posted_urls_at_start) - saved
+    new_keys = posted_urls - posted_urls_at_start
+    saved = save_posted_urls(posted_urls, frozenset(new_keys),
+                             touch=frozenset(seen_this_run))
+    save_failed = bool(posted_urls) and not saved
+    evicted = 0 if save_failed else max(0, len(posted_urls) - len(saved))
+    # Round 132: two separate guarantees, both loud. (a) A key posted this run
+    # must be on disk — otherwise the NEXT run re-posts it. (b) A key the fleet
+    # still lists must survive the trim — otherwise it is re-posted the moment
+    # the instance re-serves that archive window (the 2026-12-25 loop).
+    missing = new_keys - saved
     if missing:
         logging.error(f"DEDUP GUARD: {len(missing)} key(s) posted this run are "
                       f"MISSING from the saved dedup cache — they WILL be "
                       f"re-posted next run: {sorted(missing)[:10]}")
+    re_listed_dropped = (seen_this_run & posted_urls) - saved
+    if re_listed_dropped:
+        logging.error(f"DEDUP GUARD: {len(re_listed_dropped)} key(s) still listed "
+                      f"by this run's feeds are MISSING from the saved dedup cache "
+                      f"— they WILL be re-posted when a feed serves them again: "
+                      f"{sorted(re_listed_dropped)[:10]}")
     # Machine-readable healing outcome counters for the workflow summary.
     # Counts describe API metadata observations/requests, not actual playback.
     _heal_stats = " ".join(f"{key}={MEDIA_HEAL_RUN_STATS[key]}"
@@ -2794,12 +2955,16 @@ async def main():
     # Round 119: ONE machine-readable cache/delivery state line. Workflow logs
     # are not readable by later agents; the step summary greps this line, so
     # dedup state survives without the raw log (there is no age-based skip).
-    logging.info(f"V3 SUMMARY: posted={len(posted_urls - posted_urls_at_start)} "
+    logging.info(f"V3 SUMMARY: posted={len(new_keys)} "
                  f"forced_test_reposts={forced_test_reposts} "
                  f"dedup_skipped={dedup_skipped} "
                  f"new_candidates={new_candidates} "
                  f"accounts={format_account_summary(account_stats)} "
-                 f"cache_missing={len(missing)} cache_keys={len(posted_urls)}")
+                 f"cache_missing={len(missing)} "
+                 f"cache_relisted_dropped={len(re_listed_dropped)} "
+                 f"cache_evicted={evicted} "
+                 f"cache_seen={len(seen_this_run)} "
+                 f"cache_keys={len(posted_urls)} cache_saved={len(saved)}")
     logging.info("Twitter V3 Monitor execution finished.")
 
 

@@ -209,7 +209,11 @@ if data.get("dedup_cache_size") is not None:
     text = f"- Dedup cache: {data['dedup_cache_size']} key(s)"
     dropped = data.get("dedup_cache_dropped")
     if isinstance(dropped, int) and dropped > 0:
-        text += f", {dropped} dropped at the cap this run"
+        text += f", {dropped} least-recently-seen key(s) evicted this run"
+    relisted_dropped = data.get("dedup_cache_relisted_dropped")
+    if isinstance(relisted_dropped, int) and relisted_dropped > 0:
+        text += (f", {relisted_dropped} key(s) STILL LISTED could not be kept "
+                 f"(raise MAX_CACHE_SIZE_PER_SUB)")
     hot = data.get("dedup_cache_hot")
     if isinstance(hot, dict) and hot:
         text += f" (hot: {dstr(hot)})"

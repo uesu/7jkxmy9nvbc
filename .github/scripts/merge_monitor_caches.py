@@ -31,6 +31,12 @@ merge of deduplication state:
     timestamp wins (max of last_checked / first_seen / delivered_at /
     posted_ts when present); ours wins a timestamp tie or when neither
     side carries a timestamp (ours is the freshest full run).
+*   DEDUP **seen-maps** (round 132: posted_tweets.json / posted_reddit.json
+    v2 shape `{"version": 2, "seen": {key: <UTC day>}}`): key union with the
+    NEWEST day per key (max). This is the one dict shape that must never fall
+    back to "ours wins wholesale" — the live tip may hold keys we do not, and
+    dropping them is a double post. Recency is monotonic, so max is the only
+    correct resolution.
 *   `reddit_media_heal_carry.json` is the exception: the just-finished,
     live-tip-synced monitor snapshot wins wholesale. Its absent keys mean a
     heal was resolved, expired, or terminally dropped; union would resurrect it.
@@ -118,9 +124,51 @@ def merge_dicts(theirs: dict, ours: dict) -> dict:
     return merged
 
 
+def is_seen_map(value) -> bool:
+    """True for the round-132 dedup cache shape (`{"version", "seen"}`)."""
+    if not (isinstance(value, dict) and isinstance(value.get("seen"), dict)):
+        return False
+    if set(value) - {"version", "seen"}:
+        return False
+    return all(isinstance(key, str) and isinstance(day, int) and not isinstance(day, bool)
+               for key, day in value["seen"].items())
+
+
+def merge_seen_maps(theirs: dict, ours: dict) -> dict:
+    """Union of dedup keys; the newest seen-day wins (monotonic recency)."""
+    merged = dict(theirs["seen"])
+    for key, day in ours["seen"].items():
+        if key not in merged or day > merged[key]:
+            merged[key] = day
+    try:
+        version = max(int(theirs.get("version", 0)), int(ours.get("version", 0)))
+    except (TypeError, ValueError):
+        version = max(theirs.get("version", 0), ours.get("version", 0))
+    return {"version": version, "seen": merged}
+
+
+def _seen_map_from(value) -> dict:
+    """A seen-map from either v2 shape or a legacy key list (day 0)."""
+    if is_seen_map(value):
+        return value
+    if isinstance(value, list):
+        return {"version": 0, "seen": {k: 0 for k in value if isinstance(k, str)}}
+    return {"version": 0, "seen": {}}
+
+
+def is_dedup_shape(value) -> bool:
+    """A posted-key cache: the v2 seen-map, or the legacy bare key list."""
+    return is_seen_map(value) or isinstance(value, list)
+
+
 def merge_values(theirs, ours):
     if isinstance(theirs, list) and isinstance(ours, list):
         return merge_lists(theirs, ours)
+    if is_dedup_shape(theirs) and is_dedup_shape(ours):
+        # A half-migrated pair (legacy list on one side, v2 on the other) must
+        # still union keys: shape mismatch would otherwise drop the live tip's
+        # keys wholesale, i.e. one re-post per lost key.
+        return merge_seen_maps(_seen_map_from(theirs), _seen_map_from(ours))
     if isinstance(theirs, dict) and isinstance(ours, dict):
         return merge_dicts(theirs, ours)
     # shape mismatch or scalar telemetry: ours wins wholesale
@@ -152,10 +200,12 @@ def main(argv: list[str]) -> int:
         else:
             merged_by_name[name] = merge_values(theirs, ours)
 
-    # hygiene: drop pending keys that the merged posted list already covers
+    # hygiene: drop pending keys that the merged posted cache already covers
     posted_lists = [v for v in merged_by_name.values() if isinstance(v, list)]
-    if posted_lists:
+    posted_sets = [v["seen"] for v in merged_by_name.values() if is_seen_map(v)]
+    if posted_lists or posted_sets:
         posted_keys = {k for lst in posted_lists for k in lst if isinstance(k, str)}
+        posted_keys.update(k for seen in posted_sets for k in seen)
         for name, value in merged_by_name.items():
             if isinstance(value, dict) and "pending" in name:
                 merged_by_name[name] = {k: v for k, v in value.items()
