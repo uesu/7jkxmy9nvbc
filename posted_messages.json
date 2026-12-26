@@ -374,7 +374,7 @@
             },
             {
               "type": 10,
-              "content": "Some notes:\n\nRun can go better to save more AV, had better success before but didn't want to re-record.\n\nForgive any mistakes, still figuring her out, higher speed is fun.\n\nProbably can drop 3c -> 2c by removing her LC but adding more subs+playing better. Might need E4 Welt though.\n\nCan lose more subs and still 0 cycle easily on this run."
+              "content": "||Some notes:\n\nRun can go better to save more AV, had better success before but didn't want to re-record.\n\nForgive any mistakes, still figuring her out, higher speed is fun.\n\nProbably can drop 3c -> 2c by removing her LC but adding more subs+playing better. Might need E4 Welt though.\n\nCan lose more subs and still 0 cycle easily on this run.||"
             },
             {
               "type": 14,
@@ -387,13 +387,14 @@
                 {
                   "media": {
                     "url": "https://proxy.embedez.com/render/video.mp4?videoUrl=https%3A%2F%2Fv.redd.it%2Fzfoscmqzis9i1%2FCMAF_1080.mp4&audioUrl=https%3A%2F%2Fv.redd.it%2Fzfoscmqzis9i1%2FCMAF_AUDIO_128.mp4&headers=%7B%7D"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 2 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1798241432:f>"
+              "content": "-# \ud83d\udcac 24 \ud83d\udc4d 80   \u2022   \ud83d\udd50 <t:1798241432:f>"
             },
             {
               "type": 14,
@@ -447,7 +448,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1586166845743038598"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1798249236.8527884,
+    "last_checked": 1798249236.8527894,
+    "edited_at": 1798249236.8565373
   },
   "SilverPalaceLeak_1yn7m8f": {
     "subreddit": "SilverPalaceLeak",
