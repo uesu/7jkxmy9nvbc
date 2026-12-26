@@ -269,7 +269,7 @@
             },
             {
               "type": 10,
-              "content": "this is not her optimal team, just wanted to try out a team that didn't require pulling new units"
+              "content": "||this is not her optimal team, just wanted to try out a team that didn't require pulling new units||"
             },
             {
               "type": 14,
@@ -282,13 +282,14 @@
                 {
                   "media": {
                     "url": "https://i.ytimg.com/vi/H7RkKHyPQgs/maxresdefault.jpg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 1 \ud83d\udc4d 1   \u2022   \ud83d\udd50 <t:1798279596:f>"
+              "content": "-# \ud83d\udcac 23 \ud83d\udc4d 81   \u2022   \ud83d\udd50 <t:1798279596:f>"
             },
             {
               "type": 14,
@@ -353,11 +354,19 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1,
+    "relay_revision": 2,
     "extra_message_ids": [
       "1586353178432110673"
     ],
-    "youtube_message_id": "1586353178432110673"
+    "youtube_message_id": "1586353178432110673",
+    "message_ids": [
+      "1586353164972720139"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1798297841.488745,
+    "last_checked": 1798297841.4887462,
+    "edited_at": 1798297841.491186
   },
   "HonkaiStarRail_leaks_1yu0zra": {
     "subreddit": "HonkaiStarRail_leaks",
