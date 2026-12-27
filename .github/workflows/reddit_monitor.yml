@@ -110,9 +110,12 @@ jobs:
         env:
           SUBREDDITS: ${{ secrets.SUBREDDITS }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          REDDIT_FEED_TOKEN: ${{ secrets.REDDIT_FEED_TOKEN }}   # personal Reddit feed token (recommended); authenticates RSS; .json only when REDDIT_JSON_PROBE opts in
+          # Round 134 (2026-12-27): `REDDIT_FEED_TOKEN` is GONE — Reddit ended
+          # RSS on 2026-11-13 and 403s anonymous .json from datacenter IPs, so
+          # the token authenticated nothing. Delete the secret in Settings;
+          # nothing here reads it.
           # Round 126: `redlib.miningtcup.me` left the fleet and the DogWAF token
-          # helper went with it, so this workflow maps NO token secret any more —
+          # helper went with it, so this workflow maps NO token secret at all —
           # `NITTER_RSS_TOKEN` belongs to the Twitter monitor alone.
           # Targeted test_post defaults to a safe dry-run and bypasses dedup;
           # `dry_run: no` sends a NEW test card. Normal scheduled/external
@@ -142,7 +145,6 @@ jobs:
           # YOUTUBE_LINK_MESSAGE='0' disables the second bare YouTube message.
           YOUTUBE_LINK_MESSAGE: ${{ vars.YOUTUBE_LINK_MESSAGE }}
           DISCOHOOK_PREVIEW: ${{ vars.DISCOHOOK_PREVIEW }}
-          FEEDTOKEN_JSON_STAGGER: ${{ vars.FEEDTOKEN_JSON_STAGGER }}
           # Retained legacy engine only: relay-path candidates bypass both
           # the pending recheck throttle and the stateless fresh-age hold.
           PENDING_RECHECK_SECONDS: ${{ vars.PENDING_RECHECK_SECONDS }}
@@ -153,8 +155,8 @@ jobs:
           MAX_CACHE_SIZE_PER_SUB: ${{ vars.MAX_CACHE_SIZE_PER_SUB }}
           MAX_CACHE_SIZE_TOTAL: ${{ vars.MAX_CACHE_SIZE_TOTAL }}
           MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN }}
-          # REDDIT_JSON_PROBE: off (default); set auto/force to opt in.
-          REDDIT_JSON_PROBE: ${{ vars.REDDIT_JSON_PROBE }}
+          # Round 134: REDDIT_JSON_PROBE and FEEDTOKEN_JSON_STAGGER went with
+          # the feed token they gated. Remove both Variables if they were set.
           # Round 67 (2026-10-07): the content-advisory gate and its four
           # Variables were REMOVED from the engine, so they no longer map
           # here (the engine makes no content-based posting decision on any
@@ -236,8 +238,8 @@ jobs:
           # type "script" -> redirect http://localhost). 2026: new API access may
           # require Reddit's approval form — V3 works without it (native mode).
           # Round 31: wired LIVE — empty secrets are harmless (the script
-          # requires BOTH non-empty); set both = FULL MODE, no code change,
-          # and the feed-token .json probe re-enables itself (auto mode).
+          # requires BOTH non-empty); set both = FULL MODE, no code change.
+          # Round 134: this is the ONLY path to post JSON now.
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
         # ───────────────────────────────────────────────────────────────────

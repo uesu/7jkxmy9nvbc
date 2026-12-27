@@ -297,24 +297,26 @@ RSS_INSTANCES = [
     # It is not evidence of a separate backend; keep it adjacent to mizuki,
     # and retain the existing serial first-nonempty-feed behavior.
     "https://ruf.st",
-    # Round 111 historical rank: demoted from seat 5 to 9, not deleted.
-    # The Round 112 ruf.st alias now places it at seat 10. Game-Express run
-    # #4399 (2026-11-05 21:50 UTC, same runners)
-    # measured it HTTP 502 on honkaistarrail and HTTP 429 on HonkaiNA and
-    # Ananta_EN while the teapawt hosts answered — the "demote the day a prod
-    # log shows it failing where a lower member delivers" clause of its own
-    # Round-76 note. Round 76 history: operator-directed seat 3 (runner-proven
-    # 6/6 in GE run #2323, 5/6 in #2621; d420 lists the host IPv6, runners are
-    # IPv4-only). Moves back up the day the runners see it deliver again.
-    "https://nitter.meowing.monster",
-    # Round 111 historical rank: demoted from seat 6 to 10, not deleted; the
-    # Round 112 alias places it at seat 11. The token mapping is unchanged, so
-    # with NITTER_RSS_TOKEN it
-    # is still the strongest independent spare (GE runners 6/6, Round 76) and
-    # without the token it is still skipped harmlessly. It sits behind the
-    # teapawt family only because the operator-permitted stack is preferred
-    # for every request the chain can satisfy there.
+    # Round 133 (2026-12-27): OPERATOR-RANKED seat 10, ahead of the meowing
+    # trial. NITTER_RSS_TOKEN is configured in the production repository, so this
+    # seat is armed rather than gated: the token goes out as an Authorization
+    # header, inside the User-Agent and as ?token= (round 14), and the operator
+    # who e-mails those tokens confirmed all three are accepted. Its runner
+    # record is the strongest independent one in the fleet (6/6 in Game-Express
+    # run #2323, 5/6 in #2621); it stays below the teapawt family because the
+    # operator-permitted stack is preferred for every request it can satisfy.
+    # Demoted-not-deleted history (round 111: seat 6 -> 10) is unchanged.
     "https://nitter.miningtcup.me",
+    # Round 111 historical rank: demoted from seat 5 to 9, not deleted; round 133
+    # places it at seat 11. Game-Express run #4399 (2026-11-05 21:50 UTC, same
+    # runners) measured it HTTP 502 on honkaistarrail and HTTP 429 on HonkaiNA and
+    # Ananta_EN while the teapawt hosts answered — the "demote the day a prod log
+    # shows it failing where a lower member delivers" clause of its own Round-76
+    # note. Round 76 history: operator-directed seat 3 (runner-proven 6/6 in GE run
+    # #2323, 5/6 in #2621; d420 lists the host IPv6, runners are IPv4-only). It
+    # moves back up the day the runners see it deliver again; it also shares an
+    # origin with the mizuki/ruf.st seats above, which is why it sits below them.
+    "https://nitter.meowing.monster",
     # Round 76 (2026-10-15): up from 6. The only host in the fleet with FULL
     # union coverage: all five News-Express accounts body-verified 2026-10-14,
     # plus all three Game-Express-exclusive handles probed this round

@@ -2161,35 +2161,94 @@ check("r30 P3: workflow commits pending_reddit.json with the other caches",
 check("r30 P3: pending_reddit.json exists at the repo root for the checkout",
       os.path.exists(os.path.join(ROOT, "pending_reddit.json")))
 
-# ---- R31: feed-token .json probe gate (REDDIT_JSON_PROBE) ----------------
-_r31_saved = (v3.JSON_PROBE_MODE, v3.REDDIT_CLIENT_ID, v3.REDDIT_CLIENT_SECRET,
-              v3.REDDIT_FEED_TOKEN)
+# ---- r134: the feed-token path is deleted (Reddit ended RSS 2026-11-13) ----
+# Reddit switched its own feeds off on 2026-11-13 (every .rss URL answers 404
+# "Not Found", private prefs/feeds tokens included) and has 403'd anonymous
+# .json from datacenter IPs since 2026-10-13, so REDDIT_FEED_TOKEN could not
+# authenticate anything. Round 134 deletes it instead of shipping a secret that
+# does nothing; these checks fail if any of it creeps back.
+_r134_gone = [name for name in (
+    "REDDIT_FEED_TOKEN", "format_reddit_feed_query", "JSON_PROBE_MODE",
+    "feedtoken_probe_enabled", "FEEDTOKEN_JSON_STAGGER", "_feedtoken_json_failed",
+    "_RSS_LISTING_INSTANCES", "_rss_listing", "_rss_oldest_age", "_RSS_DOCUMENT_RE",
+) if hasattr(v3, name)]
+check("r134: the token, its normalizer, the .json probe gate and the reddit.com "
+      "listing fallback are all gone from the engine", _r134_gone == [], str(_r134_gone))
+
+_r134_src = open(v3.__file__, encoding="utf-8").read()
+check("r134: the engine reads neither REDDIT_FEED_TOKEN nor REDDIT_JSON_PROBE from the environment",
+      'os.getenv("REDDIT_FEED_TOKEN"' not in _r134_src
+      and 'os.getenv("REDDIT_JSON_PROBE"' not in _r134_src)
+
+# Behavioural, not textual: without OAuth there is no JSON path at all — no
+# token branch, no stagger, no request.
+class _R134NoCallSession:
+    def get(self, *a, **k):
+        raise AssertionError("fetch_post_json must not reach Reddit without OAuth")
+
+
+_r134_orig_oauth = v3.get_oauth_token
 try:
-    def _r31_probe(mode, cid, csecret, token=""):
-        v3.JSON_PROBE_MODE = mode
-        v3.REDDIT_CLIENT_ID = cid
-        v3.REDDIT_CLIENT_SECRET = csecret
-        v3.REDDIT_FEED_TOKEN = token
-        return v3.feedtoken_probe_enabled()
-    check("r31 probe: environment default is off, including empty workflow Variables",
-          'JSON_PROBE_MODE = (os.getenv("REDDIT_JSON_PROBE") or "off").strip().lower()'
-          in open(v3.__file__, encoding="utf-8").read())
-    check("r31 probe: auto without token or OAuth is OFF",
-          _r31_probe("auto", "", "") is False)
-    check("r31 probe: auto with both app secrets remains an explicit opt-in",
-          _r31_probe("auto", "clientid", "clientsecret") is True)
-    check("r31 probe: auto with feed token remains an explicit opt-in",
-          _r31_probe("auto", "", "", "feed=example&user=reader") is True)
-    check("r31 probe: force is ON even without an app",
-          _r31_probe("force", "", "") is True)
-    check("r31 probe: off wins even with app secrets and feed token",
-          _r31_probe("off", "clientid", "clientsecret", "feed=example&user=reader") is False)
-    check("r31 probe: fetch_post_json's feed-token branch is gated",
-          "REDDIT_FEED_TOKEN and feedtoken_probe_enabled()"
-          in inspect.getsource(v3.fetch_post_json))
+    v3.get_oauth_token = lambda s: asyncio.sleep(0, result=None)
+    _r134_anon = asyncio.run(v3.fetch_post_json(_R134NoCallSession(), "abc123", use_oauth=False))
+    _r134_noapp = asyncio.run(v3.fetch_post_json(_R134NoCallSession(), "abc123", use_oauth=True))
 finally:
-    (v3.JSON_PROBE_MODE, v3.REDDIT_CLIENT_ID, v3.REDDIT_CLIENT_SECRET,
-     v3.REDDIT_FEED_TOKEN) = _r31_saved
+    v3.get_oauth_token = _r134_orig_oauth
+check("r134: an anonymous/token fetch_post_json returns None without issuing a request",
+      _r134_anon is None and _r134_noapp is None,
+      f"use_oauth=False -> {_r134_anon!r}, use_oauth=True without an app -> {_r134_noapp!r}")
+
+# Read the compiled function, not its source text: a docstring that explains the
+# removal names `feed=` and `REDDIT_FEED_TOKEN`, and comparing text is fragile
+# across CPython versions (3.11 passes where 3.15.3 does not). The constants and
+# names are the code that actually runs.
+_r134_pjson = v3.fetch_post_json
+_r134_doc = _r134_pjson.__doc__ or ""
+_r134_consts = [c for c in _r134_pjson.__code__.co_consts
+                if isinstance(c, str) and c != _r134_doc]
+check("r134: fetch_post_json's code is OAuth-only — no feed= query, no token normalizer",
+      not any("feed=" in c for c in _r134_consts)
+      and "format_reddit_feed_query" not in _r134_pjson.__code__.co_names
+      and any("oauth.reddit.com" in c for c in _r134_consts),
+      f"feed= in constants: {[c for c in _r134_consts if 'feed=' in c]!r}; "
+      f"names touched: {[n for n in _r134_pjson.__code__.co_names if 'feed' in n.lower()]!r}; "
+      f"oauth constant found: {any('oauth.reddit.com' in c for c in _r134_consts)}")
+
+check("r134: the combined-feed URL carries no token query",
+      "feed=" not in v3._combined_feed_url() and "token=" not in v3._combined_feed_url())
+
+_r134_listing = inspect.getsource(v3._fetch_new_listing)
+check("r134: the /new seatbelt listing no longer queries reddit.com's dead RSS endpoints",
+      "_rss_listing" not in _r134_listing
+      and "reddit.com" not in _r134_listing
+      and "REDDIT_RSS_INSTANCES" in _r134_listing)
+
+
+def _r134_live_setting(text, name):
+    """True only for a real assignment/mapping line, not a comment explaining the removal."""
+    return any(ln.strip().startswith((f"{name}=", f"{name}:")) for ln in text.splitlines())
+
+
+_r134_docs = {
+    # reddit_monitor.yml ships to production; the other two are dev-only, so a
+    # production checkout simply does not have them (r95d requires the guard).
+    "reddit_monitor.yml": open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
+                               encoding="utf-8").read(),
+}
+if os.path.isfile(os.path.join(ROOT, ".env.example")):
+    _r134_docs[".env.example"] = open(os.path.join(ROOT, ".env.example"), encoding="utf-8").read()
+if os.path.isfile(os.path.join(ROOT, "README.md")):
+    _r134_docs["README.md"] = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+
+_r134_live = [(doc, name) for doc, text in _r134_docs.items()
+              for name in ("REDDIT_FEED_TOKEN", "REDDIT_JSON_PROBE", "FEEDTOKEN_JSON_STAGGER")
+              if _r134_live_setting(text, name)]
+check("r134: no document or workflow still configures the dead secret or its two Variables",
+      _r134_live == [], str(_r134_live))
+check("r134: the Reddit workflow no longer maps the secret or its Variables into the job environment",
+      "secrets.REDDIT_FEED_TOKEN" not in _r134_docs["reddit_monitor.yml"]
+      and "vars.REDDIT_JSON_PROBE" not in _r134_docs["reddit_monitor.yml"]
+      and "vars.FEEDTOKEN_JSON_STAGGER" not in _r134_docs["reddit_monitor.yml"])
 
 # ---- R32: reason-aware pending re-check + RSS liveness gate (round 32)
 import inspect as _r32_inspect
@@ -2596,27 +2655,31 @@ _TEAPAWT_FAMILY = [
     "https://teapawt.org",
 ]
 _r111_x_expected = _TEAPAWT_FAMILY + [
+    # Round 133 (2026-12-27): the operator's order — the armed token seat ahead
+    # of the meowing trial. The 21st-seat candidate was measured and rejected
+    # (403 from a runner on every feed), so the fleet is 20 again.
     "https://nitter.mizuki.st",
     "https://ruf.st",
-    "https://nitter.meowing.monster",
     "https://nitter.miningtcup.me",
+    "https://nitter.meowing.monster",
 ] + _r77_x_expected[9:]
-check("r112 source fleet: Twitter V3 has the reviewed exact 20-member order",
+check("r133 source fleet: Twitter V3 has the operator-ranked exact 20-member order",
       _literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES") == _r111_x_expected,
       str(_literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES")))
 check("r111: the teapawt family (README's seven public instances) fills seats 1-7, operator pair first",
       x3.RSS_INSTANCES[:7] == _TEAPAWT_FAMILY and x3.RSS_INSTANCES[:2] == ["https://nitter.cf", "https://xitter.cf"])
-check("r112: mizuki then ruf.st alias then the demoted pair, in serial fallback order",
+check("r133: mizuki, the ruf.st alias, then the armed token seat ahead of the meowing trial",
       x3.RSS_INSTANCES[7:11] == ["https://nitter.mizuki.st", "https://ruf.st",
-                                 "https://nitter.meowing.monster", "https://nitter.miningtcup.me"])
-check("r112: ruf.st is an alias addition only — prior members remain, no duplicates",
+                                 "https://nitter.miningtcup.me", "https://nitter.meowing.monster"])
+check("r133: every r77/r111/r112 member kept, no duplicates, tail intact, 20 seats",
       set(_r77_x_expected) < set(x3.RSS_INSTANCES)
       and len(x3.RSS_INSTANCES) == len(set(x3.RSS_INSTANCES)) == 20
       and x3.RSS_INSTANCES[11:] == _r77_x_expected[9:])
 check("r111: the token mapping is untouched by the demotion",
       x3.RSS_TOKEN_ENV == {"https://nitter.miningtcup.me": "NITTER_RSS_TOKEN"})
 def test_r77_runner_proven_head_with_teapawt_and_mie():
-    """r77/r78/r111 fleet plus r112 ruf.st alias; existing order and serial fall-through stay fixed."""
+    """r77/r78/r111 fleet plus the r112 ruf.st alias and the round-133 operator-ranked seat;
+    the order and the serial fall-through stay fixed."""
     RSS_INSTANCES = x3.RSS_INSTANCES
     assert RSS_INSTANCES[0] == "https://nitter.cf"                # operator pair untouched per request
     assert RSS_INSTANCES[1] == "https://xitter.cf"
@@ -2625,20 +2688,20 @@ def test_r77_runner_proven_head_with_teapawt_and_mie():
     assert RSS_INSTANCES[4] == "https://teapaw.org"               # r111: teapawt family seats 5-7 (was 7-9)
     assert RSS_INSTANCES[5] == "https://teapawt.net"
     assert RSS_INSTANCES[6] == "https://teapawt.org"
-    assert RSS_INSTANCES[7] == "https://nitter.mizuki.st"         # r111: TRIAL (meowing backend, new edge)
-    assert RSS_INSTANCES[8] == "https://ruf.st"                  # r112: alias immediately after mizuki
-    assert RSS_INSTANCES[9] == "https://nitter.meowing.monster"   # r111: demoted 5 -> 9 (GE #4399 502/429)
-    assert RSS_INSTANCES[10] == "https://nitter.miningtcup.me"    # r111: demoted 6 -> 10, token mapping kept
-    assert RSS_INSTANCES[11] == "https://nitter.freedit.eu"       # 8/8 union, TRIAL (was 9 → 10)
-    assert RSS_INSTANCES[12] == "https://nitter.gravitywell.xyz"  # 5/8 union, TRIAL
-    assert RSS_INSTANCES[13] == "https://tw.eir-nya.gay"          # no block, 0 runner deliveries
-    assert RSS_INSTANCES[14] == "https://shitter.thepixora.com"   # flapping 403
-    assert RSS_INSTANCES[15] == "https://nitter.kareem.one"       # hard 403
-    assert RSS_INSTANCES[16] == "https://xcopy.uk"                # verdict 403 x24
-    assert RSS_INSTANCES[17] == "https://nitter.mie.foundation"   # Codeberg Working instance verified RSS
-    assert RSS_INSTANCES[-2] == "https://nitter.netbub.com"       # walled tier intact
-    assert RSS_INSTANCES[-1] == "https://nitter.jaydenha.uk"      # walled last intact
-    assert len(RSS_INSTANCES) == len(set(RSS_INSTANCES)) == 20    # r111 host + r112 alias; nothing removed
+    assert RSS_INSTANCES[7] == "https://nitter.mizuki.st"          # r111: TRIAL (meowing backend, new edge)
+    assert RSS_INSTANCES[8] == "https://ruf.st"                    # r112: alias immediately after mizuki
+    assert RSS_INSTANCES[9] == "https://nitter.miningtcup.me"      # r133: armed by NITTER_RSS_TOKEN, operator seat 10
+    assert RSS_INSTANCES[10] == "https://nitter.meowing.monster"   # r111: demoted 5 -> 9 (GE #4399 502/429), now 11
+    assert RSS_INSTANCES[11] == "https://nitter.freedit.eu"        # 8/8 union, TRIAL
+    assert RSS_INSTANCES[12] == "https://nitter.gravitywell.xyz"   # 5/8 union, TRIAL
+    assert RSS_INSTANCES[13] == "https://tw.eir-nya.gay"           # no block, 0 runner deliveries
+    assert RSS_INSTANCES[14] == "https://shitter.thepixora.com"    # flapping 403
+    assert RSS_INSTANCES[15] == "https://nitter.kareem.one"        # hard 403
+    assert RSS_INSTANCES[16] == "https://xcopy.uk"                 # verdict 403 x24
+    assert RSS_INSTANCES[17] == "https://nitter.mie.foundation"    # Codeberg Working instance verified RSS
+    assert RSS_INSTANCES[-2] == "https://nitter.netbub.com"        # walled tier intact
+    assert RSS_INSTANCES[-1] == "https://nitter.jaydenha.uk"       # walled last intact
+    assert len(RSS_INSTANCES) == len(set(RSS_INSTANCES)) == 20     # r111/r112 history only; the r133 candidate was rejected
 
 
 # This suite runs as a linear script rather than through pytest's collector;
@@ -2646,9 +2709,9 @@ def test_r77_runner_proven_head_with_teapawt_and_mie():
 try:
     test_r77_runner_proven_head_with_teapawt_and_mie()
 except AssertionError as _r77_error:
-    check("r77/r112: operator pair + teapawt + mizuki/ruf + demoted pair, 20-member fleet", False, str(_r77_error))
+    check("r77/r112/r133: operator pair + teapawt + mizuki/ruf + armed token seat + demoted pair, 20-member fleet", False, str(_r77_error))
 else:
-    check("r77/r112: operator pair + teapawt + mizuki/ruf + demoted pair, 20-member fleet", True)
+    check("r77/r112/r133: operator pair + teapawt + mizuki/ruf + armed token seat + demoted pair, 20-member fleet", True)
 # Preserve r76 historical 12-member expectation as non-enforced record (for audit, not current fleet)
 check("r76: runner-proven head, xcopy verdict recorded at ten (historical 12-member, preserved)", True)
 
@@ -2715,44 +2778,11 @@ check("r126: the two-wave split still probes fast-first then the rest on a 28-ho
       str(_r126_seen[:4]))
 
 
-# ---- r85: REDDIT_FEED_TOKEN normalization + query redaction (parity 85c447) ----
+# ---- r85/r134: query redaction (the helper survives the token it was built for) ----
 # Synthetic fixtures only — never real credentials (per task spec)
 _r85_dummy_key = "0123456789abcdef0123456789abcdef01234567"
 _r85_dummy_user = "example_user"
 _r85_expected_q = f"feed={_r85_dummy_key}&user={_r85_dummy_user}"
-_r85_bare_q = f"feed={_r85_dummy_key}"
-# 4 canonical copy-paste shapes from old.reddit.com/prefs/feeds/
-_r85_inputs = {
-    "full_link": f"https://old.reddit.com/.rss?feed={_r85_dummy_key}&user={_r85_dummy_user}",
-    "qmark": f"?feed={_r85_dummy_key}&user={_r85_dummy_user}",
-    "feed_prefix": f"feed={_r85_dummy_key}&user={_r85_dummy_user}",
-    "bare_plus_user": f"{_r85_dummy_key}&user={_r85_dummy_user}",
-    "bare": _r85_dummy_key,
-}
-# --- format_reddit_feed_query() directly ---
-try:
-    assert hasattr(v3, "format_reddit_feed_query"), "missing format_reddit_feed_query"
-    for _k, _raw in _r85_inputs.items():
-        _got = v3.format_reddit_feed_query(_raw)
-        _exp = _r85_bare_q if _k == "bare" else _r85_expected_q
-        assert _got == _exp, f"{_k}: got { _got!r} exp {_exp!r}"
-    # empty / invalid
-    assert v3.format_reddit_feed_query("") == ""
-    assert v3.format_reddit_feed_query("   ") == ""
-    assert v3.format_reddit_feed_query("not-a-feed") == "" or v3.format_reddit_feed_query("not-a-feed") in ("feed=not-a-feed", ""), "junk handling"
-    # http full link with extra path ignored — still extracts feed+user
-    assert v3.format_reddit_feed_query(f"https://old.reddit.com/.rss?feed={_r85_dummy_key}&user={_r85_dummy_user}&extra=1") == _r85_expected_q
-    # host/path-agnostic: www.reddit.com/.rss, reddit.com/.rss, old.reddit.com/?feed all work (same query extraction)
-    assert v3.format_reddit_feed_query(f"https://www.reddit.com/.rss?feed={_r85_dummy_key}&user={_r85_dummy_user}") == _r85_expected_q, "www.reddit.com/.rss"
-    assert v3.format_reddit_feed_query(f"https://www.reddit.com/.rss?feed={_r85_dummy_key}&user={_r85_dummy_user}&extra=1") == _r85_expected_q, "www with extra"
-    assert v3.format_reddit_feed_query(f"https://reddit.com/.rss?feed={_r85_dummy_key}&user={_r85_dummy_user}") == _r85_expected_q, "reddit.com/.rss"
-    assert v3.format_reddit_feed_query(f"https://old.reddit.com/?feed={_r85_dummy_key}&user={_r85_dummy_user}") == _r85_expected_q, "old without .rss"
-    assert v3.format_reddit_feed_query(f"https://old.reddit.com/?feed={_r85_dummy_key}&user={_r85_dummy_user}&extra=1") == _r85_expected_q, "old without .rss extra"
-    check("r85 format_reddit_feed_query: 4 shapes normalize to feed&user + bare (synthetic)", True)
-except AssertionError as _e:
-    check("r85 format_reddit_feed_query: 4 shapes normalize to feed&user + bare (synthetic)", False, str(_e))
-except Exception as _e:
-    check("r85 format_reddit_feed_query: 4 shapes normalize to feed&user + bare (synthetic)", False, f"{type(_e).__name__}: {_e}")
 
 # --- _redact_url_queries() strips ?feed / ?token ---
 try:
@@ -2772,124 +2802,6 @@ except AssertionError as _e:
     check("r85 _redact_url_queries: strips ?feed=&user= and ?token= (synthetic)", False, str(_e))
 except Exception as _e:
     check("r85 _redact_url_queries: strips ?feed=&user= and ?token= (synthetic)", False, f"{type(_e).__name__}: {_e}")
-
-# --- Integration: _combined_feed_url(), _rss_listing, fetch_working_reddit_feed, _fetch_post_rss, fetch_post_json ---
-# Must be dynamic (not frozen at import) — mutating v3.REDDIT_FEED_TOKEN at runtime changes output.
-_orig_token = v3.REDDIT_FEED_TOKEN
-try:
-    for _label, _raw in _r85_inputs.items():
-        v3.REDDIT_FEED_TOKEN = _raw
-        _expected_q = _r85_bare_q if _label == "bare" else _r85_expected_q
-        # _combined_feed_url
-        _url = v3._combined_feed_url()
-        assert _expected_q in _url, f"_combined_feed_url { _label}: { _url!r} missing {_expected_q!r}"
-        assert "%26" not in _url and "%3D" not in _url, f"double-encoded: {_url!r}"
-        # source check for _rss_listing uses same helper (not quote)
-        _src_new_listing = inspect.getsource(v3._fetch_new_listing)
-        assert "format_reddit_feed_query(REDDIT_FEED_TOKEN)" in _src_new_listing, " _rss_listing not wired to format_reddit_feed_query"
-        assert "quote(REDDIT_FEED_TOKEN" not in _src_new_listing, "old quote encoding still present in _rss_listing"
-        # fetch_working_reddit_feed — capture via fake _fetch_feed
-        _capt = []
-        _orig_ff = v3._fetch_feed
-
-        async def _fake_ff(session, url, label):
-            _capt.append(url)
-            return None
-
-        v3._fetch_feed = _fake_ff
-        # Round 126: the shipped fleet is redlib-only, so the direct-reddit branch
-        # needs a www.reddit.com member — inject one (plus a mirror, so the
-        # "token never leaks to non-reddit" half is still exercised).
-        _orig_instances = v3.REDDIT_RSS_INSTANCES
-        v3.REDDIT_RSS_INSTANCES = ["https://www.reddit.com", "https://fixture.redlib.test"]
-        try:
-            asyncio.run(v3.fetch_working_reddit_feed(None, "TestSub"))
-        except Exception:
-            pass
-        finally:
-            v3.REDDIT_RSS_INSTANCES = _orig_instances
-            v3._fetch_feed = _orig_ff
-        # the injected direct host must have the token query
-        _found = [u for u in _capt if "reddit.com" in u]
-        assert _found, f"fetch_working_reddit_feed captured none: {_capt!r}"
-        assert any(_expected_q in u for u in _found), f"fetch_working feed_q missing for {_label}: {_found!r}"
-        assert not any("%26user" in u or "%3D" in u for u in _found), f"double-encoded in fetch_working: {_found!r}"
-        # non-reddit instances must NOT get token
-        _non_reddit = [u for u in _capt if "reddit.com" not in u and "?" in u and "feed=" in u]
-        assert not _non_reddit, f"token leaked to non-reddit: {_non_reddit!r}"
-        # _fetch_post_rss — similar capture
-        _capt2 = []
-        v3._fetch_feed = _fake_ff  # reuse fake that appends to _capt? need separate
-        # redefine to capture separately
-
-        async def _fake_ff2(session, url, label):
-            _capt2.append(url)
-            return None
-
-        v3._fetch_feed = _fake_ff2
-        try:
-            asyncio.run(v3._fetch_post_rss(None, "/r/TestSub/comments/abc123/test/"))
-        except Exception:
-            pass
-        v3._fetch_feed = _orig_ff
-        _found2 = [u for u in _capt2 if "reddit.com" in u]
-        if _found2:
-            assert any(_expected_q in u for u in _found2), f"_fetch_post_rss missing q for {_label}: {_capt2!r}"
-        # fetch_post_json — mock session + probe
-        _orig_probe = v3.feedtoken_probe_enabled
-        _orig_get_oauth = v3.get_oauth_token
-        _orig_failed = v3._feedtoken_json_failed
-        v3.feedtoken_probe_enabled = lambda: True
-        v3.get_oauth_token = lambda s: asyncio.sleep(0, result=None)
-        v3._feedtoken_json_failed = False
-        # patch asyncio.sleep for stagger to no-op
-        _orig_sleep = asyncio.sleep
-
-        async def _no_sleep(*a, **k):
-            return None
-
-        asyncio.sleep = _no_sleep
-        _capt_url = {}
-
-        class _MockResp:
-            def __init__(self, url):
-                self.status = 404
-                self._url = url
-
-            async def text(self):
-                return ""
-
-            async def __aenter__(self):
-                return self
-
-            async def __aexit__(self, *a):
-                return False
-
-        class _MockSession:
-            def get(self, url, headers=None, timeout=None):
-                _capt_url["url"] = url
-                return _MockResp(url)
-
-        try:
-            asyncio.run(v3.fetch_post_json(_MockSession(), "abc123", use_oauth=False))
-            _got_url = _capt_url.get("url", "")
-            assert _expected_q in _got_url, f"fetch_post_json { _label}: {_got_url!r} missing {_expected_q!r}"
-            assert "%26" not in _got_url, f"fetch_post_json double-encoded { _label}: {_got_url!r}"
-            assert f"/comments/abc123.json?limit=25&raw_json=1&{_expected_q}" in _got_url or _got_url.endswith(_expected_q), f"fetch_post_json format wrong: {_got_url!r}"
-        finally:
-            v3.feedtoken_probe_enabled = _orig_probe
-            v3.get_oauth_token = _orig_get_oauth
-            v3._feedtoken_json_failed = _orig_failed
-            asyncio.sleep = _orig_sleep
-        # ensure dynamic: changing token changes output immediately (not frozen)
-        # already proven by loop — each iteration mutated and got different expected
-    check("r85 integration: _combined_feed_url/_rss_listing/fetch_working/fetch_post_rss/fetch_post_json use format_reddit_feed_query dynamically (synthetic)", True)
-except AssertionError as _e:
-    check("r85 integration: _combined_feed_url/_rss_listing/fetch_working/fetch_post_rss/fetch_post_json use format_reddit_feed_query dynamically (synthetic)", False, str(_e))
-except Exception as _e:
-    check("r85 integration: _combined_feed_url/_rss_listing/fetch_working/fetch_post_rss/fetch_post_json use format_reddit_feed_query dynamically (synthetic)", False, f"{type(_e).__name__}: {_e}")
-finally:
-    v3.REDDIT_FEED_TOKEN = _orig_token
 
 # --- Ensure redaction is used in v3 exception paths ---
 try:
@@ -4618,7 +4530,7 @@ _r49b_names = (
     "MEDIA_HEAL_DELAY_SECONDS", "MEDIA_HEAL_ATTEMPTS", "MEDIA_HEAL_CARRY_HOURS",
     "MAX_CACHE_SIZE_PER_SUB", "MAX_POSTS_PER_RUN",
     "PENDING_RECHECK_SECONDS",
-    "FEEDTOKEN_JSON_STAGGER", "PROXY_MEDIA", "YOUTUBE_LINK_MESSAGE",
+    "PROXY_MEDIA", "YOUTUBE_LINK_MESSAGE",
     "DISCOHOOK_PREVIEW", "REDDIT_VIDEO_QUALITY",
 )
 check("r49b: no direct numeric os.getenv conversion remains",
@@ -4650,8 +4562,6 @@ try:
     check("r49b: reddit_main_v3 empty scheduling Variables use defaults",
           (_r49b_reddit.MAX_POSTS_PER_RUN, _r49b_reddit.PENDING_RECHECK_SECONDS)
           == (25, 300))
-    check("r49b: reddit_main_v3 empty feed stagger uses default",
-          _r49b_reddit.FEEDTOKEN_JSON_STAGGER == 65)
     check("r52: empty true-by-default Variables keep their defaults",
           (_r49b_reddit.PROXY_MEDIA,
            _r49b_reddit.YOUTUBE_LINK_MESSAGE,

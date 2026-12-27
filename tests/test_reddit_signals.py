@@ -426,7 +426,8 @@ check("workflow persists posted_messages", "posted_messages.json" in _wf)
 for _r52_name in (
     "PROXY_MEDIA", "PROXY_WARMUP_POST", "EMBEDDIT_INSTANCE",
     "YOUTUBE_LINK_MESSAGE", "DISCOHOOK_PREVIEW",
-    "FEEDTOKEN_JSON_STAGGER",
+    # Round 134: FEEDTOKEN_JSON_STAGGER left this list with the feed-token
+    # .json probe it paced — the workflow must not map it any more.
     "PENDING_RECHECK_SECONDS",
     "MAX_CACHE_SIZE_PER_SUB", "MAX_CACHE_SIZE_TOTAL", "MAX_POSTS_PER_RUN",
 ):

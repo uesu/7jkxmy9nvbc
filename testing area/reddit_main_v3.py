@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # ■ Reddit RSS Feed Monitor — V3 (Components V2 rich card — NATIVE media + proxy services)
 # ---------------------------------------------------------------------------
-# Maintained Reddit monitor: combined feed, feed token, 429 retries, mod-queue
+# Maintained Reddit monitor: combined feed, 429 retries, mod-queue
 # safe 48h window, per-channel webhooks, dedup cache, auto-commit, and cards
 # built from Reddit media plus keyless public proxy services (vxreddit, RedditEZ /
 # EmbedEZ, Embeddit) — no EmbedEZ API key or credits required.
@@ -17,13 +17,11 @@
 #        2026 note: new API access may require Reddit's approval form
 #        (Responsible Builder Policy) — not guaranteed, so V3 never depends
 #        on it. If you get one, just add the two secrets; no code change.
-#     b) FEED TOKEN ON .json (optional; REDDIT_JSON_PROBE defaults to off).
-#        Set it to auto/force to try .json; anonymous .json is 403 from
-#        datacenters, and a 403 falls back to RSS and is remembered for the run.
-#        www.reddit.com/comments/<id>.json?limit=25&raw_json=1&{feed_q}
-#        (feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN); host/path-
-#        agnostic — old.reddit.com/.rss?feed=… etc; auto OFF when token
-#        empty/invalid, force=always, off=never).
+#     b) (REMOVED in round 134.) The personal feed token on .json — the
+#        round-12 `REDDIT_JSON_PROBE` path — is gone with `REDDIT_FEED_TOKEN`.
+#        Reddit switched its RSS feeds off on 2026-11-13 and blocks anonymous
+#        .json from datacenters (403 since 2026-10-13), so the token could
+#        authenticate neither RSS nor JSON. FULL MODE is the OAuth app, alone.
 #     FULL MODE adds: every photo (20-photo posts → 2nd container),
 #     upvotes/comments stats, video fallback_url (with audio), and true
 #     crosspost full-embeds (fetches the original post, 1 level).
@@ -227,8 +225,7 @@ import html as html_lib
 import importlib.util
 import aiohttp
 import feedparser
-from email.utils import parsedate_to_datetime
-from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse, urlsplit
+from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse
 from dotenv import load_dotenv
 
 # Capture the real exception class before offline tests replace the aiohttp client.
@@ -267,38 +264,24 @@ for _required_subreddit in _REQUIRED_NEWS_SUBREDDITS:
 
 DEFAULT_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 
-# Personal Reddit feed token (old.reddit.com -> Preferences -> Feeds).
-# Used for the authenticated RSS feed. The optional .json probe is OFF unless
-# REDDIT_JSON_PROBE explicitly selects `auto` or `force` (see header).
-REDDIT_FEED_TOKEN = os.getenv("REDDIT_FEED_TOKEN", "").strip()
-
-
-def format_reddit_feed_query(raw_token: str) -> str:
-    """Normalize `REDDIT_FEED_TOKEN` into an encoded `feed=...` (+ optional `&user=...`) query.
-
-    Accepts any form copied from `old.reddit.com/prefs/feeds/`:
-      * `https://old.reddit.com/.rss?feed=<40-hex>&user=<username>` (full link,
-        also `https://www.reddit.com/.rss?feed=…`, `https://reddit.com/.rss?feed=…`,
-        `https://old.reddit.com/?feed=…` — host/path-agnostic, query-only)
-      * `?feed=<40-hex>&user=<username>` or `feed=<40-hex>&user=<username>`
-      * `<40-hex>&user=<username>`
-      * `<40-hex>`
-    """
-    tok = (raw_token or "").strip()
-    if not tok:
-        return ""
-    if tok.lower().startswith(("http://", "https://")):
-        q = urlsplit(tok).query
-    elif tok.startswith("?"):
-        q = tok[1:]
-    elif tok.lower().startswith("feed="):
-        q = tok
-    else:
-        q = f"feed={tok}"
-    pairs = [(k, v) for k, v in parse_qsl(q, keep_blank_values=False) if k.lower() in ("feed", "user")]
-    if not pairs or not any(k.lower() == "feed" for k, _ in pairs):
-        return ""
-    return urlencode(pairs)
+# Round 134 (2026-12-27): the personal Reddit feed token is GONE.
+#
+# `REDDIT_FEED_TOKEN` (old.reddit.com -> Preferences -> Feeds) existed to move
+# RSS onto the logged-in rate tier and, with REDDIT_JSON_PROBE, to let that
+# token try `.json`. Both reasons died the same week: Reddit switched its RSS
+# feeds off on 2026-11-13 (every `.rss` URL answers 404 "Not Found", private
+# `prefs/feeds` tokens included) and it has answered anonymous `.json` with 403
+# from datacenter IPs since 2026-10-13. A secret that cannot authenticate
+# anything is not a fallback, it is a lie in the settings page.
+#
+# Removed with it: `format_reddit_feed_query()` (the host/path-agnostic
+# normalizer), every `?feed=…` injection, the round-31/79 `.json` probe gate
+# (`REDDIT_JSON_PROBE`, `feedtoken_probe_enabled()`, `FEEDTOKEN_JSON_STAGGER`,
+# the per-run 403 memo) and the `www.reddit.com`/`old.reddit.com` `/new.rss`
+# listing fallback, whose only reason to exist was that token.
+#
+# What still authenticates anything: the OPTIONAL OAuth script app below
+# (REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET) — FULL MODE is OAuth or nothing.
 
 
 def _redact_url_queries(msg: object) -> str:
@@ -1132,38 +1115,10 @@ def _listing_oldest_age(page_html):
 def _listing_post_ids(page_html):
     return set(m.lower() for m in _LISTING_ID_RE.findall(page_html or ""))
 
-# The token-authenticated public RSS listing is a fallback source for the
-# retraction seatbelt's /new snapshot. GitHub Actions datacenter IPs
-# frequently cannot read the HTML /new pages, while the monitor's normal RSS
-# path already works with REDDIT_FEED_TOKEN. RSS entry links carry the same
-# /comments/<id>/ shape and pubDate gives an exact listing-span boundary
-# without parsing relative-age text.
-_RSS_LISTING_INSTANCES = ("https://www.reddit.com", "https://old.reddit.com")
-_RSS_DOCUMENT_RE = re.compile(r"<(?:rss|feed|rdf:rdf)\b", re.I)
-_RSS_PUBDATE_RE = re.compile(
-    r"<pubDate\b[^>]*>\s*(?:<!\[CDATA\[)?\s*([^<]*?)\s*(?:\]\]>)?\s*</pubDate>",
-    re.I | re.S,
-)
-
-
-def _rss_oldest_age(xml, now=None):
-    """Return the oldest usable RSS entry age in seconds.
-
-    A missing, malformed, or future-dated pubDate returns ``None`` so the
-    retraction seatbelt fails open. ``now`` is injectable for the offline
-    smoke test; production callers use the current wall clock.
-    """
-    clock = time.time() if now is None else now
-    best = None
-    for raw in _RSS_PUBDATE_RE.findall(xml or ""):
-        try:
-            timestamp = parsedate_to_datetime(raw.strip()).timestamp()
-        except (TypeError, ValueError, OverflowError, OSError):
-            continue
-        age = clock - timestamp
-        if age >= 0 and (best is None or age > best):
-            best = age
-    return best
+# Round 134: the token-authenticated `www|old.reddit.com/r/<sub>/new.rss`
+# listing fallback was deleted with the token (both hosts answer 404 since
+# 2026-11-13). The retraction seatbelt's /new snapshot is served by the redlib
+# fleet alone — the two hosts in REDDIT_RSS_INSTANCES — and still fails open.
 
 async def _fetch_new_listing(session, subreddit):
     """Return ``(post_ids, oldest_age_seconds)`` for r/<subreddit>/new.
@@ -1171,8 +1126,8 @@ async def _fetch_new_listing(session, subreddit):
     The only remaining consumer is the retraction seatbelt
     (``listing_absence_proves_dead``) — it just needs a snapshot of which
     post IDs are currently listed and how far back that listing reaches.
-    Every mirror/RSS source is tried concurrently and the first usable
-    answer wins; one flat, hardcoded timeout bounds the whole step. There is
+    Every redlib mirror is tried concurrently and the first usable answer
+    wins; one flat, hardcoded timeout bounds the whole step. There is
     no HTML-vs-RSS provenance distinction any more — that existed solely to
     feed the mod-queue gate's release proof, which round 63 removed.
     The per-subreddit, once-per-run memoization below is unchanged — a fresh
@@ -1198,28 +1153,9 @@ async def _fetch_new_listing(session, subreddit):
             return None
         return (ids, _listing_oldest_age(html))
 
-    async def _rss_listing(instance):
-        try:
-            url = f"{instance}/r/{subreddit}/new.rss?limit=100"
-            feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN)
-            if feed_q:
-                url += f"&{feed_q}"
-            async with session.get(url, headers=BROWSER_HEADERS, timeout=_timeout,
-                                   allow_redirects=True) as resp:
-                xml = await resp.text() if resp.status == 200 else None
-        except Exception:
-            return None
-        if not xml or not _RSS_DOCUMENT_RE.search(xml):
-            return None
-        ids = _listing_post_ids(xml)
-        if not ids:
-            return None
-        return (ids, _rss_oldest_age(xml))
-
     loop = asyncio.get_running_loop()
     deadline = loop.time() + _LISTING_TIMEOUT_SECONDS
     pending = {asyncio.ensure_future(_html_listing(inst)) for inst in REDDIT_RSS_INSTANCES}
-    pending |= {asyncio.ensure_future(_rss_listing(inst)) for inst in _RSS_LISTING_INSTANCES}
     result = None
     try:
         while pending:
@@ -1557,45 +1493,9 @@ def _proxy_result_usable(result, need_video: bool) -> bool:
 # mp4s (h264 + AAC). 404s answer instantly, so the ladder is cheap.
 DASH_QUALITIES = (720, 1080, 480, 360)
 
-# Feed-token .json attempt: anonymous .json is ~1 req/min from datacenters, so
-# this is the polite sleep before each attempt (lower it ONLY if your token
-# reliably works on .json). Round 79 (2026-10-23): token-powered .json is
-# instant-fallback (capped to ≤2s) even when the env default stays 65 — see
-# fetch_post_json below.
-FEEDTOKEN_JSON_STAGGER = _env_int("FEEDTOKEN_JSON_STAGGER", 65)
-
-# ---------------------------------------------------------------------------
-# ■ ROUND 31 (2026-09-20): FEED-TOKEN .json FULL-MODE PROBE GATE — ROUND 79
-# Live-verified: Reddit 403s .json from datacenter IPs, so without an OAuth
-# app the round-12 probe was 65 s of guaranteed 403 log noise per run with
-# new posts (first attempt only — a 403 is remembered for the rest of the
-# run; steady-state runs never reached it).
-#   off (default; unset/empty = off) — never use the feed token on .json;
-#          the token remains available for authenticated RSS feeds.
-#   auto — powers .json FIRST when REDDIT_FEED_TOKEN (format_reddit_feed_query
-#          valid) exists OR when BOTH Reddit OAuth app secrets are set; a 403
-#          is remembered for the run and the next post uses RSS instantly.
-#   force — legacy behavior: always try (token stagger capped ≤2s).
-# Repo Variable REDDIT_JSON_PROBE (wired in reddit_monitor.yml) can explicitly
-# override the safe default; use `auto` or `force` only when desired.
-# ---------------------------------------------------------------------------
-JSON_PROBE_MODE = (os.getenv("REDDIT_JSON_PROBE") or "off").strip().lower()
-
-
-def feedtoken_probe_enabled() -> bool:
-    """Round 31 + Round 79: should the feed-token .json FULL-MODE probe run?"""
-    if JSON_PROBE_MODE == "off":
-        return False
-    if JSON_PROBE_MODE == "force":
-        return True
-    # auto (or an unrecognized value): legacy OAuth path OR the optional
-    # token-powered path (instant fallback, see fetch_post_json). The runtime
-    # default is off; REDDIT_FEED_TOKEN alone never enables this probe.
-    if REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET:
-        return True
-    if REDDIT_FEED_TOKEN and format_reddit_feed_query(REDDIT_FEED_TOKEN):
-        return True
-    return False
+# Round 134: the round-31/79 `.json` probe gate (`REDDIT_JSON_PROBE`,
+# `feedtoken_probe_enabled()`) and its 65 s `FEEDTOKEN_JSON_STAGGER` are gone
+# with the feed token. `.json` is reached through the OAuth app or not at all.
 
 # Text-only continuations reserve 200 characters below Discord's 4000 limit.
 # Full-post policy (2026-10-25): retain the entire retrieved body and emit as
@@ -1669,7 +1569,6 @@ BROWSER_HEADERS = {
 # ■ RUNTIME STATE (per run)
 # ---------------------------------------------------------------------------
 _oauth_token = None          # cached for the run
-_feedtoken_json_failed = False  # set True after a 403 on ?feed= .json (per run)
 
 
 # ---------------------------------------------------------------------------
@@ -6167,12 +6066,14 @@ async def _fetch_feed(session: aiohttp.ClientSession, feed_url: str, label: str)
 
 
 def _combined_feed_url() -> str:
-    """ONE feed for all tracked subreddits: /r/a+b+c/new.rss?limit=100 (+ token)."""
-    url = "https://www.reddit.com/r/" + "+".join(SUBREDDITS) + f"/new.rss?limit={COMBINED_FEED_LIMIT}"
-    feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN)
-    if feed_q:
-        url += f"&{feed_q}"
-    return url
+    """ONE feed for all tracked subreddits: /r/a+b+c/new.rss?limit=100.
+
+    Round 134: tokenless. Reddit switched its own RSS feeds off on 2026-11-13,
+    so this one-request fast path is expected to answer 404/429 and the redlib
+    fleet in REDDIT_RSS_INSTANCES carries discovery; the attempt stays because
+    it is a single request and it revives by itself if Reddit reopens RSS.
+    """
+    return "https://www.reddit.com/r/" + "+".join(SUBREDDITS) + f"/new.rss?limit={COMBINED_FEED_LIMIT}"
 
 
 async def fetch_combined_feed(session: aiohttp.ClientSession):
@@ -6199,9 +6100,6 @@ async def fetch_working_reddit_feed(session: aiohttp.ClientSession, subreddit: s
     """Fallback mode: tries each RSS source in order for one subreddit."""
     for instance in REDDIT_RSS_INSTANCES:
         feed_url = f"{instance}/r/{subreddit}/new/.rss"
-        feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN)
-        if feed_q and "reddit.com" in instance:
-            feed_url += f"?{feed_q}"
         feed = await _fetch_feed(session, feed_url, instance)
         if feed:
             logging.info(f"Successfully fetched r/{subreddit} from {instance}")
@@ -6669,36 +6567,20 @@ def _note_json_probe(status: str) -> None:
 async def fetch_post_json(session: aiohttp.ClientSession, post_id: str, use_oauth: bool) -> dict | None:
     """
     Fetches ONE post's JSON (the full data: all media, stats, crosspost link).
-    Paths: OAuth token -> oauth.reddit.com ; else feed token on www .json
-    (workaround — 403 result remembered for the run). Returns the post dict
-    or None (caller falls back to native/RSS-only data).
+    Round 134: OAuth is the ONLY path (`oauth.reddit.com`). The round-12
+    feed-token workaround — a personal `?feed=…` token on `www.reddit.com/…json`
+    — is gone with `REDDIT_FEED_TOKEN`: Reddit 403s anonymous `.json` from
+    datacenter IPs and killed RSS on 2026-11-13, so that path only ever bought
+    a guaranteed 403 and a 65 s stagger. Returns the post dict or None (caller
+    falls back to native/RSS-only data).
     """
-    global _feedtoken_json_failed
     # limit=25 kept for URL stability; data[1] (comments) is not used.
     url = f"https://oauth.reddit.com/comments/{post_id}.json?limit=25&raw_json=1"
     headers = {"User-Agent": REDDIT_API_USER_AGENT}
     token = await get_oauth_token(session) if use_oauth else None
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    elif not _feedtoken_json_failed and REDDIT_FEED_TOKEN and feedtoken_probe_enabled():
-        # Workaround attempt: the personal feed token on a .json endpoint.
-        # Anonymous .json is 403 from datacenters; the token MIGHT lift it.
-        # Round 79: when REDDIT_JSON_PROBE=auto, the feed token powers .json
-        # FIRST (host/path-agnostic via format_reddit_feed_query); a 403 is
-        # remembered for the run and the caller falls back to the 1-request
-        # combined RSS path instantly — savings, no perf loss.
-        feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN)
-        if not feed_q:
-            return None
-        url = f"https://www.reddit.com/comments/{post_id}.json?limit=25&raw_json=1&{feed_q}"
-        headers = dict(BROWSER_HEADERS)
-        # Token tier is instant vs anonymous 65s: cap stagger to ≤2s for the
-        # token path so a run with new posts never pays 65s + 403 noise.
-        _stagger = min(FEEDTOKEN_JSON_STAGGER, 2) if REDDIT_FEED_TOKEN and feed_q else FEEDTOKEN_JSON_STAGGER
-        if _stagger:
-            await asyncio.sleep(_stagger)
-    else:
+    if not token:
         return None
+    headers["Authorization"] = f"Bearer {token}"
 
     try:
         async with session.get(url, headers=headers,
@@ -6714,17 +6596,14 @@ async def fetch_post_json(session: aiohttp.ClientSession, post_id: str, use_oaut
                         return None
                     body = await resp2.text()
             elif resp.status != 200:
-                if "feed=" in url:
-                    _feedtoken_json_failed = True
-                logging.info(f"[{post_id}] post JSON HTTP {resp.status} — native mode "
-                             f"({'feed token will not be retried this run' if 'feed=' in url else 'no JSON path'})")
+                logging.info(f"[{post_id}] post JSON HTTP {resp.status} — native mode (OAuth path).")
                 _note_json_probe(f"http_{resp.status}")
                 return None
             else:
                 body = await resp.text()
         data = json.loads(body)
         post = data[0]["data"]["children"][0]["data"]
-        source = "oauth" if token else "feed-token"
+        source = "oauth"
         _note_json_probe(f"ok_{source}")
         logging.info(f"[{post_id}] post JSON OK via {source} (FULL MODE).")
         return post
@@ -7795,9 +7674,6 @@ async def _fetch_post_rss(session: aiohttp.ClientSession, path: str):
     """
     for instance in REDDIT_RSS_INSTANCES:
         url = f"{instance}{path}.rss"
-        feed_q = format_reddit_feed_query(REDDIT_FEED_TOKEN)
-        if feed_q and "reddit.com" in instance:
-            url += f"?{feed_q}"
         feed = await _fetch_feed(session, url, f"post-rss {instance}")
         if feed:
             return feed
@@ -10356,31 +10232,12 @@ async def main():
         except Exception:
             pass
         return
-    if not REDDIT_FEED_TOKEN:
-        logging.warning("REDDIT_FEED_TOKEN not set — running anonymously. The combined feed "
-                        "(1 request/run) usually fits the ~1 req/min limit, but add your feed "
-                        "token (old.reddit.com -> Preferences -> Feeds) as REDDIT_FEED_TOKEN "
-                        "to be bulletproof. REDDIT_JSON_PROBE defaults to off; the feed token "
-                        "is not sent to .json unless explicitly enabled.")
     if not (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET):
-        if feedtoken_probe_enabled():
-            logging.info("No Reddit OAuth app secrets — V3 uses native RSS data; the feed "
-                         "token .json FULL-MODE probe is ENABLED (token-powered: .json FIRST "
-                         "with instant RSS fallback — ≤2 s stagger, 1 req, 403 remembered for "
-                         "the run; force keeps the same cap, off disables).")
-        else:
-            if JSON_PROBE_MODE == "off":
-                _probe_why = "REDDIT_JSON_PROBE=off"
-            else:
-                _probe_why = ("no REDDIT_FEED_TOKEN (auto needs a valid feed token) — "
-                              "datacenter IPs 403 the .json route, so without a token the "
-                              "probe would only cost 65 s + a 403 log line per run with "
-                              "new posts; add REDDIT_FEED_TOKEN for token-powered .json")
-            logging.info("No Reddit OAuth app secrets — V3 uses native RSS data; the feed "
-                         "token .json FULL-MODE probe is skipped (" + _probe_why + "). "
-                         "Set REDDIT_JSON_PROBE=force to re-enable, or add "
-                         "REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET for FULL MODE "
-                         "(reddit.com/prefs/apps -> type 'script') — no code change.")
+        logging.info("No Reddit OAuth app secrets — V3 uses native RSS data. FULL MODE "
+                     "(post JSON: all photos, stats, audio-bearing video) needs "
+                     "REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET (reddit.com/prefs/apps -> "
+                     "type 'script') — no code change. Round 134: there is no feed-token "
+                     "JSON fallback any more, so this is the only switch.")
 
     # Round 67: the video-quality ceiling is per RUN — every run starts with
     # the full quality budget available.
