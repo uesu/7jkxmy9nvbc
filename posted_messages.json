@@ -1258,7 +1258,7 @@
             },
             {
               "type": 10,
-              "content": "||It seems to be Hugie riding a mech (that might be transformed from her van)||"
+              "content": "||It seems to be Hugie riding a mech (that might be transformed from her van)\n\nThere are two of them so Munie is most likely in the other one||"
             },
             {
               "type": 14,
@@ -1284,7 +1284,7 @@
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 22 \ud83d\udc4d 81   \u2022   \ud83d\udd50 <t:1798391518:f>"
+              "content": "-# \ud83d\udcac 68 \ud83d\udc4d 287   \u2022   \ud83d\udd50 <t:1798391518:f>"
             },
             {
               "type": 14,
@@ -1338,6 +1338,14 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 2
+    "relay_revision": 3,
+    "message_ids": [
+      "1586795947638132889"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1798393834.9941525,
+    "last_checked": 1798393834.9941533,
+    "edited_at": 1798393834.9986017
   }
 }
