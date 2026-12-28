@@ -683,12 +683,12 @@
     "continuation_completed_at": 1798080638.5780222,
     "edited_at": 1798080638.5816617
   },
-  "NTELeaks_1yvncv8": {
-    "subreddit": "NTELeaks",
-    "path": "/r/NTELeaks/comments/1yvncv8/chaos_zero_coming_in_2x/",
-    "message_id": "1587120595886149767",
-    "delivered_at": 1798469432,
-    "published_ts": 1798469104,
+  "HonkaiStarRail_leaks_1yvvn12": {
+    "subreddit": "HonkaiStarRail_leaks",
+    "path": "/r/HonkaiStarRail_leaks/comments/1yvvn12/npc_model_via_arca/",
+    "message_id": "1587203635178242237",
+    "delivered_at": 1798489232,
+    "published_ts": 1798488879,
     "payload": {
       "flags": 32768,
       "components": [
@@ -698,7 +698,7 @@
           "components": [
             {
               "type": 10,
-              "content": "### [Chaos Zero coming in 2.x](https://www.reddit.com/r/NTELeaks/comments/1yvncv8/chaos_zero_coming_in_2x/)\n*by Chazdoit in r/NTELeaks*"
+              "content": "### [NPC Model (via Arca)](https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yvvn12/npc_model_via_arca/)\n*by RedNosed_OldTimer in r/HonkaiStarRail_leaks*"
             },
             {
               "type": 14,
@@ -710,14 +710,51 @@
               "items": [
                 {
                   "media": {
-                    "url": "https://i.redd.it/rgbq528ubbai1.jpeg"
-                  }
+                    "url": "https://i.redd.it/7m6l8hysycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/mv6xwxzsycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/56af2t0tycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/181ekj1tycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/uics1a2tycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/kkmo303tycai1.jpeg"
+                  },
+                  "spoiler": true
+                },
+                {
+                  "media": {
+                    "url": "https://i.redd.it/2sthds3tycai1.jpeg"
+                  },
+                  "spoiler": true
                 }
               ]
             },
             {
               "type": 10,
-              "content": "-# \ud83d\udcac 7 \ud83d\udc4d 21   \u2022   \ud83d\udd50 <t:1798469104:f>"
+              "content": "-# \ud83d\udcac 9 \ud83d\udc4d 9   \u2022   \ud83d\udd50 <t:1798488879:f>"
             },
             {
               "type": 14,
@@ -731,7 +768,7 @@
                   "type": 2,
                   "style": 5,
                   "label": "Read Post",
-                  "url": "https://www.reddit.com/r/NTELeaks/comments/1yvncv8/chaos_zero_coming_in_2x/",
+                  "url": "https://www.reddit.com/r/HonkaiStarRail_leaks/comments/1yvvn12/npc_model_via_arca/",
                   "emoji": {
                     "id": "1472388018689282261",
                     "name": "starwardhmm",
