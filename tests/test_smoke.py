@@ -3489,6 +3489,37 @@ check("r131: no doc, workflow or readme still advertises the retired 4-high tool
       _r131_stale_claims)
 
 # ---------------------------------------------------------------------------
+# ROUND 135 (2026-12-29): Dependabot may not move the jsdom anchor.
+#
+# r131 above keeps the `jsdom -> parse5 8.1.1` override honest by requiring ONE
+# jsdom copy in the lockfile, at the exact version `@devvit/cli` pins. That is a
+# property of the dependency GRAPH, so an independent bump can only break it:
+# Dependabot's 2026-12-29 `devvit-deps` group PR (#205) moved jsdom 24.1.0 ->
+# 31.3.0, npm nested a second jsdom plus its 22-package closure under
+# `@devvit/cli`, and both gates failed exactly as designed (r131's lockfile rule
+# and `src/test/jsdom-parse5.test.ts`'s runtime identity check). The bump was not
+# a security regression — `npm audit` stayed at 0 and the single hoisted parse5
+# remained 8.1.1, because overrides cascade — it was a structural one.
+# `jsdom` therefore carries a Dependabot `ignore:`, so the anchor only moves when
+# `@devvit/cli` moves; then CI fails loudly and the pin is re-pinned by hand.
+# The npm entry is dev-only: sync_prod.py drops it from production checkouts
+# (r87), so this guard is vacuous there, exactly like r131's.
+_r135_dependabot = os.path.join(ROOT, ".github", "dependabot.yml")
+_r135_text = (open(_r135_dependabot, encoding="utf-8").read()
+              if os.path.isfile(_r135_dependabot) else "")
+_r135_blocks = [b for b in re.split(r"(?m)^(?=\s*- package-ecosystem:)", _r135_text)
+                if re.match(r"\s*- package-ecosystem:\s*[\"']?npm", b)]
+_r135_npm = _r135_blocks[0] if _r135_blocks else ""
+check("r135: Dependabot never opens an independent jsdom bump — the r131 anchor moves only with "
+      "@devvit/cli",
+      not _r135_npm
+      or ("/devvit/gaming-express" in _r135_npm
+          and re.search(r"(?m)^\s+ignore:\s*$", _r135_npm) is not None
+          and re.search(r"(?m)^\s+-\s+dependency-name:\s*[\"']?jsdom[\"']?\s*$",
+                        _r135_npm) is not None),
+      _r135_npm[:160])
+
+# ---------------------------------------------------------------------------
 # ROUND 57 (2026-10-03): workflow hardening guards.
 # 57a — supply chain: every `uses:` in the monitor workflows must be pinned
 #       to an immutable 40-hex commit SHA, never a mutable tag (the 2025
