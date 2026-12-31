@@ -42,7 +42,7 @@
 #     proxy warm-up, not a portrait incompatibility; direct URLs now used
 #     for all videos. Ananta_EN added to the default account list.
 #   • Everything from round 3 is kept: clickable hashtags/mentions, smart
-#     video sizing (probe real bytes; >400 MiB → smaller formats[] rendition or
+#     video sizing (probe real bytes; >500 MiB → smaller formats[] rendition or
 #     thumbnail+watch link), /en translation, 🕐 timestamps, null-safe color.
 #   • ROUND 10 (2026-09-13): FULL X ARTICLE support — FxTwitter's API returns
 #     each article as clean JSON (tweet.article: title, cover image, draft.js
@@ -429,14 +429,23 @@ AVIF_IMAGE_TYPES = ("image/avif", "image/heic", "image/heif")
 IS_COMPONENTS_V2 = 1 << 15  # Flag for rich card layout
 
 # ---------------------------------------------------------------------------
-# ■ VIDEO GALLERY LIMIT (round 119)
-# The operator manually verified that a ~395 MB 1920x1080 X video embeds and
-# plays in Discord. Use a fixed 400 MiB cap (no opt-in Variable); if a source
-# rendition exceeds it, probe lower MP4 variants in descending bitrate and
-# choose the best one that fits. Cold proxy resolution remains handled by the
-# existing bounded post-delivery media-heal path.
+# ■ VIDEO GALLERY LIMIT (round 136 — r119 introduced the fixed cap)
+# Round 119: the operator verified that a ~395 MB 1920x1080 X video embeds and
+# plays in Discord, and the cap became a fixed constant (no opt-in Variable).
+# Round 136 (2026-12-31): raised 400 MiB -> 500 MiB. A live post made the cost
+# concrete — AKEndfield 2138590998552887502, a 6:37 4K upload whose renditions
+# are 3840x2160 ~1196 MB / 1920x1080 437 MiB / 1280x720 ~102 MB. At 400 MiB
+# the card fell to the 720p rendition; the 1080p one sits only ~9% over that
+# line, so the operator chose 500 MiB to keep the 1080p class of video.
+# 395 MB remains the size the operator actually watched embed; 437 MiB is the
+# new empirical edge, and a cold proxy on it is still covered by the bounded
+# post-delivery media-heal path (MEDIA_HEAL / media_heal_carry.json). Reverting
+# is this one constant — nothing else depends on the number.
+# A rendition above the cap is still swapped for the best lower-bitrate MP4
+# variant that fits (descending bitrate), and the "smaller version" note links
+# to the full-quality original.
 # ---------------------------------------------------------------------------
-VIDEO_SIZE_LIMIT = 400 * 1024 * 1024
+VIDEO_SIZE_LIMIT = 500 * 1024 * 1024
 RISKY_DURATION_SECONDS = 300                   # > 5 min ...
 RISKY_MIN_PIXELS = 1920 * 1080                 # ... AND >= 1080p = risky when size unknown
 
@@ -444,10 +453,10 @@ RISKY_MIN_PIXELS = 1920 * 1080                 # ... AND >= 1080p = risky when s
 PORTRAIT_PROXY = False
 
 # ROUND 10: optional additional safety cap for gallery tiles. 0 = OFF
-# (use the fixed 400 MiB VIDEO_SIZE_LIMIT above). When active, videos above
+# (use the fixed 500 MiB VIDEO_SIZE_LIMIT above). When active, videos above
 # this smaller cap are downgraded to the largest variant at or below it, or
 # get a "watch on X" note. Keep it off unless a lower ceiling is deliberately
-# tested; a 400 MiB external-media cap is the current operator-approved default.
+# tested; a 500 MiB external-media cap is the current operator-approved default.
 GALLERY_VIDEO_LIMIT = 0
 
 # ---------------------------------------------------------------------------

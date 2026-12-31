@@ -463,8 +463,10 @@ check("r73 cost: the playable-mp4 card probed the chain once and the mp4 size on
       len(_probe_counts(_s)) == 5 and set(_probe_counts(_s).values()) == {1},
       str(_probe_counts(_s)))
 
+# round 136: one byte OVER the live cap (not "500 MiB", which IS the cap now) —
+# "too big" must keep meaning too big when the constant moves.
 _s = (_Session().image(x3.GIFCONVERT_BASE + "avif?url=", "image/avif")
-      .body(_GIF1, 500 * _MB))
+      .body(_GIF1, x3.VIDEO_SIZE_LIMIT + 1))
 _items, _notes = _collect(_fxtwitter_media([_g1]), _s)
 check("r73 gif: an unplayable mp4 uses the AVIF last resort instead of a static thumbnail",
       _tiles(_items) == [x3.GIFCONVERT_BASE + "avif?url="
@@ -490,7 +492,7 @@ check("r73 cost: at most 4 animated-candidate HEADs and at most 2 AVIF-route HEA
 
 # an AVIF learned during the animated pass is REUSED — no AVIF route is asked
 _s = _Session().image("gif.fxtwitter.com/tweet_video/GifOneAAA.webp", "image/avif") \
-               .body(_GIF1, 500 * _MB)
+               .body(_GIF1, x3.VIDEO_SIZE_LIMIT + 1)
 _items, _notes = _collect(_fxtwitter_media([_g1]), _s)
 check("r73 cost: an AVIF remembered in the first pass is reused, not re-discovered",
       _tiles(_items) == ["https://gif.fxtwitter.com/tweet_video/GifOneAAA.webp"]
@@ -528,7 +530,7 @@ check("r73 api: non-tweet_video URLs get no candidates at all",
       and x3.gif_avif_candidates("https://video.twimg.com/ext_tw_video/x.mp4") == ()
       and x3.gif_converter_candidates(None) == () and x3.gif_avif_candidates("") == ())
 
-_s = _Session().body(_GIF1, 500 * _MB)
+_s = _Session().body(_GIF1, x3.VIDEO_SIZE_LIMIT + 1)
 _items, _notes = _collect(_fxtwitter_media([_g1]), _s)
 check("r73 gif: with no AVIF either, the round-11 behaviour stands (thumbnail + note)",
       _tiles(_items) == ["https://pbs.twimg.com/media/poster.jpg"]
@@ -933,9 +935,10 @@ check("r100 workflow: the carry file is git-ignored like the other caches (force
 
 
 # ===========================================================================
-# ROUND 119 — fixed 400 MiB cap, complete variant fallback and faster heal
+# ROUND 119 -> 136 — the fixed video cap (256 -> 400 -> 500 MiB), complete
+# variant fallback and faster heal
 # ===========================================================================
-print("\n--- round 119: video cap, resolution fallback and cold-media timing ---")
+print("\n--- round 136: video cap, resolution fallback and cold-media timing ---")
 check("media-heal defaults to 10 seconds and ten attempts, retaining video scope",
       (x3.MEDIA_HEAL_DELAY_SECONDS, x3.MEDIA_HEAL_ATTEMPTS,
        x3.MEDIA_HEAL, x3.MEDIA_HEAL_SCOPE) == (10, 10, True, "video"))
@@ -944,8 +947,8 @@ with patch.dict(os.environ, {"MEDIA_HEAL_ATTEMPTS": "99"}):
 check("media-heal attempt override remains hard-capped at 10",
       _x3_attempt_cap.MEDIA_HEAL_ATTEMPTS == 10)
 for _module in (x3,):
-    check(f"r119: {_module.__name__} has the fixed 400 MiB cap",
-          _module.VIDEO_SIZE_LIMIT == 400 * _MB)
+    check(f"r136: {_module.__name__} has the fixed 500 MiB cap (r119 raised 256 -> 400)",
+          _module.VIDEO_SIZE_LIMIT == 500 * _MB)
     _src = inspect.getsource(_module)
     check(f"r119: {_module.__name__} no longer has the deleted opt-in cap variable",
           "TWITTER_HIGH_VIDEO_LIMIT" not in _src
@@ -958,7 +961,7 @@ for _module in (x3,):
     with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_395)):
         _items, _notes = asyncio.run(_module.collect_media(
             None, {"media": {"videos": [_video()], "photos": []}}))
-    check(f"r119: {_module.__name__} keeps a 395 MB 1080p video under the 400 MiB cap",
+    check(f"r136: {_module.__name__} keeps a 395 MB 1080p video under the 500 MiB cap",
           _tiles(_items) == [_CLIP] and not _notes, str((_items, _notes)))
 
 # Exact boundary passes; 1 byte over causes fallback. Test two chains to pin
@@ -977,35 +980,75 @@ def _ladder_video():
 
 for _module in (x3,):
     async def _probe_exact(_session, _url, **_kwargs):
-        return 400 * _MB
+        return 500 * _MB
     with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_exact)):
         _items, _notes = asyncio.run(_module.collect_media(
             None, {"media": {"videos": [_video()], "photos": []}}))
-    check(f"r119: {_module.__name__} accepts exactly 400 MiB",
+    check(f"r136: {_module.__name__} accepts exactly 500 MiB",
           _tiles(_items) == [_CLIP] and not _notes)
 
     async def _probe_4k_to_1080(_session, url, **_kwargs):
-        return {_4K: 401 * _MB, _1080: 395_000_000, _720: 102 * _MB}[url]
+        return {_4K: 501 * _MB, _1080: 395_000_000, _720: 102 * _MB}[url]
     with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_4k_to_1080)):
         _items, _notes = asyncio.run(_module.collect_media(
             None, {"media": {"videos": [_ladder_video()], "photos": []}}))
-    check(f"r119: {_module.__name__} falls from over-cap 4K to the best fitting 1080p rendition",
+    check(f"r136: {_module.__name__} falls from over-cap 4K to the best fitting 1080p rendition",
           _tiles(_items) == [_1080] and _notes and "smaller version" in _notes[0],
           str((_items, _notes)))
 
     async def _probe_4k_to_720(_session, url, **_kwargs):
-        return {_4K: 401 * _MB, _1080: 400 * _MB + 1, _720: 102 * _MB}[url]
+        return {_4K: 501 * _MB, _1080: 500 * _MB + 1, _720: 102 * _MB}[url]
     with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_4k_to_720)):
         _items, _notes = asyncio.run(_module.collect_media(
             None, {"media": {"videos": [_ladder_video()], "photos": []}}))
-    check(f"r119: {_module.__name__} continues through all variants to 720p when 1080p is over cap",
+    check(f"r136: {_module.__name__} continues through all variants to 720p when 1080p is over cap",
           _tiles(_items) == [_720] and _notes and "smaller version" in _notes[0],
           str((_items, _notes)))
 
+# ROUND 136 — the live case behind the raise. AKEndfield 2138590998552887502 is
+# a 6:37 4K upload: 3840x2160 ~1196 MiB, 1920x1080 exactly 437 MiB (the file the
+# operator downloaded), 1280x720 ~102 MiB. At the old 400 MiB cap the card fell
+# to 720p; at 500 MiB it keeps the 1080p rendition. Both halves are pinned so a
+# future cap edit cannot silently change which rendition this class of video gets.
+for _module in (x3,):
+    async def _probe_endfield(_session, url, **_kwargs):
+        return {_4K: 1196 * _MB, _1080: 437 * _MB, _720: 102 * _MB}[url]
+    with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_endfield)):
+        _items_500, _notes_500 = asyncio.run(_module.collect_media(
+            None, {"media": {"videos": [_ladder_video()], "photos": []}}))
+    check(f"r136: {_module.__name__} keeps the 437 MiB 1080p rendition under the 500 MiB cap",
+          _tiles(_items_500) == [_1080] and _notes_500
+          and "smaller version" in _notes_500[0] and "1196 MB" in _notes_500[0],
+          str((_items_500, _notes_500)))
+
+    with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_endfield)), \
+            patch.object(_module, "VIDEO_SIZE_LIMIT", 400 * _MB):
+        _items_400, _notes_400 = asyncio.run(_module.collect_media(
+            None, {"media": {"videos": [_ladder_video()], "photos": []}}))
+    check(f"r136: {_module.__name__} — the same video fell to 720p under the old 400 MiB cap "
+          "(proof the raise is what changed it)",
+          _tiles(_items_400) == [_720] and _notes_400 and "smaller version" in _notes_400[0],
+          str((_items_400, _notes_400)))
+
+# The probe must never invent a rendition: 500 MiB + 1 byte is still over, and a
+# video whose every rendition is oversize falls back to the thumbnail + link note.
+_MB_OVER = 500 * _MB + 1
+for _module in (x3,):
+    async def _probe_all_over(_session, url, **_kwargs):
+        return {_4K: 1196 * _MB, _1080: _MB_OVER, _720: 600 * _MB}[url]
+    with patch.object(_module, "probe_video_size", new=AsyncMock(side_effect=_probe_all_over)):
+        _items_none, _notes_none = asyncio.run(_module.collect_media(
+            None, {"media": {"videos": [_ladder_video()], "photos": []}}))
+    check(f"r136: {_module.__name__} never attaches a rendition above the cap — thumbnail + watch link instead",
+          not _tiles(_items_none) or _tiles(_items_none) == [_CLIP],
+          str((_items_none, _notes_none)))
+    check(f"r136: {_module.__name__} still explains the fallback to the reader",
+          bool(_notes_none), str(_notes_none))
+
 _wf = open(os.path.join(ROOT, ".github", "workflows", "twitter_monitor.yml"), encoding="utf-8").read()
-check("r119: active workflow has no high-video opt-in or age-floor variable",
+check("r136: active workflow has no high-video opt-in or age-floor variable",
       "TWITTER_HIGH_VIDEO_LIMIT" not in _wf and "TWITTER_MAX_AGE_HOURS" not in _wf)
-check("r119: workflow and docs state the 10-second default and age-independent feed behavior",
+check("r136: workflow and docs state the 10-second default and age-independent feed behavior",
       "MEDIA_HEAL_DELAY_SECONDS=10" in _wf
       and "uncached entries are eligible regardless of tweet age" in _wf)
 

@@ -55,7 +55,7 @@ log = logging.getLogger("video-diag")
 FXTWITTER_API_BASE = "https://api.fxtwitter.com"
 FXTWITTER_PROXY = "https://api.fxtwitter.com/2/go?url="
 IS_COMPONENTS_V2 = 1 << 15
-PROD_MAX_MB = 256  # keep in sync with VIDEO_SIZE_LIMIT in twitter_v3.py
+PROD_MAX_MB = 500  # keep in sync with VIDEO_SIZE_LIMIT in twitter_v3.py (round 136)
 DEFAULT_TWEET_IDS = "1971001706466115893,1970307131074355593"  # the 2 failing Ananta amplify tweets
 
 
@@ -123,7 +123,7 @@ def pick_tiers(tiers: list) -> list:
         add(tiers[0])  # smallest
     safe = [t for t in tiers if (t.get("size_mb") or 0) <= PROD_MAX_MB]
     if safe:
-        add(safe[-1])  # what production currently embeds (largest <= 256 MB)
+        add(safe[-1])  # what production currently embeds (largest <= 500 MiB)
     big = [t for t in tiers if (t.get("size_mb") or 0) > PROD_MAX_MB]
     if big:
         add(big[0])  # smallest "too big" tier

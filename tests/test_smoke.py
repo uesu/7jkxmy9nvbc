@@ -3834,9 +3834,47 @@ check("r47: healing runs AFTER the posting loop, so it never delays a post",
 check("r47: the heal pass is opt-outable and defaults ON with a 10-second revalidation wait",
       _r47_x.MEDIA_HEAL is True and _r47_x.MEDIA_HEAL_ATTEMPTS >= 1
       and _r47_x.MEDIA_HEAL_DELAY_SECONDS == 10)
-check("r119: the fixed external-video gallery cap is 400 MiB",
-      _r47_x.VIDEO_SIZE_LIMIT == 400 * 1024 * 1024,
+check("r136: the fixed external-video gallery cap is 500 MiB (r119 raised 256 -> 400)",
+      _r47_x.VIDEO_SIZE_LIMIT == 500 * 1024 * 1024,
       f"limit={_r47_x.VIDEO_SIZE_LIMIT / (1024 * 1024):.0f} MiB")
+
+# ---- round 136: the raised cap is stated once, everywhere an operator looks --
+# The number lives in exactly two executables (the engine constant and the
+# video_diag diagnostic that mirrors it) and in the operator docs. History
+# files keep their own past values on purpose — they describe rounds that
+# really did ship 256 MiB or 400 MiB, so they are NOT part of this sweep.
+# r95d: README.md and docs/** do not exist in a production checkout, so both
+# reads are guarded by try/except (an absent file becomes "", never a crash) and
+# both checks are vacuous there — sync_prod ships neither surface.
+try:
+    _r136_readme = open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+except OSError:
+    _r136_readme = ""
+check("r136: README states the 500 MiB cap and no longer advertises 400 MiB "
+      "(skipped where README.md is dev-only)",
+      not _r136_readme or (_r136_readme.count("fixed **500 MiB**") == 2
+                           and "fixed **400 MiB**" not in _r136_readme),
+      f"500 MiB mentions={_r136_readme.count('fixed **500 MiB**')}, "
+      f"stale 400 MiB={'fixed **400 MiB**' in _r136_readme}")
+try:
+    _r136_tracking = open(os.path.join(ROOT, "docs/REPOSITORY_TRACKING.md"),
+                          encoding="utf-8").read()
+except OSError:
+    _r136_tracking = ""
+check("r136: REPOSITORY_TRACKING.md states the 500 MiB cap "
+      "(skipped where docs/ is dev-only)",
+      not _r136_tracking or "| Media cap | Fixed 500 MiB" in _r136_tracking,
+      [line for line in _r136_tracking.splitlines() if line.startswith("| Media cap")])
+check("r136: the engine header and the constant agree on 500 MiB",
+      ">500 MiB → smaller formats[] rendition" in _r47_src
+      and "VIDEO_SIZE_LIMIT = 500 * 1024 * 1024" in _r47_src
+      and "VIDEO_SIZE_LIMIT = 400 * 1024 * 1024" not in _r47_src)
+_r136_diag = open(os.path.join(ROOT, "testing area", "video_diag.py"), encoding="utf-8").read()
+check("r136: video_diag.py mirrors the production cap (no stale 256/400 literal left)",
+      "PROD_MAX_MB = 500" in _r136_diag
+      and "PROD_MAX_MB = 256" not in _r136_diag
+      and "PROD_MAX_MB = 400" not in _r136_diag,
+      [line for line in _r136_diag.splitlines() if line.startswith("PROD_MAX_MB")])
 
 # ---- bounded Twitter video heal (default 10, hard cap 10) -----------------
 check("media-heal defaults to ten bounded attempts at 10s",
@@ -11068,8 +11106,8 @@ async def _r93_removed_spam_liveness_contracts():
 asyncio.run(_r93_removed_spam_liveness_contracts())
 
 # ===========================================================================
-# ROUND 94/119: Twitter run diagnostics, run-result presence and fixed
-# 400 MiB video cap. The summary and state line are operator-facing, so
+# ROUND 94/119/136: Twitter run diagnostics, run-result presence and the fixed
+# 500 MiB video cap. The summary and state line are operator-facing, so
 # these guards pin the parts a passing suite could otherwise fake: an empty log
 # (tee creates the file before the monitor writes a line) must not look like
 # "0 errors", every diagnostic pattern must still match a REAL engine log line
@@ -11108,13 +11146,12 @@ check("r94: every Twitter diagnostic category still matches a real engine log li
       and 'logging.error(f"MEDIA-HEAL {key}: edit error' in _r94_engine_src,
       [p for p, lit in _r94_pairs if p not in _r94_wf_src or lit not in _r94_engine_src])
 
-# 3. Round 119: fixed 400 MiB cap in the active X engine.
+# 3. Round 119/136: the fixed cap is a constant (round 136 owns its value at the
+#    r47 block above); what must never come back is the opt-in tuning Variable.
 _r94_rd_wf = open(os.path.join(ROOT, ".github/workflows/reddit_monitor.yml"),
                   encoding="utf-8").read()
-check("r119: active X engine uses the fixed 400 MiB gallery cap, with no opt-in variable",
-      x3.VIDEO_SIZE_LIMIT == 400 * 1024 * 1024
-      and "VIDEO_SIZE_LIMIT = 400 * 1024 * 1024" in _r94_engine_src
-      and "TWITTER_HIGH_VIDEO_LIMIT" not in _r94_engine_src + _r94_wf_src
+check("r136: no opt-in high-video Variable returns to the engine or either monitor workflow",
+      "TWITTER_HIGH_VIDEO_LIMIT" not in _r94_engine_src + _r94_wf_src
       and "TWITTER_HIGH_VIDEO_LIMIT" not in _r94_rd_wf)
 check("r119: active X engine probes available MP4 variants when the source exceeds the cap",
       "_candidates = _variants" in _r94_engine_src
@@ -12339,12 +12376,12 @@ _r100_src = open(os.path.join(ROOT, "testing area", "twitter_v3.py"), encoding="
 _r100_wf = open(os.path.join(ROOT, ".github", "workflows", "twitter_monitor.yml"),
                 encoding="utf-8").read()
 check("r100: carry-over is on by default (6 h), capped at 20 messages/run, state in "
-      "media_heal_carry.json; in-run heal (10 s x 10, video scope) and fixed 400 MiB cap",
+      "media_heal_carry.json; in-run heal is 10 s x 10 in video scope "
+      "(the video cap itself is pinned by r136, not here)",
       (_r100_x.MEDIA_HEAL_CARRY_HOURS, _r100_x.MEDIA_HEAL_CARRY_MAX_PER_RUN,
        _r100_x.MEDIA_HEAL_PENDING_FILE) == (6, 20, "media_heal_carry.json")
       and (_r100_x.MEDIA_HEAL_DELAY_SECONDS, _r100_x.MEDIA_HEAL_ATTEMPTS,
-           _r100_x.MEDIA_HEAL_SCOPE) == (10, 10, "video")
-      and _r100_x.VIDEO_SIZE_LIMIT == 400 * 1024 * 1024)
+           _r100_x.MEDIA_HEAL_SCOPE) == (10, 10, "video"))
 check("r100: the Variable is wired in twitter_monitor.yml (round-42 pattern) and the engine "
       "reads it through _env_int (empty-string safe)",
       "MEDIA_HEAL_CARRY_HOURS: ${{ vars.MEDIA_HEAL_CARRY_HOURS }}" in _r100_wf
