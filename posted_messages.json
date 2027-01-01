@@ -786,17 +786,5 @@
     ],
     "youtube_message_id": "1586788410197151895",
     "edited_at": 1798397441.764563
-  },
-  "WutheringWavesLeaks_1yyspy3": {
-    "subreddit": "WutheringWavesLeaks",
-    "path": "/r/WutheringWavesLeaks/comments/1yyspy3/cairn_role_leaks_via_tebia_stc/",
-    "message_id": "1588527382405586945",
-    "delivered_at": 1798804837,
-    "published_ts": 1798804179,
-    "relay_auto_edit": true,
-    "relay_revision": 1,
-    "retracted": true,
-    "retracted_at": 1798822838,
-    "retracted_reason": "deleted by author or Reddit"
   }
 }
