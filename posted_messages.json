@@ -465,7 +465,8 @@
                 {
                   "media": {
                     "url": "https://i.redd.it/1v3pp3o7u1bi1.jpeg"
-                  }
+                  },
+                  "spoiler": true
                 }
               ]
             },
@@ -525,7 +526,15 @@
       ]
     },
     "relay_auto_edit": true,
-    "relay_revision": 1
+    "relay_revision": 2,
+    "message_ids": [
+      "1588466996373233729"
+    ],
+    "continuations": [],
+    "continuation_next": 0,
+    "continuation_completed_at": 1798797641.9186718,
+    "last_checked": 1798797641.9186728,
+    "edited_at": 1798797641.9250548
   },
   "Genshin_Impact_Leaks_1yypizz": {
     "subreddit": "Genshin_Impact_Leaks",
