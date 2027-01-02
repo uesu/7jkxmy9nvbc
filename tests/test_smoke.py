@@ -1396,6 +1396,114 @@ if tpx is not None:
 
     asyncio.run(round11_chain())
 
+    # --- r138: FxEmbed API v2 asked first, v1 kept as a live provider --------
+    # v2 shipped 2024-11-30 and is the current surface; v1 is still served for
+    # backward compatibility. The engine reads ONE shape, so v2 is mapped onto v1
+    # here — including the four renames that would otherwise regress silently.
+    r138_v2_payload = {
+        "code": 200,
+        "status": {
+            "id": "2122177844079988868",
+            "url": "https://x.com/ZZZ_EN/status/2122177844079988868",
+            "text": "v2 body",
+            "reposts": 2560, "likes": 20916, "quotes": 326, "replies": 214,
+            "embed_card": "summary_large_image",
+            "replying_to": {"screen_name": "someone", "status": "21200000000000000000"},
+            "media": {"all": [{"type": "photo",
+                               "url": "https://pbs.twimg.com/media/x.jpg?name=orig"}]},
+        },
+    }
+    r138_v1_payload = {
+        "code": 200,
+        "tweet": {"id": "1", "text": "v1 body", "retweets": 3, "replying_to": "someone",
+                  "replying_to_status": "9", "twitter_card": "player"},
+    }
+    n2 = tpx.normalize_fxtwitter(r138_v2_payload)
+    check("r138 proxy: a v2 payload keeps the tweet body and its media",
+          bool(n2) and n2["text"] == "v2 body"
+          and n2["media"]["all"][0]["url"].endswith("name=orig"), str(n2)[:200])
+    check("r138 proxy: v2 'reposts' becomes the 'retweets' the card prints",
+          bool(n2) and n2.get("retweets") == 2560, str(n2.get("retweets") if n2 else None))
+    check("r138 proxy: v2 'replying_to' object becomes the v1 handle + parent status",
+          bool(n2) and n2.get("replying_to") == "someone"
+          and n2.get("replying_to_status") == "21200000000000000000",
+          f"{n2.get('replying_to')!r} {n2.get('replying_to_status')!r}" if n2 else "")
+    check("r138 proxy: v2 'embed_card' fills 'twitter_card'",
+          bool(n2) and n2.get("twitter_card") == "summary_large_image",
+          str(n2.get("twitter_card") if n2 else None))
+    check("r138 proxy: a v1 payload passes through untouched",
+          tpx.normalize_fxtwitter(r138_v1_payload) == r138_v1_payload["tweet"],
+          str(tpx.normalize_fxtwitter(r138_v1_payload)))
+    check("r138 proxy: missing/None payloads normalise to None",
+          tpx.normalize_fxtwitter(None) is None and tpx.normalize_fxtwitter({}) is None)
+
+    class _R138Resp:
+        def __init__(self, status, payload):
+            self.status, self.payload = status, payload
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return False
+
+        async def json(self, **kwargs):
+            return self.payload
+
+    class _R138Session:
+        def __init__(self, plan):
+            self.plan, self.urls = plan, []
+
+        def get(self, url, **kwargs):
+            self.urls.append(url)
+            return _R138Resp(*self.plan.get(url, (500, {})))
+
+    r138_v2_url = f"{tpx.FXTWITTER_API_V2_BASE}/status/2122177844079988868"
+    r138_v1_url = f"{tpx.FXTWITTER_API_BASE}/status/2122177844079988868"
+    r138_s = _R138Session({r138_v2_url: (200, r138_v2_payload)})
+    r138_hit = asyncio.run(tpx._fetch_fxtwitter(r138_s, "ZZZ_EN", "2122177844079988868"))
+    check("r138 proxy: v2 answers first — one request, no v1 call",
+          r138_s.urls == [r138_v2_url] and bool(r138_hit)
+          and r138_hit.get("retweets") == 2560, str(r138_s.urls))
+    r138_s = _R138Session({r138_v2_url: (404, {}), r138_v1_url: (200, r138_v1_payload)})
+    r138_hit = asyncio.run(tpx._fetch_fxtwitter(r138_s, "ZZZ_EN", "2122177844079988868"))
+    check("r138 proxy: v2 refused -> v1 answers (still served), in that order",
+          r138_s.urls == [r138_v2_url, r138_v1_url] and bool(r138_hit)
+          and r138_hit.get("text") == "v1 body", str(r138_s.urls))
+    r138_s = _R138Session({r138_v2_url: (500, {}), r138_v1_url: (503, {})})
+    check("r138 proxy: both versions down -> None (chain moves on)",
+          asyncio.run(tpx._fetch_fxtwitter(r138_s, "ZZZ_EN", "2122177844079988868")) is None
+          and len(r138_s.urls) == 2)
+    # A 200 whose body is not a tweet (v2 error JSON) must fall through to v1, not end the chain.
+    r138_s = _R138Session({r138_v2_url: (200, {"error": True, "message": "nope"}),
+                           r138_v1_url: (200, r138_v1_payload)})
+    r138_hit = asyncio.run(tpx._fetch_fxtwitter(r138_s, "ZZZ_EN", "2122177844079988868"))
+    check("r138 proxy: a v2 200 without a tweet falls through to v1",
+          r138_s.urls == [r138_v2_url, r138_v1_url] and bool(r138_hit)
+          and r138_hit.get("text") == "v1 body", str(r138_s.urls))
+    # v1 with a top-level string `status` must still yield its `tweet` (the old `or` chain dropped it).
+    check("r138 proxy: a v1 payload with a string top-level status keeps its tweet",
+          tpx.normalize_fxtwitter(dict(r138_v1_payload, status="OK")) == r138_v1_payload["tweet"],
+          str(tpx.normalize_fxtwitter(dict(r138_v1_payload, status="OK"))))
+
+    # EmbedEZ's bot page dropped the 👀 views segment and escapes the decimal point.
+    # Verified against live Discord embeds of twitterez.com links on 2027-01-01.
+    r138_ez = tpx.normalize_twitterez(
+        {"og:description": '**💬 6  🔁 312  💜 1\\.7K**\n\nThe planet beyond the window is slowly rising\\.'},
+        "2138847690582843631")
+    check("r138 twitterez: the 3-segment stats line still parses (and 1\\.7K -> 1700)",
+          bool(r138_ez) and r138_ez["replies"] == 6 and r138_ez["retweets"] == 312
+          and r138_ez["likes"] == 1700 and r138_ez["views"] == "N/A",
+          str({k: r138_ez[k] for k in ("replies", "retweets", "likes", "views")}) if r138_ez else "")
+    check("r138 twitterez: the stats line never leaks into the card body",
+          bool(r138_ez) and "💬" not in r138_ez["text"] and r138_ez["text"].startswith("The planet"),
+          repr(r138_ez["text"][:40]) if r138_ez else "")
+    r138_ez4 = tpx.normalize_twitterez(
+        {"og:description": "**💬 152  🔁 0  💜 573  👀 16.7K**\n\nolder four-segment body"}, "2")
+    check("r138 twitterez: the older 4-segment format (with views) still parses",
+          bool(r138_ez4) and r138_ez4["views"] == 16700 and r138_ez4["likes"] == 573,
+          str({k: r138_ez4[k] for k in ("likes", "views")}) if r138_ez4 else "")
+
 # ---- round 17: Arctic Shift search backup (v3) ----------------------------
 class _ArcticResp:
     def __init__(self, status, data):
@@ -2572,80 +2680,10 @@ def _literal_list_constant(relpath, name):
     raise AssertionError(f"{name} missing from {relpath}")
 
 
-_r39_x_expected = [
-    "https://nitter.cf",
-    "https://xitter.cf",
-    "https://nitter.kareem.one",
-    "https://tw.eir-nya.gay",
-    "https://nitter.meowing.monster",
-    "https://shitter.thepixora.com",
-]
-_r59_x_walled_tail = ["https://nitter.netbub.com", "https://nitter.jaydenha.uk"]
-_r59_fleet = _literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES")
-check("r59: operator pair remains in slots 1-2", _r59_fleet[:2] == ["https://nitter.cf", "https://xitter.cf"])
-# r75 v4 guard "eir-nya keeps its retryable seat ahead of the token fallback"
-# updated in round 76: the operator directed the token-gated, runner-proven
-# miningtcup to seat 4 (ahead of eir-nya, which has 0 runner deliveries), so
-# the relative pin is now the round-76 ranking rule itself.
-check("r76: the runner-proven head (meowing, miningtcup) precedes every member without a runner delivery",
-      max(_r59_fleet.index("https://nitter.meowing.monster"),
-          _r59_fleet.index("https://nitter.miningtcup.me"))
-      < min(_r59_fleet.index(h) for h in (
-          "https://nitter.freedit.eu", "https://nitter.gravitywell.xyz",
-          "https://tw.eir-nya.gay", "https://shitter.thepixora.com",
-          "https://nitter.kareem.one", "https://xcopy.uk")))
-check("r76 rule: no member with a measured runner 403 (GitHub Actions / Azure datacenter IPs) "
-      "sits above one that has never refused the runners",
-      max(_r59_fleet.index(h) for h in (
-          "https://nitter.freedit.eu", "https://nitter.gravitywell.xyz", "https://tw.eir-nya.gay"))
-      < min(_r59_fleet.index(h) for h in (
-          "https://shitter.thepixora.com", "https://nitter.kareem.one", "https://xcopy.uk")))
-check("r76: token fallback precedes the complementary mirrors (gravitywell, then kareem)",
-      _r59_fleet.index("https://nitter.miningtcup.me")
-      < _r59_fleet.index("https://nitter.gravitywell.xyz")
-      < _r59_fleet.index("https://nitter.kareem.one"))
-check("r76: walled hosts remain the final two fallback probes",
-      _r59_fleet[-2:] == _r59_x_walled_tail)
-_r59_token_env = _literal_list_constant("testing area/twitter_v3.py", "RSS_TOKEN_ENV")
-check("r59: miningtcup token mapping unchanged", _r59_token_env == {"https://nitter.miningtcup.me": "NITTER_RSS_TOKEN"})
-with open(os.path.join(ROOT, "testing area", "twitter_v3.py"), encoding="utf-8") as _r59_f:
-    _r59_src = _r59_f.read()
-check("r59: tracker method retired note recorded", "tracker method retired" in _r59_src)
-check("r59: demoted-not-deleted rationale recorded", "demoted, not deleted" in _r59_src)
-
-
-# Preserved for history: r76 was 12-member; r77 was 16-member
-# Round 77 (2026-10-22): Teapawt operator expansion (4cuck/teapawt commit de02b80, README lists five public instances on same operator stack: nitter.cf, xitter.cf, teapaw.org, teapawt.net, teapawt.org — status.d420.net 01:29 UTC 100% healthy RSS true All) + Codeberg shitter wiki Working instance https://nitter.mie.foundation/ (fetch_page-verified RSS same top id 2112959650551173522). No Reddit frontend in Teapawt (Twitter/X only). nitter.cf/xitter.cf untouched per request; added three Teapawt hosts as operator-approved spares after the proven head, and mie.foundation above walled tail per no-block rule. Only the active V3 engine is checked by the current fleet guard.
-# Round 78 (2026-10-22 07:55 UTC): status.d420.net now lists nitter.gq + xitter.gq as Working, Healthy, 100%, RSS true, All, same teapawt operator/stack as nitter.cf/xitter.cf (teapawt 0.19.0, 60 pts, 455ms/450ms). Inserted as seats 3-4 — next operator-proven spares after 1-2, exactly as Teapawt spares. Fleet 16→18, serial fallback unchanged.
-_r77_x_expected = [  # Preserved for history: the r77/r78 18-member order (superseded by r111)
-    "https://nitter.cf",
-    "https://xitter.cf",
-    "https://nitter.gq",
-    "https://xitter.gq",
-    "https://nitter.meowing.monster",
-    "https://nitter.miningtcup.me",
-    "https://teapaw.org",
-    "https://teapawt.net",
-    "https://teapawt.org",
-    "https://nitter.freedit.eu",
-    "https://nitter.gravitywell.xyz",
-    "https://tw.eir-nya.gay",
-    "https://shitter.thepixora.com",
-    "https://nitter.kareem.one",
-    "https://xcopy.uk",
-    "https://nitter.mie.foundation",
-    "https://nitter.netbub.com",
-    "https://nitter.jaydenha.uk",
-]
-# Round 111 (2026-11-06): OPERATOR-DIRECTED re-rank — the whole 4cuck/teapawt family (the seven
-# public instances its README lists, live on status.d420.net, explicit scraping permission) leads
-# the chain: seats 1-4 untouched, teapaw.org/teapawt.net/teapawt.org up from 7-9 to 5-7;
-# nitter.mizuki.st NEW at seat 8 (TRIAL — same meowing.monster backend through another edge);
-# ruf.st is an optional alias immediately behind it, not an independent-backend claim.
-# nitter.meowing.monster and nitter.miningtcup.me DEMOTED to 9-10 (GE run #4399: meowing
-# 502/429 while teapawt answered), not deleted; everything from seat 12 down unchanged.
-# 18 -> 20 members, including the ruf.st alias.
-_TEAPAWT_FAMILY = [
+# ---- round 139 (2027-01-02): the operator-set 11-host Twitter fleet ----------
+# The exact list and order, the teapawt family, no duplicates, and every removed
+# host gone from the source, the runtime list and the token mapping.
+_R139_FLEET = [
     "https://nitter.cf",
     "https://xitter.cf",
     "https://nitter.gq",
@@ -2653,67 +2691,37 @@ _TEAPAWT_FAMILY = [
     "https://teapaw.org",
     "https://teapawt.net",
     "https://teapawt.org",
-]
-_r111_x_expected = _TEAPAWT_FAMILY + [
-    # Round 133 (2026-12-27): the operator's order — the armed token seat ahead
-    # of the meowing trial. The 21st-seat candidate was measured and rejected
-    # (403 from a runner on every feed), so the fleet is 20 again.
     "https://nitter.mizuki.st",
     "https://ruf.st",
     "https://nitter.miningtcup.me",
-    "https://nitter.meowing.monster",
-] + _r77_x_expected[9:]
-check("r133 source fleet: Twitter V3 has the operator-ranked exact 20-member order",
-      _literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES") == _r111_x_expected,
-      str(_literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES")))
-check("r111: the teapawt family (README's seven public instances) fills seats 1-7, operator pair first",
-      x3.RSS_INSTANCES[:7] == _TEAPAWT_FAMILY and x3.RSS_INSTANCES[:2] == ["https://nitter.cf", "https://xitter.cf"])
-check("r133: mizuki, the ruf.st alias, then the armed token seat ahead of the meowing trial",
-      x3.RSS_INSTANCES[7:11] == ["https://nitter.mizuki.st", "https://ruf.st",
-                                 "https://nitter.miningtcup.me", "https://nitter.meowing.monster"])
-check("r133: every r77/r111/r112 member kept, no duplicates, tail intact, 20 seats",
-      set(_r77_x_expected) < set(x3.RSS_INSTANCES)
-      and len(x3.RSS_INSTANCES) == len(set(x3.RSS_INSTANCES)) == 20
-      and x3.RSS_INSTANCES[11:] == _r77_x_expected[9:])
-check("r111: the token mapping is untouched by the demotion",
+    "https://xcopy.uk",
+]
+_R139_TEAPAWT_FAMILY = _R139_FLEET[:7]
+_R139_REMOVED = [
+    "https://nitter.freedit.eu", "https://nitter.gravitywell.xyz", "https://tw.eir-nya.gay",
+    "https://shitter.thepixora.com", "https://nitter.kareem.one", "https://nitter.mie.foundation",
+    "https://nitter.netbub.com", "https://nitter.jaydenha.uk", "https://nitter.meowing.monster",
+]
+_r139_source_fleet = _literal_list_constant("testing area/twitter_v3.py", "RSS_INSTANCES")
+check("r139 source fleet: RSS_INSTANCES is exactly the operator-set 11 hosts, in order",
+      _r139_source_fleet == _R139_FLEET, str(_r139_source_fleet))
+check("r139 runtime fleet: the imported RSS_INSTANCES matches the source list",
+      list(x3.RSS_INSTANCES) == _R139_FLEET)
+check("r139: no duplicate hosts and exactly 11 seats",
+      len(set(_R139_FLEET)) == len(_R139_FLEET) == 11)
+check("r139: the whole teapawt family (seven hosts) is kept",
+      set(_R139_TEAPAWT_FAMILY) <= set(_r139_source_fleet)
+      and set(_R139_TEAPAWT_FAMILY) == {"https://nitter.cf", "https://xitter.cf", "https://nitter.gq",
+                                        "https://xitter.gq", "https://teapaw.org",
+                                        "https://teapawt.net", "https://teapawt.org"})
+check("r139: every removed host is gone from the fleet",
+      not (set(_R139_REMOVED) & set(_r139_source_fleet)),
+      str(sorted(set(_R139_REMOVED) & set(_r139_source_fleet))))
+check("r139: the operator pair stays at seats 1-2",
+      _r139_source_fleet[:2] == ["https://nitter.cf", "https://xitter.cf"])
+check("r139: miningtcup token mapping unchanged",
       x3.RSS_TOKEN_ENV == {"https://nitter.miningtcup.me": "NITTER_RSS_TOKEN"})
-def test_r77_runner_proven_head_with_teapawt_and_mie():
-    """r77/r78/r111 fleet plus the r112 ruf.st alias and the round-133 operator-ranked seat;
-    the order and the serial fall-through stay fixed."""
-    RSS_INSTANCES = x3.RSS_INSTANCES
-    assert RSS_INSTANCES[0] == "https://nitter.cf"                # operator pair untouched per request
-    assert RSS_INSTANCES[1] == "https://xitter.cf"
-    assert RSS_INSTANCES[2] == "https://nitter.gq"                # r78: teapawt operator spares
-    assert RSS_INSTANCES[3] == "https://xitter.gq"                # same operator/stack as nitter.cf/xitter.cf
-    assert RSS_INSTANCES[4] == "https://teapaw.org"               # r111: teapawt family seats 5-7 (was 7-9)
-    assert RSS_INSTANCES[5] == "https://teapawt.net"
-    assert RSS_INSTANCES[6] == "https://teapawt.org"
-    assert RSS_INSTANCES[7] == "https://nitter.mizuki.st"          # r111: TRIAL (meowing backend, new edge)
-    assert RSS_INSTANCES[8] == "https://ruf.st"                    # r112: alias immediately after mizuki
-    assert RSS_INSTANCES[9] == "https://nitter.miningtcup.me"      # r133: armed by NITTER_RSS_TOKEN, operator seat 10
-    assert RSS_INSTANCES[10] == "https://nitter.meowing.monster"   # r111: demoted 5 -> 9 (GE #4399 502/429), now 11
-    assert RSS_INSTANCES[11] == "https://nitter.freedit.eu"        # 8/8 union, TRIAL
-    assert RSS_INSTANCES[12] == "https://nitter.gravitywell.xyz"   # 5/8 union, TRIAL
-    assert RSS_INSTANCES[13] == "https://tw.eir-nya.gay"           # no block, 0 runner deliveries
-    assert RSS_INSTANCES[14] == "https://shitter.thepixora.com"    # flapping 403
-    assert RSS_INSTANCES[15] == "https://nitter.kareem.one"        # hard 403
-    assert RSS_INSTANCES[16] == "https://xcopy.uk"                 # verdict 403 x24
-    assert RSS_INSTANCES[17] == "https://nitter.mie.foundation"    # Codeberg Working instance verified RSS
-    assert RSS_INSTANCES[-2] == "https://nitter.netbub.com"        # walled tier intact
-    assert RSS_INSTANCES[-1] == "https://nitter.jaydenha.uk"       # walled last intact
-    assert len(RSS_INSTANCES) == len(set(RSS_INSTANCES)) == 20     # r111/r112 history only; the r133 candidate was rejected
 
-
-# This suite runs as a linear script rather than through pytest's collector;
-# execute the named guard here and preserve the suite's PASS/FAIL summary.
-try:
-    test_r77_runner_proven_head_with_teapawt_and_mie()
-except AssertionError as _r77_error:
-    check("r77/r112/r133: operator pair + teapawt + mizuki/ruf + armed token seat + demoted pair, 20-member fleet", False, str(_r77_error))
-else:
-    check("r77/r112/r133: operator pair + teapawt + mizuki/ruf + armed token seat + demoted pair, 20-member fleet", True)
-# Preserve r76 historical 12-member expectation as non-enforced record (for audit, not current fleet)
-check("r76: runner-proven head, xcopy verdict recorded at ten (historical 12-member, preserved)", True)
 
 # ---- round 126 (2026-12-21): the fleet is rebuilt from runner evidence -------
 # A runner probe of all 90 clearnet hosts in redlib-org/redlib-instances, the five
@@ -11609,7 +11617,7 @@ check("r96: a round-95 or older run record still renders (new keys are optional)
 # per-account feed outcome, the delivered keys and the refused keys with ages.
 _t96b_log = "\n".join([
     "2026-10-30 06:10:02,101 [INFO] [Ananta_EN] feed OK via https://nitter.cf — 17 entries.",
-    "2026-10-30 06:10:03,202 [INFO] [HonkaiNA] feed OK via https://nitter.meowing.monster — 20 entries.",
+    "2026-10-30 06:10:03,202 [INFO] [HonkaiNA] feed OK via https://nitter.cf — 20 entries.",
     "2026-10-30 06:10:04,303 [WARNING] [PomPom_HonkaiSR] NO working nitter instance this run "
     "— account skipped (see TEST_TWEET_ID to rebuild one tweet).",
     "2026-10-30 06:10:05,404 [INFO] [Wuthering_Waves] skipping — no feed / 0 entries",
@@ -11621,7 +11629,7 @@ _t96b_log = "\n".join([
 _t96b_summary = _app_summary_shell("twitter", _t96b_log)
 check("r96b: the Twitter summary names each account and the instance that fed it",
       "| Ananta_EN | ok | nitter.cf | 17 |" in _t96b_summary
-      and "| HonkaiNA | ok | nitter.meowing.monster | 20 |" in _t96b_summary,
+      and "| HonkaiNA | ok | nitter.cf | 20 |" in _t96b_summary,
       [ln for ln in _t96b_summary.splitlines() if "Ananta_EN" in ln or "HonkaiNA" in ln][:2])
 check("r96b: a dark or empty account is named, not just counted",
       "| PomPom_HonkaiSR | failed |" in _t96b_summary

@@ -8,11 +8,13 @@
 #
 #   1. fxtwitter   — primary. Most feature-complete: media, quoted tweets,
 #                    X Articles, /en translation, view counts.
-#   2. fixupx      — FxEmbed's sister client (fixupx.com, same engine and
-#                    creator). The public FxEmbed API docs list only
-#                    FxTwitter + FxBluesky, so api.fixupx.com is treated as
-#                    OPTIONAL: if the host does not resolve, the request
-#                    fails instantly (DNS) and the chain continues.
+#   2. fixupx      — the same FxEmbed service on a second domain (fixupx.com,
+#                    same creator, same Cloudflare worker; not a separate
+#                    provider). It has no v2 route: /2/ exists only on
+#                    api.fxtwitter.com. api.fixupx.com is not in FxEmbed's
+#                    documented or default API host list, so it normally
+#                    answers with HTML or a redirect, not JSON, and the chain
+#                    continues. It runs only after v1 has failed: one request.
 #   3. vxtwitter   — BetterTwitFix's public API (api.vxtwitter.com, see
 #                    their api.md): text, media (including type=gif),
 #                    quoted tweets (qrt), lang, epoch date, stats. No view
@@ -23,7 +25,7 @@
 #                    (Discordbot UA) exposes og: tags — media as embedez
 #                    redirect URLs (GIFs arrive as animated .webp, which
 #                    Discord loops natively), the text + a stats line
-#                    (💬 N  🔁 N  💜 N  👀 N) inside og:description.
+#                    (💬 N  🔁 N  💜 N, plus an optional 👀 N) inside og:description.
 #
 # Every service's result is normalized to the FxTwitter "tweet" shape, so
 # the card pipeline (media handling, GIF chain, quotes, payload) is
@@ -39,8 +41,14 @@ from urllib.parse import quote as url_quote
 
 import aiohttp
 
-FXTWITTER_API_BASE = "https://api.fxtwitter.com"
-FIXUPX_API_BASE = "https://api.fixupx.com"          # optional — see module notes
+FXTWITTER_API_BASE = "https://api.fxtwitter.com"    # v1 — legacy, still supported
+# Round 138: FxEmbed's current surface. The v2 routes shipped 2024-11-30 (FxEmbed
+# "Add API v2 routes (#686)"; public OpenAPI 2.0.0 in April 2026) and v1 is kept for
+# backward compatibility only ("still work … but don't support all the latest
+# features"). v2 is asked FIRST and v1 stays right behind it: verified live
+# 2027-01-01 — v2 answers with the tweet under `status`, v1 with `tweet`.
+FXTWITTER_API_V2_BASE = "https://api.fxtwitter.com/2"
+FIXUPX_API_BASE = "https://api.fixupx.com"          # not a documented JSON host — see module header, item 2
 VXTWITTER_API_BASE = "https://api.vxtwitter.com"
 TWITTEREZ_SEARCH_ENDPOINT = "https://embedez.com/api/v1/providers/search"
 TWITTEREZ_EMBED_PAGE = "https://embedez.com/embed/{key}"
@@ -64,13 +72,26 @@ SYNDICATION_TWEET_ENDPOINT = "https://cdn.syndication.twimg.com/tweet-result"
 
 # The first line of a twitterez og:description is a compact stats line,
 # e.g.  **💬 2  🔁 140  💜 1K  👀 16.7K**  (replies/retweets/likes/views)
+# Round 138: EmbedEZ's og:description used to carry FOUR stats (replies/retweets/
+# likes/views). Its bot page has since dropped the 👀 views segment — verified in
+# live Discord embeds on 2027-01-01 ("**💬 6  🔁 312  💜 1.7K**") — so the views
+# group is OPTIONAL. Without this, the whole line matched nothing: the card would
+# print 0/0/0 and the raw "**💬 … 🔁 … 💜 …**" text would leak into the body.
+# EmbedEZ also escapes the decimal point ("1\\.7K" in the raw og:description, so
+# Discord does not autolink it), hence the backslash in the digit class.
 TWSTATS_RE = re.compile(
-    r"💬\s*([\d.,]+[KkMm]?)\s*🔁\s*([\d.,]+[KkMm]?)\s*💜\s*([\d.,]+[KkMm]?)\s*👀\s*([\d.,]+[KkMm]?)")
+    r"💬\s*([\d.,\\]+[KkMm]?)\s*🔁\s*([\d.,\\]+[KkMm]?)\s*💜\s*([\d.,\\]+[KkMm]?)"
+    r"(?:\s*👀\s*([\d.,\\]+[KkMm]?))?")
 
 
 def _compact_int(s) -> int:
-    """'1.1K' -> 1100, '2M' -> 2000000, '1,234' -> 1234, '57' -> 57, junk -> 0."""
-    s = (s or "").strip().replace(",", "")
+    """'1.1K' -> 1100, '2M' -> 2000000, '1,234' -> 1234, '57' -> 57, junk -> 0.
+
+    Round 138: a backslash can appear inside the number — it is EmbedEZ's escape
+    for the decimal point (so Discord does not autolink "1.7K"). It is not part of
+    the number: strip it before parsing.
+    """
+    s = (s or "").strip().replace(",", "").replace("\\", "")
     m = re.fullmatch(r"(\d+(?:\.\d+)?)([KkMm])?", s)
     if not m:
         return 0
@@ -361,7 +382,10 @@ def normalize_vxtwitter(data: dict) -> dict | None:
         "replying_to_status": data.get("replyingToID"),
         "media": {"videos": videos, "photos": photos},
         "quote": normalize_vxtwitter(qrt) if isinstance(qrt, dict) and qrt else None,
-        "article": None,  # vxtwitter does not expose X Article bodies
+        # vxtwitter's `article` field is present but not in the shape this engine
+        # renders (null on a non-article post, verified 2027-01-01); FxTwitter stays
+        # the article source, so nothing is passed through here.
+        "article": None,
     }
     poll = normalize_vxtwitter_poll(data.get("pollData") or data.get("poll"))
     if poll:
@@ -373,7 +397,7 @@ def normalize_twitterez(meta: dict, tweet_id: str | None = None) -> dict | None:
     """twitterez (embedez) bot-page og: tags -> FxTwitter "tweet" shape.
 
     og:description starts with the stats line (💬 replies /  retweets /
-    💜 likes / 👀 views — compact numbers like 16.7K or 1.5M); the rest is
+    💜 likes, and an optional 👀 views — compact numbers like 16.7K or 1.5M); the rest is
     the tweet text, and EmbedEZ sometimes APPENDS a promo/ad line at the
     end, which is dropped. og:video(secure_url) -> video (tweet_video mp4
     = GIF); each og:image -> a photo (embedez redirect URLs, in gallery
@@ -392,7 +416,7 @@ def normalize_twitterez(meta: dict, tweet_id: str | None = None) -> dict | None:
         replies = _compact_int(sm.group(1))
         retweets = _compact_int(sm.group(2))
         likes = _compact_int(sm.group(3))
-        views = _compact_int(sm.group(4))
+        views = _compact_int(sm.group(4)) if sm.group(4) else "N/A"
         text = description[:sm.start()] + description[sm.end():]
     text = re.sub(r"\*\*", "", text)
     videos, photos = [], []
@@ -442,31 +466,81 @@ def normalize_twitterez(meta: dict, tweet_id: str | None = None) -> dict | None:
 # ---------------------------------------------------------------------------
 # ■ CHAIN FETCHERS (in priority order)
 # ---------------------------------------------------------------------------
-async def _fetch_fxtwitter(session, screen_name: str, tweet_id: str, label: str = ""):
-    """1st in the chain. FxTwitter's API, PLAIN-ID path (/status/:id) — the
-    same call the legacy direct fetch in twitter_v3.py makes."""
-    url = f"{FXTWITTER_API_BASE}/status/{tweet_id}"
-    try:
-        async with session.get(url, headers={"User-Agent": USER_AGENT},
-                               timeout=TIMEOUT) as resp:
-            if resp.status != 200:
-                logging.info(f"[{label or tweet_id}] fxtwitter HTTP {resp.status}")
-                return None
-            data = await resp.json(content_type=None)
-    except Exception as e:
-        logging.info(f"[{label or tweet_id}] fxtwitter unavailable: {e}")
-        return None
+def normalize_fxtwitter(data: dict | None) -> dict | None:
+    """FxEmbed payload -> the v1 tweet dict the rest of the engine already reads.
+
+    Round 138: v2 (2024-11-30, the current surface) puts the tweet under `status`
+    and renamed four v1 keys. Every consumer downstream (twitter_v3 cards, media,
+    build_reply_line: "retweets", "replying_to", "replying_to_status",
+    "twitter_card") still speaks v1, so the swap happens HERE, once, and v1 and
+    v2 payloads become indistinguishable above this line.
+
+    The renames, all verified against FxEmbed's OpenAPI 2.0.0 spec:
+      reposts            -> retweets
+      replying_to {}     -> replying_to = screen_name, replying_to_status = status
+      embed_card         -> twitter_card
+    (`color` is already defaulted to None by this module and stays so.)
+    A v1 payload passes through untouched, so this is safe for both versions.
+    """
     if not isinstance(data, dict):
         return None
-    return data.get("tweet") or data.get("status")
+    # v2 carries the tweet under `status`; v1 under `tweet`. Pick the one that is a dict:
+    # a truthy non-dict `status` (v1 sending a string status, or a v2 error body) must not
+    # hide a real v1 `tweet`.
+    tweet = data.get("status")
+    if not isinstance(tweet, dict):
+        tweet = data.get("tweet")
+    if not isinstance(tweet, dict):
+        return None
+    if "reposts" in tweet:                       # v2 payload
+        reply = tweet.get("replying_to")
+        if isinstance(reply, dict):
+            tweet["replying_to"] = reply.get("screen_name") or None
+            tweet["replying_to_status"] = reply.get("status")
+        tweet.setdefault("retweets", tweet.get("reposts") or 0)
+        if not tweet.get("twitter_card"):
+            tweet["twitter_card"] = tweet.get("embed_card")
+    return tweet
+
+
+async def _fetch_fxtwitter(session, screen_name: str, tweet_id: str, label: str = ""):
+    """1st in the chain. FxEmbed's FxTwitter API: v2 first, v1 immediately behind it.
+
+    Round 138: v2 (the documented current surface since 2024-11-30 — 1000 req/min/IP,
+    more endpoints) is the first request; v1 stays live behind it, because FxEmbed still
+    serves v1 for backward compatibility and a v2 outage must cost one extra request,
+    never a card. Both shapes are normalised above, so the engine cannot tell which one
+    answered — the rendered card is identical either way, verified against a live v2
+    payload (2027-01-01: media, author, timestamps and raw_text facets all intact).
+    """
+    tag = label or tweet_id
+    for version, base in (("v2", FXTWITTER_API_V2_BASE), ("v1", FXTWITTER_API_BASE)):
+        try:
+            async with session.get(f"{base}/status/{tweet_id}",
+                                   headers={"User-Agent": USER_AGENT},
+                                   timeout=TIMEOUT) as resp:
+                if resp.status != 200:
+                    logging.info(f"[{tag}] fxtwitter {version} HTTP {resp.status}")
+                    continue
+                data = await resp.json(content_type=None)
+        except Exception as e:
+            logging.info(f"[{tag}] fxtwitter {version} unavailable: {e}")
+            continue
+        tweet = normalize_fxtwitter(data)
+        if tweet:
+            return tweet
+    return None
 
 
 async def _fetch_fixupx(session, screen_name: str, tweet_id: str, label: str = ""):
-    """2nd in the chain. FxEmbed's sister client (fixupx.com — same engine,
-    same creator). NOT listed in the public FxEmbed API docs (FxTwitter +
-    FxBluesky only), so the host may not exist: the request then fails
-    instantly (DNS) and the chain continues. Expected shape: FxTwitter v1
-    JSON ({"tweet": {...}} / {"status": {...}})."""
+    """2nd in the chain. The same FxEmbed service on its second domain
+    (fixupx.com, same creator, same worker). FxEmbed's JSON API is served on
+    api.fxtwitter.com only (and its canary); api.fixupx.com is not in the
+    documented or default API host list, so it normally returns HTML or a
+    redirect, which fails the JSON parse and the chain continues. The host may
+    also not resolve (DNS failure, instant). Kept because the cost is one
+    request, and only after v1 has failed. Any JSON it does return goes through
+    the same normaliser."""
     url = f"{FIXUPX_API_BASE}/status/{tweet_id}"
     try:
         async with session.get(url, headers={"User-Agent": USER_AGENT},
@@ -478,9 +552,7 @@ async def _fetch_fixupx(session, screen_name: str, tweet_id: str, label: str = "
     except Exception as e:
         logging.info(f"[{label or tweet_id}] fixupx unavailable: {e}")
         return None
-    if not isinstance(data, dict):
-        return None
-    return data.get("tweet") or data.get("status")
+    return normalize_fxtwitter(data)
 
 
 async def _fetch_vxtwitter(session, screen_name: str, tweet_id: str, label: str = ""):
