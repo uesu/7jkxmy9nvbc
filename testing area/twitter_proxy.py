@@ -528,6 +528,8 @@ async def _fetch_fxtwitter(session, screen_name: str, tweet_id: str, label: str 
             continue
         tweet = normalize_fxtwitter(data)
         if tweet:
+            # Name the version that answered, so a live log shows v2 or v1 (logging only).
+            logging.info(f"[{tag}] fxtwitter {version} answered.")
             return tweet
     return None
 

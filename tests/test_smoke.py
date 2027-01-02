@@ -1486,6 +1486,35 @@ if tpx is not None:
           tpx.normalize_fxtwitter(dict(r138_v1_payload, status="OK")) == r138_v1_payload["tweet"],
           str(tpx.normalize_fxtwitter(dict(r138_v1_payload, status="OK"))))
 
+    # The log names the FxTwitter version that answered (logging only; the data is unchanged).
+    import logging
+    class _R138Log(logging.Handler):
+        def __init__(self):
+            super().__init__()
+            self.lines = []
+
+        def emit(self, record):
+            self.lines.append(record.getMessage())
+
+    def _r138_answered(plan):
+        handler = _R138Log()
+        root = logging.getLogger()
+        root.addHandler(handler)
+        try:
+            sess = _R138Session(plan)
+            hit = asyncio.run(tpx._fetch_fxtwitter(sess, "ZZZ_EN", "2122177844079988868"))
+        finally:
+            root.removeHandler(handler)
+        return hit, [m for m in handler.lines if "answered" in m]
+
+    r138_hit, r138_logs = _r138_answered({r138_v2_url: (200, r138_v2_payload)})
+    check("r138 proxy: the log names v2 when v2 answers",
+          bool(r138_hit) and any("fxtwitter v2 answered" in m for m in r138_logs), str(r138_logs))
+    r138_hit, r138_logs = _r138_answered({r138_v2_url: (404, {}), r138_v1_url: (200, r138_v1_payload)})
+    check("r138 proxy: the log names v1 when only v1 answers",
+          bool(r138_hit) and any("fxtwitter v1 answered" in m for m in r138_logs)
+          and not any("v2 answered" in m for m in r138_logs), str(r138_logs))
+
     # EmbedEZ's bot page dropped the 👀 views segment and escapes the decimal point.
     # Verified against live Discord embeds of twitterez.com links on 2027-01-01.
     r138_ez = tpx.normalize_twitterez(
